@@ -94,6 +94,7 @@
     .ag-fb { margin-top: 12px; padding: 14px 16px; border-radius: 12px; font-size: .91rem; display: none; }
     .ag-fb.show { display: block; }
     .ag-fb.ok { background: #e9f7f0; color: #215740; border: 1px solid #91d3b7; }
+    .ag-fb.warn { background: #fff7e5; color: #755515; border: 1px solid #f59e0b; }
     .ag-fb.err { background: #fff1ed; color: #883c2c; border: 1px solid #e5abb1; }
     .ag-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: #e9eefb; border: 1px solid #c7d4ed; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
     .ag-timer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 700; background: #fff; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); }
@@ -463,6 +464,7 @@
       let relScore = 0;
       let relStreak = 0;
       let relAnswered = false;
+      let relAttempts = 0;
 
       function shuffleCopy(arr) {
         const copy = arr.slice();
@@ -489,6 +491,7 @@
         relScore = 0;
         relStreak = 0;
         relAnswered = false;
+        relAttempts = 0;
         renderRelampago();
       }
 
@@ -514,9 +517,13 @@
         document.getElementById('rel-pos').textContent = `${relIdx + 1} / ${relDeck.length}`;
         const cur = relDeck[relIdx];
         relAnswered = false;
+        relAttempts = 0;
 
         stage.innerHTML = `
-          <div style="margin-bottom:8px;"><span class="ag-tag ${tagClass(cur.mat)}">${cur.mat}</span></div>
+          <div style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="ag-tag ${tagClass(cur.mat)}">${cur.mat}</span>
+            <span class="ag-muted">Até 2 tentativas por caso</span>
+          </div>
           <p style="font-size:1.03rem;font-weight:700;margin:6px 0 12px;">${cur.q}</p>
           <div class="ag-opts">
             ${cur.opts.map((op, i) => `<button class="ag-opt" data-relopt="${i}"><strong>${String.fromCharCode(65 + i)})</strong> <span>${op}</span></button>`).join('')}
@@ -529,18 +536,30 @@
 
         stage.querySelectorAll('.ag-opt').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (relAnswered) return;
-            relAnswered = true;
+            if (relAnswered || btn.disabled) return;
             const chosen = Number(btn.dataset.relopt);
             const isOk = chosen === cur.ok;
+            const fb = document.getElementById('rel-fb');
+            relAttempts++;
+
+            if (!isOk && relAttempts === 1) {
+              btn.classList.add('wrong');
+              btn.disabled = true;
+              fb.className = 'ag-fb show warn';
+              fb.innerHTML = '<strong>Ops! Essa não é a correta</strong> — você tem mais <strong>1 chance</strong>! Tente outra alternativa.';
+              return;
+            }
+
+            relAnswered = true;
             stage.querySelectorAll('.ag-opt').forEach((b, idx) => {
+              b.disabled = true;
               if (idx === cur.ok) b.classList.add('correct');
               else if (idx === chosen) b.classList.add('wrong');
             });
-            const fb = document.getElementById('rel-fb');
-            fb.className = 'ag-fb show ' + (isOk ? 'ok' : 'err');
-            fb.innerHTML = `<strong>${isOk ? 'Acertou!' : 'Quase!'}</strong> ${cur.exp}`;
+
             if (isOk) {
+              fb.className = 'ag-fb show ok';
+              fb.innerHTML = `<strong>${relAttempts === 1 ? 'Acertou de primeira!' : 'Boa! Acertou na 2ª chance!'}</strong> ${cur.exp}`;
               relScore++;
               relStreak++;
               if (relScore > (state.relBest || 0)) {
@@ -548,6 +567,8 @@
                 saveState();
               }
             } else {
+              fb.className = 'ag-fb show err';
+              fb.innerHTML = `<strong>Errou as 2 chances!</strong> ${cur.exp}`;
               relStreak = 0;
             }
             document.getElementById('rel-score').textContent = relScore;
