@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </radialGradient>
+    <radialGradient id="virBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="55%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </radialGradient>
+    <radialGradient id="spike" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="45%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="phage" cx="30%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <linearGradient id="membrane" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="150" cy="110" r="95" fill="#7c3aed" opacity="0.16"/>
+  <circle cx="480" cy="145" r="115" fill="#06b6d4" opacity="0.14"/>
+
+  <!-- Membrana celular brilhante na base -->
+  <path d="M0 295 Q160 250 320 278 T640 265 L640 360 L0 360 Z" fill="#0c4a6e" opacity="0.65"/>
+  <path d="M0 295 Q160 250 320 278 T640 265" fill="none" stroke="url(#membrane)" stroke-width="8"/>
+  <!-- Receptores -->
+  <path d="M190 268 L190 245 M182 245 L198 245" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 268 L250 245 M242 245 L258 245" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M310 275 L310 252 M302 252 L318 252" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Vírus envelopado com espículas -->
+  <g transform="translate(225, 148)">
+    <g stroke="#be123c" stroke-width="7" stroke-linecap="round">
+      <line x1="0" y1="-72" x2="0" y2="-96"/>
+      <line x1="51" y1="-51" x2="68" y2="-68"/>
+      <line x1="72" y1="0" x2="96" y2="0"/>
+      <line x1="51" y1="51" x2="68" y2="68"/>
+      <line x1="0" y1="72" x2="0" y2="96"/>
+      <line x1="-51" y1="51" x2="-68" y2="68"/>
+      <line x1="-72" y1="0" x2="-96" y2="0"/>
+      <line x1="-51" y1="-51" x2="-68" y2="-68"/>
+    </g>
+    <circle cx="0" cy="0" r="74" fill="url(#virBody)" stroke="#64748b" stroke-width="2"/>
+    <path d="M-32 -12 Q-10 -34 14 -12 T38 -6" fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M-28 18 Q0 0 24 18" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="0" cy="-98" r="12" fill="url(#spike)"/>
+    <circle cx="70" cy="-70" r="12" fill="url(#spike)"/>
+    <circle cx="98" cy="0" r="12" fill="url(#spike)"/>
+    <circle cx="70" cy="70" r="12" fill="url(#spike)"/>
+    <circle cx="0" cy="98" r="12" fill="url(#spike)"/>
+    <circle cx="-70" cy="70" r="12" fill="url(#spike)"/>
+    <circle cx="-98" cy="0" r="12" fill="url(#spike)"/>
+    <circle cx="-70" cy="-70" r="12" fill="url(#spike)"/>
+  </g>
+
+  <!-- Bacteriófago geométrico -->
+  <g transform="translate(475, 150)">
+    <polygon points="0,-78 48,-46 48,4 0,32 -48,4 -48,-46" fill="url(#phage)" stroke="#bae6fd" stroke-width="2.5"/>
+    <polyline points="-48,-46 0,-18 48,-46" fill="none" stroke="#e0f2fe" stroke-width="1.8" opacity="0.7"/>
+    <line x1="0" y1="-78" x2="0" y2="32" stroke="#e0f2fe" stroke-width="1.8" opacity="0.65"/>
+    <rect x="-12" y="32" width="24" height="58" rx="4" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+    <g stroke="#a78bfa" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="-10,90 -42,74 -64,122"/>
+      <polyline points="-6,90 -24,84 -36,130"/>
+      <polyline points="10,90 42,74 64,122"/>
+      <polyline points="6,90 24,84 36,130"/>
+    </g>
+  </g>
+</svg>

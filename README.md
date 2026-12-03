@@ -28,7 +28,7 @@ Em **Settings → Pages**, escolher **Deploy from a branch**, ramo **main**, pas
 - `core.js`: normalização, correção, seleção equilibrada e pontuação.
 - `app.js`: interface, navegação e persistência.
 - `styles.css`: layout acessível e responsivo.
-- `agentes-infecciosos.html`: módulo interativo de **Agentes Infecciosos** (Profª Paula Irusta) com roteiro em 5 blocos, 36 flashcards, 20 casos rápidos e simulados 12 + 3 (itens A–D).
+- `agentes-infecciosos.html`, `agentes-data.js`, `agentes-3d.js`, `agentes-labs.js` e `img/`: estúdio visual 3D interativo de **Agentes Infecciosos** (Profª Paula Irusta) com modelos 3D em Three.js, simuladores de laboratório, ciclos animados, 36 flashcards, 20 casos rápidos e simulados 12 + 3 (itens A–D).
 - `guia-exercicios.pdf` e `guia-com-respostas.pdf`: material de consulta.
 
 ## Fonte
