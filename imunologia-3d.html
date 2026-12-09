@@ -59,10 +59,11 @@
     .lab-mini-card { background: #fbfcff; border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-size: .88rem; }
     .lab-mini-card p { margin: 6px 0 0; color: var(--muted); }
     .lab-pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .lab-ox-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .lab-tube-btn { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .79rem; font-weight: 700; color: var(--ink); text-align: center; }
     .lab-tube-btn.active { border-color: var(--blue); background: #eef3ff; box-shadow: 0 4px 12px rgba(56, 86, 235, 0.14); }
     .lab-cycle-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .lab-cycle-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lab-cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lab-cycle-node { border: 1px solid var(--line); background: #f8fafc; border-radius: 12px; padding: 12px 10px; text-align: center; font-size: .83rem; transition: all .2s; }
     .lab-cycle-node.active { border-color: var(--teal); background: #eaf8f2; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(9, 136, 121, 0.14); }
     .lab-cycle-num { width: 28px; height: 28px; border-radius: 999px; background: #cbd5e1; color: #0f172a; display: inline-grid; place-items: center; font-weight: 800; font-size: .82rem; margin-bottom: 6px; }
@@ -75,9 +76,9 @@
     .ag-chip:hover { border-color: #a3b3e7; }
     .ag-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .ag-flash-stage { perspective: 1100px; margin: 12px 0 18px; }
-    .ag-flashcard { position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .ag-flashcard { display: grid; position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
     .ag-flashcard.flipped { transform: rotateY(180deg); }
-    .ag-face { position: absolute; inset: 0; backface-visibility: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+    .ag-face { grid-area: 1 / 1; position: relative; min-height: 260px; overflow-y: auto; backface-visibility: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
     .ag-back { transform: rotateY(180deg); background: #f1f5ff; border-color: #b7c7f2; }
     .ag-fq { font-size: 1.14rem; font-weight: 700; text-align: center; margin: auto 0; line-height: 1.45; }
     .ag-fa { font-size: 1.01rem; text-align: center; margin: auto 0; color: var(--ink); line-height: 1.55; }
@@ -113,13 +114,12 @@
     }
     @media (max-width: 750px) {
       .lab-subj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .lab-ox-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 650px) {
       #nav.nav-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .lab-subj-grid { grid-template-columns: 1fr; }
+      .lab-subj-grid, .lab-cycle-3, .lab-cards-2 { grid-template-columns: 1fr; }
       .lab-3d-canvas { height: 270px; }
-      .ag-flashcard { min-height: 300px; }
+      .ag-flashcard, .ag-face { min-height: 300px; }
       .ag-face { padding: 18px; }
     }
   </style>
@@ -157,6 +157,7 @@
       <span>Recuperação · <strong>Imunologia &amp; Vacinação 3D</strong> (Profª Paula Irusta · FAM)</span>
       <a href="index.html" class="topbar-link">Ir para Caderno Clássico <span aria-hidden="true">↗</span></a>
     </header>
+    <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
 
     <main id="main" tabindex="-1">
       <div class="page-head">
@@ -286,11 +287,19 @@
         checks: {},
         flash: {},
         relBest: 0,
+        examMode: 'sim1',
+        simRandObjIds: [],
+        simRandDissIds: [],
         simObjAns: {},
         simObjGraded: false,
         simDissCrit: {},
         simDissText: {}
       });
+
+      function showStorageWarning() {
+        const w = document.getElementById('storage-warning');
+        if (w) w.hidden = false;
+      }
 
       function loadState() {
         try {
@@ -298,12 +307,13 @@
           if (!raw) return defaultState();
           return Object.assign(defaultState(), JSON.parse(raw));
         } catch (e) {
+          showStorageWarning();
           return defaultState();
         }
       }
       let state = loadState();
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showStorageWarning(); }
       }
 
       function tagClass(mat) {
@@ -327,8 +337,9 @@
         });
         if (tab === 'estudar') {
           window.ImunoLabs.renderStudio();
-        } else if (window.Imuno3D) {
-          window.Imuno3D.dispose();
+        } else {
+          if (window.Imuno3D) window.Imuno3D.dispose();
+          if (window.ImunoLabs && window.ImunoLabs.stopTimers) window.ImunoLabs.stopTimers();
         }
       }
 
@@ -346,10 +357,11 @@
         if (confirm('Deseja apagar todo o progresso salvo de Imunologia 3D (lições, flashcards, recorde e simulados)?')) {
           state = defaultState();
           saveState();
+          resetExamTimer();
           window.ImunoLabs.init(document.getElementById('labs-root'), state, saveState);
           rebuildFlashDeck();
           initRelampago();
-          loadExam(currentExamMode);
+          loadExam(state.examMode || 'sim1', true);
         }
       });
 
@@ -604,6 +616,16 @@
         return `${m}:${s}`;
       }
 
+      function resetExamTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerSeconds = 0;
+        document.getElementById('exam-timer').textContent = fmtTime(0);
+        document.getElementById('btn-timer-toggle').textContent = 'Iniciar Timer';
+      }
+
       document.getElementById('btn-timer-toggle').addEventListener('click', (e) => {
         if (timerInterval) {
           clearInterval(timerInterval);
@@ -618,7 +640,7 @@
         }
       });
 
-      function buildExamQuestions(mode) {
+      function buildExamQuestions(mode, restoreSaved) {
         if (mode === 'sim1') {
           currentObj = OBJETIVAS.filter(q => q.sim === 1);
           currentDiss = DISSERTATIVAS.filter(d => d.sim === 1);
@@ -626,6 +648,15 @@
           currentObj = OBJETIVAS.filter(q => q.sim === 2);
           currentDiss = DISSERTATIVAS.filter(d => d.sim === 2);
         } else {
+          if (restoreSaved && Array.isArray(state.simRandObjIds) && state.simRandObjIds.length === 12 && Array.isArray(state.simRandDissIds) && state.simRandDissIds.length === 3) {
+            const restoredObj = state.simRandObjIds.map(id => OBJETIVAS.find(q => q.id === id)).filter(Boolean);
+            const restoredDiss = state.simRandDissIds.map(id => DISSERTATIVAS.find(d => d.id === id)).filter(Boolean);
+            if (restoredObj.length === 12 && restoredDiss.length === 3) {
+              currentObj = restoredObj;
+              currentDiss = restoredDiss;
+              return;
+            }
+          }
           const mats = ['Componentes', 'Inata', 'Adaptativa', 'Anticorpos', 'Vacinação'];
           const picked = [];
           const leftovers = [];
@@ -641,6 +672,8 @@
           const d2 = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Adaptativa' || d.mat === 'Anticorpos'))[0];
           const d3 = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Vacinação'))[0];
           currentDiss = [d1, d2, d3];
+          state.simRandObjIds = currentObj.map(q => q.id);
+          state.simRandDissIds = currentDiss.map(d => d.id);
         }
       }
 
@@ -786,14 +819,18 @@
         updateExamBanner();
       }
 
-      function loadExam(mode) {
-        currentExamMode = mode;
-        state.simObjGraded = false;
+      function loadExam(mode, resetGraded) {
+        const validMode = ['sim1', 'sim2', 'rand'].includes(mode) ? mode : 'sim1';
+        currentExamMode = validMode;
+        state.examMode = validMode;
+        if (resetGraded) {
+          state.simObjGraded = false;
+        }
+        buildExamQuestions(validMode, !resetGraded);
         saveState();
         document.querySelectorAll('[data-exam]').forEach(b => {
-          b.classList.toggle('secondary', b.dataset.exam !== mode);
+          b.classList.toggle('secondary', b.dataset.exam !== validMode);
         });
-        buildExamQuestions(mode);
         renderExam();
       }
 
@@ -801,7 +838,8 @@
         btn.addEventListener('click', () => {
           if (confirm('Carregar este modo de simulado? As marcações das objetivas deste painel serão reabertas para nova tentativa.')) {
             state.simObjAns = {};
-            loadExam(btn.dataset.exam);
+            resetExamTimer();
+            loadExam(btn.dataset.exam, true);
           }
         });
       });
@@ -824,7 +862,7 @@
       window.ImunoLabs.init(document.getElementById('labs-root'), state, saveState);
       rebuildFlashDeck();
       initRelampago();
-      loadExam('sim1');
+      loadExam(state.examMode || 'sim1', false);
 
       const initialHash = location.hash.replace('#', '');
       if (['estudar', 'flashcards', 'relampago', 'simulado'].includes(initialHash)) {

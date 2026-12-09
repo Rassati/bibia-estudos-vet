@@ -286,7 +286,7 @@
           host.querySelectorAll('[data-line]').forEach(b => b.classList.toggle('active', Number(b.dataset.line) === lineIdx));
           const cur = LINES[lineIdx];
           host.querySelector('#lines-stage').innerHTML = `
-            <div class="lab-cycle-track" style="grid-template-columns:repeat(3, minmax(0,1fr));margin-bottom:12px;">
+            <div class="lab-cycle-track lab-cycle-3" style="margin-bottom:12px;">
               ${LINES.map((l, i) => `
                 <div class="lab-cycle-node ${i === lineIdx ? 'active' : ''}" style="${i === lineIdx ? `border-color:${l.cor};background:${l.bg};` : ''}">
                   <div class="lab-cycle-num" style="${i === lineIdx ? `background:${l.cor};color:#fff;` : ''}">${i + 1}</div>
@@ -515,6 +515,7 @@
           clearActiveTimer();
           step = 0; drawCirc();
           activeTimer = setInterval(() => {
+            if (!document.body.contains(host)) { clearActiveTimer(); return; }
             step++;
             if (step >= STOPS.length) { clearActiveTimer(); return; }
             drawCirc();
@@ -686,7 +687,7 @@
 
           host.querySelectorAll('#fev-btns .ag-chip').forEach(b => b.classList.toggle('active', Number(b.dataset.fv) === feverStep));
           host.querySelector('#fev-stage').innerHTML = `
-            <div class="lab-cycle-track" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px;">
+            <div class="lab-cycle-track lab-cycle-3" style="margin-bottom:10px;">
               ${FEVER.map((f, i) => `
                 <div class="lab-cycle-node ${i === feverStep ? 'active' : ''}">
                   <div class="lab-cycle-num">${i + 1}</div>
@@ -793,6 +794,7 @@
           clearActiveTimer();
           diaStep = 0; drawDia();
           activeTimer = setInterval(() => {
+            if (!document.body.contains(host)) { clearActiveTimer(); return; }
             diaStep++;
             if (diaStep >= DIA.length) { clearActiveTimer(); return; }
             drawDia();
@@ -862,7 +864,7 @@
               <button class="button teal lab-mini-btn" id="comp-play">▶ Animar Via</button>
               ${v.passos.map((p, i) => `<button class="ag-chip ${i === step ? 'active' : ''}" data-cps="${i}">${p.t}</button>`).join('')}
             </div>
-            <div class="lab-cycle-track" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;">
+            <div class="lab-cycle-track lab-cycle-3" style="margin-bottom:12px;">
               ${v.passos.map((p, i) => `
                 <div class="lab-cycle-node ${i === step ? 'active' : ''}" style="${i === step ? `border-color:${v.cor};` : ''}">
                   <div class="lab-cycle-num" style="${i === step ? `background:${v.cor};color:#fff;` : ''}">${i + 1}</div>
@@ -901,6 +903,7 @@
             clearActiveTimer();
             step = 0; drawComp();
             activeTimer = setInterval(() => {
+              if (!document.body.contains(host)) { clearActiveTimer(); return; }
               step++;
               if (step >= v.passos.length) { clearActiveTimer(); return; }
               drawComp();
@@ -1381,7 +1384,7 @@
           <div class="lab-svg-box" style="margin-bottom:14px;">
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px;">
               <label style="font-weight:700;font-size:.92rem;">Dia pós-infecção: <strong id="dia-val" style="color:#1d4ed8;">Dia 10</strong>
-                <input type="range" id="dia-slider" min="0" max="42" value="10" style="width:220px;vertical-align:middle;margin-left:8px;">
+                <input type="range" id="dia-slider" min="0" max="42" value="10" style="width:min(220px,100%);vertical-align:middle;margin-left:8px;">
               </label>
               <button class="ag-chip active" id="btn-reinf">Simular Reinfecção no Dia 28 (Memória IgG)</button>
             </div>
@@ -1528,7 +1531,7 @@
             <div id="vt-stage-host"></div>
             <div id="vt-info"></div>
           </div>
-          <div class="lab-cards-3" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+          <div class="lab-cards-3 lab-cards-2">
             <div class="lab-mini-card" style="border-top:4px solid #64748b;">
               <strong>Vacinas Inativadas ("Mortas")</strong>
               <p>Patógeno inteiro morto por química/calor. Não replica (muito segura em gestantes), mas exige <strong>adjuvante</strong> (atenção em gatos p/ SSIF!) e múltiplas doses.</p>
@@ -1572,7 +1575,7 @@
           <div class="lab-svg-box" style="margin-bottom:14px;">
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;">
               <label style="font-weight:700;font-size:.95rem;">Idade do filhote: <strong id="wk-val" style="color:#b45309;">10 semanas</strong>
-                <input type="range" id="wk-slider" min="4" max="26" value="10" style="width:230px;vertical-align:middle;margin-left:8px;">
+                <input type="range" id="wk-slider" min="4" max="26" value="10" style="width:min(230px,100%);vertical-align:middle;margin-left:8px;">
               </label>
               <div class="lab-chip-grid">
                 <button class="ag-chip" data-wk="8">8 sem</button>
@@ -1766,7 +1769,7 @@
           <div class="lab-svg-box" style="margin-bottom:14px;">
             <div class="lab-subhead">Calculadora Clínica 3-2-1 (Clique nos critérios presentes no paciente)</div>
             <div class="lab-chip-grid" id="r321-btns" style="margin-bottom:12px;">
-              <button class="ag-chip" data-r="m3">3: Nódulo persiste ≥ 3 meses pós-vacina</button>
+              <button class="ag-chip" data-r="m3">3: Nódulo persiste &gt; 3 meses pós-vacina</button>
               <button class="ag-chip" data-r="c2">2: Diâmetro maior que 2 cm</button>
               <button class="ag-chip" data-r="g1">1: Crescendo 1 mês após a aplicação</button>
             </div>
@@ -1971,5 +1974,5 @@
     if (s) s.img = path;
   }
 
-  global.ImunoLabs = { init, renderStudio, setHeroImage, LESSONS };
+  global.ImunoLabs = { init, renderStudio, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
 })(window);

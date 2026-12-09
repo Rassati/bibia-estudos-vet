@@ -638,17 +638,22 @@
     }
     reg.register('nucleo', nucGroup);
 
-    // Receptores Fc e CR1 na superfície
+    // Receptores Fc (CD32) e CR1 (CD35) na superfície
     const recGroup = new THREE.Group();
+    const fcRecGroup = new THREE.Group();
+    const cr1RecGroup = new THREE.Group();
+    fcRecGroup._noRootAdd = true;
+    cr1RecGroup._noRootAdd = true;
+    recGroup.add(fcRecGroup, cr1RecGroup);
     const fcRecMat = makeMat(THREE, { color: 0x22d3ee, emissive: 0x0e7490 });
     const cr1Mat = makeMat(THREE, { color: 0x10b981, emissive: 0x064e3b });
     const recSpecs = [
-      { pos: [0.58, 0.42, 0.18], dir: [0.6, -0.5, 0], mat: fcRecMat },
-      { pos: [0.58, -0.42, 0.18], dir: [0.6, 0.5, 0], mat: fcRecMat },
-      { pos: [0.35, 0.12, 0.38], dir: [1, 0, -0.2], mat: cr1Mat },
-      { pos: [0.38, -0.15, -0.35], dir: [1, 0, 0.2], mat: cr1Mat },
-      { pos: [-1.15, 0.85, 0.2], dir: [-0.6, 0.8, 0], mat: fcRecMat },
-      { pos: [-1.25, -0.65, 0.2], dir: [-0.8, -0.5, 0], mat: cr1Mat }
+      { pos: [0.58, 0.42, 0.18], dir: [0.6, -0.5, 0], mat: fcRecMat, tipo: 'fc' },
+      { pos: [0.58, -0.42, 0.18], dir: [0.6, 0.5, 0], mat: fcRecMat, tipo: 'fc' },
+      { pos: [0.35, 0.12, 0.38], dir: [1, 0, -0.2], mat: cr1Mat, tipo: 'cr1' },
+      { pos: [0.38, -0.15, -0.35], dir: [1, 0, 0.2], mat: cr1Mat, tipo: 'cr1' },
+      { pos: [-1.15, 0.85, 0.2], dir: [-0.6, 0.8, 0], mat: fcRecMat, tipo: 'fc' },
+      { pos: [-1.25, -0.65, 0.2], dir: [-0.8, -0.5, 0], mat: cr1Mat, tipo: 'cr1' }
     ];
     recSpecs.forEach((r) => {
       const rg = new THREE.Group();
@@ -662,7 +667,8 @@
         new THREE.Vector3(0, 1, 0),
         new THREE.Vector3(r.dir[0], r.dir[1], r.dir[2]).normalize()
       );
-      recGroup.add(rg);
+      if (r.tipo === 'fc') fcRecGroup.add(rg);
+      else cr1RecGroup.add(rg);
     });
     reg.register('receptores', recGroup);
 
@@ -676,6 +682,12 @@
     reg.register('bacteria', targetGroup);
 
     const opsonGroup = new THREE.Group();
+    const iggGroup = new THREE.Group();
+    const c3bGroup = new THREE.Group();
+    iggGroup._noRootAdd = true;
+    c3bGroup._noRootAdd = true;
+    opsonGroup.add(iggGroup, c3bGroup);
+
     const iggConfigs = [
       { pos: [0.95, 0.48, 0.16], rot: [0, 0, 0.85] },
       { pos: [0.95, -0.48, 0.16], rot: [0, 0, 2.3] },
@@ -686,7 +698,7 @@
       const ab = makeAntibodyY(THREE, { scale: 0.34 });
       ab.position.set(ic.pos[0], ic.pos[1], ic.pos[2]);
       ab.rotation.set(ic.rot[0], ic.rot[1], ic.rot[2]);
-      opsonGroup.add(ab);
+      iggGroup.add(ab);
     });
 
     const c3bMat = makeMat(THREE, { color: 0xfacc15, emissive: 0x854d0e });
@@ -694,8 +706,12 @@
       [0.78, 0.14, 0.3], [0.82, -0.18, -0.28], [1.22, 0.35, 0.25],
       [1.22, -0.35, -0.24], [1.65, 0.15, 0.22], [1.72, -0.12, -0.18]
     ];
-    c3bCoords.forEach(([cx, cy, cz]) => opsonGroup.add(makeSphere(THREE, 0.11, c3bMat, cx, cy, cz, 14)));
+    c3bCoords.forEach(([cx, cy, cz]) => c3bGroup.add(makeSphere(THREE, 0.11, c3bMat, cx, cy, cz, 14)));
     reg.register('opsoninas', opsonGroup);
+    reg.register('igg_cd32', iggGroup);
+    reg.register('igg_cd32', fcRecGroup);
+    reg.register('c3b_cd35', c3bGroup);
+    reg.register('c3b_cd35', cr1RecGroup);
 
     const updater = (t) => {
       const pulse = 1 + Math.sin(t * 2.6) * 0.035;

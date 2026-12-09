@@ -832,7 +832,6 @@
       render: (host) => {
         let step = 0;
         let env = true;
-        let timer = null;
         host.innerHTML = `
           <div class="lab-explainer">
             <span class="lab-badge">Passo a Passo Animado</span>
@@ -850,6 +849,7 @@
           <div class="lab-svg-box" id="v-rep-stage"></div>
         `;
         function drawRep() {
+          if (!document.body.contains(host)) { clearActiveTimer(); return; }
           const st = VIRUS_STEPS[step];
           host.querySelectorAll('#v-step-btns .ag-chip').forEach(b => b.classList.toggle('active', Number(b.dataset.vs) === step));
           host.querySelector('#v-env-btn').classList.toggle('active', env);
@@ -876,19 +876,20 @@
           `;
         }
         host.querySelectorAll('#v-step-btns .ag-chip').forEach(b => b.addEventListener('click', () => {
-          if (timer) { clearInterval(timer); timer = null; }
+          clearActiveTimer();
           step = Number(b.dataset.vs);
           drawRep();
         }));
         host.querySelector('#v-env-btn').addEventListener('click', () => { env = true; drawRep(); });
         host.querySelector('#v-naked-btn').addEventListener('click', () => { env = false; drawRep(); });
         host.querySelector('#v-play').addEventListener('click', () => {
-          if (timer) clearInterval(timer);
+          clearActiveTimer();
           step = 0;
           drawRep();
-          timer = setInterval(() => {
+          activeTimer = setInterval(() => {
+            if (!document.body.contains(host)) { clearActiveTimer(); return; }
             step++;
-            if (step >= VIRUS_STEPS.length) { clearInterval(timer); timer = null; return; }
+            if (step >= VIRUS_STEPS.length) { clearActiveTimer(); return; }
             drawRep();
           }, 1500);
         });
@@ -1031,11 +1032,11 @@
         const c = CYCLES[key];
         let rota = key === 'ancylostoma' ? 'pele' : null;
         let idx = 0;
-        let timer = null;
 
         function getSteps() { return rota ? c.rotas[rota] : c.steps; }
 
         function draw() {
+          if (!document.body.contains(host)) { clearActiveTimer(); return; }
           const steps = getSteps();
           host.innerHTML = `
             <div class="lab-explainer">
@@ -1074,19 +1075,20 @@
             </div>
           `;
           host.querySelectorAll('[data-rota]').forEach(b => b.addEventListener('click', () => {
-            if (timer) { clearInterval(timer); timer = null; }
+            clearActiveTimer();
             rota = b.dataset.rota; idx = 0; draw();
           }));
           host.querySelectorAll('[data-cs]').forEach(b => b.addEventListener('click', () => {
-            if (timer) { clearInterval(timer); timer = null; }
+            clearActiveTimer();
             idx = Number(b.dataset.cs); draw();
           }));
           host.querySelector('#cyc-play').addEventListener('click', () => {
-            if (timer) clearInterval(timer);
+            clearActiveTimer();
             idx = 0; draw();
-            timer = setInterval(() => {
+            activeTimer = setInterval(() => {
+              if (!document.body.contains(host)) { clearActiveTimer(); return; }
               idx++;
-              if (idx >= getSteps().length) { clearInterval(timer); timer = null; return; }
+              if (idx >= getSteps().length) { clearActiveTimer(); return; }
               draw();
             }, 1700);
           });
@@ -1109,6 +1111,14 @@
   let rootContainer = null;
   let appState = null;
   let appSave = null;
+  let activeTimer = null;
+
+  function clearActiveTimer() {
+    if (activeTimer) {
+      clearInterval(activeTimer);
+      activeTimer = null;
+    }
+  }
 
   function countDone(subjId) {
     const list = LESSONS.filter(l => l.subject === subjId);
@@ -1117,6 +1127,7 @@
   }
 
   function renderStudio() {
+    clearActiveTimer();
     if (!rootContainer) return;
     if (global.Agentes3D) global.Agentes3D.dispose();
 
@@ -1221,5 +1232,5 @@
     if (s) s.img = path;
   }
 
-  global.AgentesLabs = { init, renderStudio, setHeroImage, LESSONS };
+  global.AgentesLabs = { init, renderStudio, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
 })(window);

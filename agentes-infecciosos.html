@@ -74,9 +74,9 @@
     .ag-chip:hover { border-color: #a3b3e7; }
     .ag-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .ag-flash-stage { perspective: 1100px; margin: 12px 0 18px; }
-    .ag-flashcard { position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .ag-flashcard { display: grid; position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
     .ag-flashcard.flipped { transform: rotateY(180deg); }
-    .ag-face { position: absolute; inset: 0; backface-visibility: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+    .ag-face { grid-area: 1 / 1; position: relative; min-height: 260px; overflow-y: auto; backface-visibility: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
     .ag-back { transform: rotateY(180deg); background: #f1f5ff; border-color: #b7c7f2; }
     .ag-fq { font-size: 1.14rem; font-weight: 700; text-align: center; margin: auto 0; line-height: 1.45; }
     .ag-fa { font-size: 1.01rem; text-align: center; margin: auto 0; color: var(--ink); line-height: 1.55; }
@@ -118,7 +118,7 @@
       #nav.nav-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .lab-subj-grid { grid-template-columns: 1fr; }
       .lab-3d-canvas { height: 270px; }
-      .ag-flashcard { min-height: 300px; }
+      .ag-flashcard, .ag-face { min-height: 300px; }
       .ag-face { padding: 18px; }
     }
   </style>
@@ -154,8 +154,9 @@
   <div class="workspace">
     <header class="topbar">
       <span>Caderno Visual 3D · <strong>Agentes Infecciosos</strong> (Profª Paula Irusta)</span>
-      <a href="index.html" class="topbar-link">Voltar para Imuno &amp; Vacina <span aria-hidden="true">↗</span></a>
+      <a href="index.html" class="topbar-link">Ir para Caderno Clássico <span aria-hidden="true">↗</span></a>
     </header>
+    <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
 
     <main id="main" tabindex="-1">
       <div class="page-head">
@@ -284,11 +285,19 @@
         checks: {},
         flash: {},
         relBest: 0,
+        examMode: 'sim1',
+        simRandObjIds: [],
+        simRandDissIds: [],
         simObjAns: {},
         simObjGraded: false,
         simDissCrit: {},
         simDissText: {}
       });
+
+      function showStorageWarning() {
+        const w = document.getElementById('storage-warning');
+        if (w) w.hidden = false;
+      }
 
       function loadState() {
         try {
@@ -296,12 +305,13 @@
           if (!raw) return defaultState();
           return Object.assign(defaultState(), JSON.parse(raw));
         } catch (e) {
+          showStorageWarning();
           return defaultState();
         }
       }
       let state = loadState();
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showStorageWarning(); }
       }
 
       function tagClass(mat) {
@@ -324,8 +334,9 @@
         });
         if (tab === 'estudar') {
           window.AgentesLabs.renderStudio();
-        } else if (window.Agentes3D) {
-          window.Agentes3D.dispose();
+        } else {
+          if (window.Agentes3D) window.Agentes3D.dispose();
+          if (window.AgentesLabs && window.AgentesLabs.stopTimers) window.AgentesLabs.stopTimers();
         }
       }
 
@@ -343,10 +354,11 @@
         if (confirm('Deseja apagar todo o progresso salvo de Agentes Infecciosos (lições, flashcards, recorde e simulados)?')) {
           state = defaultState();
           saveState();
+          resetExamTimer();
           window.AgentesLabs.init(document.getElementById('labs-root'), state, saveState);
           rebuildFlashDeck();
           initRelampago();
-          loadExam(currentExamMode);
+          loadExam(state.examMode || 'sim1', true);
         }
       });
 
@@ -485,6 +497,7 @@
             q: item.q,
             opts: shuffled.map(p => p.txt),
             ok: shuffled.findIndex(p => p.isOk),
+            dicaErro: item.dicaErro,
             exp: item.exp
           };
         });
@@ -547,7 +560,7 @@
               btn.classList.add('wrong');
               btn.disabled = true;
               fb.className = 'ag-fb show warn';
-              fb.innerHTML = '<strong>Ops! Essa não é a correta</strong> — você tem mais <strong>1 chance</strong>! Tente outra alternativa.';
+              fb.innerHTML = `<strong>Ainda não! Mais 1 chance (dica):</strong> ${cur.dicaErro || 'Releia a pista clínica do enunciado e tente outra alternativa.'}`;
               return;
             }
 
@@ -600,6 +613,16 @@
         return `${m}:${s}`;
       }
 
+      function resetExamTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerSeconds = 0;
+        document.getElementById('exam-timer').textContent = fmtTime(0);
+        document.getElementById('btn-timer-toggle').textContent = 'Iniciar Timer';
+      }
+
       document.getElementById('btn-timer-toggle').addEventListener('click', (e) => {
         if (timerInterval) {
           clearInterval(timerInterval);
@@ -614,7 +637,7 @@
         }
       });
 
-      function buildExamQuestions(mode) {
+      function buildExamQuestions(mode, restoreSaved) {
         if (mode === 'sim1') {
           currentObj = OBJETIVAS.filter(q => q.sim === 1);
           currentDiss = DISSERTATIVAS.filter(d => d.sim === 1);
@@ -622,12 +645,23 @@
           currentObj = OBJETIVAS.filter(q => q.sim === 2);
           currentDiss = DISSERTATIVAS.filter(d => d.sim === 2);
         } else {
+          if (restoreSaved && Array.isArray(state.simRandObjIds) && state.simRandObjIds.length === 12 && Array.isArray(state.simRandDissIds) && state.simRandDissIds.length === 3) {
+            const restoredObj = state.simRandObjIds.map(id => OBJETIVAS.find(q => q.id === id)).filter(Boolean);
+            const restoredDiss = state.simRandDissIds.map(id => DISSERTATIVAS.find(d => d.id === id)).filter(Boolean);
+            if (restoredObj.length === 12 && restoredDiss.length === 3) {
+              currentObj = restoredObj;
+              currentDiss = restoredDiss;
+              return;
+            }
+          }
           const mats = ['Bacteriologia', 'Micologia', 'Virologia', 'Parasitologia'];
           currentObj = mats.flatMap(m => shuffleCopy(OBJETIVAS.filter(q => q.mat === m)).slice(0, 3));
           const dBact = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Bacteriologia'))[0];
           const dMico = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Micologia'))[0];
           const dVP = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Virologia' || d.mat === 'Parasitologia'))[0];
           currentDiss = [dBact, dMico, dVP];
+          state.simRandObjIds = currentObj.map(q => q.id);
+          state.simRandDissIds = currentDiss.map(d => d.id);
         }
       }
 
@@ -773,14 +807,18 @@
         updateExamBanner();
       }
 
-      function loadExam(mode) {
-        currentExamMode = mode;
-        state.simObjGraded = false;
+      function loadExam(mode, resetGraded) {
+        const validMode = ['sim1', 'sim2', 'rand'].includes(mode) ? mode : 'sim1';
+        currentExamMode = validMode;
+        state.examMode = validMode;
+        if (resetGraded) {
+          state.simObjGraded = false;
+        }
+        buildExamQuestions(validMode, !resetGraded);
         saveState();
         document.querySelectorAll('[data-exam]').forEach(b => {
-          b.classList.toggle('secondary', b.dataset.exam !== mode);
+          b.classList.toggle('secondary', b.dataset.exam !== validMode);
         });
-        buildExamQuestions(mode);
         renderExam();
       }
 
@@ -788,7 +826,8 @@
         btn.addEventListener('click', () => {
           if (confirm('Carregar este modo de simulado? As marcações das objetivas deste painel serão reabertas para nova tentativa.')) {
             state.simObjAns = {};
-            loadExam(btn.dataset.exam);
+            resetExamTimer();
+            loadExam(btn.dataset.exam, true);
           }
         });
       });
@@ -811,7 +850,7 @@
       window.AgentesLabs.init(document.getElementById('labs-root'), state, saveState);
       rebuildFlashDeck();
       initRelampago();
-      loadExam('sim1');
+      loadExam(state.examMode || 'sim1', false);
 
       const initialHash = location.hash.replace('#', '');
       if (['estudar', 'flashcards', 'relampago', 'simulado'].includes(initialHash)) {
