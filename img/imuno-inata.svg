@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bgInata" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2936"/>
+      <stop offset="55%" stop-color="#0b1f2c"/>
+      <stop offset="100%" stop-color="#071520"/>
+    </linearGradient>
+    <radialGradient id="macroGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </radialGradient>
+    <radialGradient id="neutroGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="vesselWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#be123c"/>
+      <stop offset="50%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="macRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bgInata)"/>
+  <circle cx="170" cy="145" r="120" fill="#14b8a6" opacity="0.12"/>
+  <circle cx="490" cy="115" r="110" fill="#38bdf8" opacity="0.12"/>
+
+  <!-- Vaso sanguíneo na base com diapedese -->
+  <rect x="0" y="255" width="640" height="105" fill="#4c0519" opacity="0.85"/>
+  <!-- Células endoteliais superiores (com fenda para diapedese) -->
+  <g fill="url(#vesselWall)" stroke="#fda4af" stroke-width="1.5">
+    <rect x="8" y="242" width="118" height="22" rx="11"/>
+    <rect x="134" y="242" width="118" height="22" rx="11"/>
+    <rect x="260" y="242" width="95" height="22" rx="11"/>
+    <rect x="415" y="242" width="108" height="22" rx="11"/>
+    <rect x="530" y="242" width="104" height="22" rx="11"/>
+  </g>
+  <!-- Hemácias no vaso -->
+  <ellipse cx="95" cy="312" rx="22" ry="12" fill="#f43f5e" opacity="0.85"/>
+  <ellipse cx="210" cy="322" rx="20" ry="11" fill="#e11d48" opacity="0.85"/>
+  <ellipse cx="520" cy="310" rx="22" ry="12" fill="#f43f5e" opacity="0.85"/>
+
+  <!-- Neutrófilo fazendo diapedese (passando pela fenda em x=385) -->
+  <g transform="translate(385, 240)">
+    <path d="M-24,28 C-34,6 -20,-14 -16,-32 C-12,-52 14,-54 22,-34 C30,-14 34,8 22,30 C10,48 -14,48 -24,28 Z" fill="url(#neutroGrad)" stroke="#fef3c7" stroke-width="2.5"/>
+    <!-- Núcleo multilobulado -->
+    <circle cx="-6" cy="-24" r="7.5" fill="#78350f"/>
+    <circle cx="8" cy="-12" r="7" fill="#78350f"/>
+    <circle cx="-4" cy="4" r="7.5" fill="#78350f"/>
+    <path d="M-6 -24 L8 -12 L-4 4" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+    <!-- Grânulos -->
+    <circle cx="-13" cy="-8" r="2.5" fill="#fffbeb"/>
+    <circle cx="13" cy="4" r="2.5" fill="#fffbeb"/>
+    <circle cx="6" cy="20" r="2.5" fill="#fffbeb"/>
+  </g>
+
+  <!-- Rastro quimiotático (C5a) -->
+  <g fill="#fbbf24" opacity="0.8">
+    <circle cx="385" cy="166" r="4"/>
+    <circle cx="372" cy="144" r="3.5"/>
+    <circle cx="354" cy="126" r="3"/>
+    <circle cx="332" cy="112" r="2.5"/>
+  </g>
+
+  <!-- Macrófago sentinela englobando patógeno (esquerda) -->
+  <g transform="translate(175, 138)">
+    <!-- Pseudópodes ameboides -->
+    <path d="M-78,-24 C-92,-56 -48,-82 -12,-70 C20,-88 64,-70 76,-34 C94,-16 86,28 52,32 C72,56 38,84 4,70 C-30,86 -72,68 -74,28 C-98,12 -96,-12 -78,-24 Z" fill="url(#macroGrad)" stroke="#99f6e4" stroke-width="3"/>
+    <!-- Núcleo em rim -->
+    <path d="M-42,-16 C-48,-40 -14,-44 -6,-24 C2,-6 -12,26 -32,20 C-44,16 -38,-4 -42,-16 Z" fill="#134e4a" opacity="0.9"/>
+    <!-- Fagossomo com bactéria capturada -->
+    <circle cx="32" cy="6" r="24" fill="#042f2e" stroke="#5eead4" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="20" y="-2" width="24" height="14" rx="7" fill="#fb7185" transform="rotate(-22 32 6)"/>
+    <!-- Receptores TLR na superfície -->
+    <path d="M62 -50 L76 -64" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="78" cy="-66" r="5" fill="#facc15"/>
+    <path d="M-54 -56 L-68 -70" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-70" cy="-72" r="5" fill="#facc15"/>
+  </g>
+
+  <!-- Membrana do patógeno com Poro do Complemento MAC (direita superior) -->
+  <g transform="translate(505, 118)">
+    <!-- Curva de bicamada fosfolipídica -->
+    <path d="M-95,38 Q0,2 95,38 L95,62 Q0,26 -95,62 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <g fill="#f472b6">
+      <circle cx="-80" cy="36" r="5"/><circle cx="-62" cy="30" r="5"/><circle cx="-44" cy="25" r="5"/>
+      <circle cx="44" cy="25" r="5"/><circle cx="62" cy="30" r="5"/><circle cx="80" cy="36" r="5"/>
+    </g>
+    <!-- Barril do MAC (poli-C9 + C5b-C8) -->
+    <ellipse cx="0" cy="-2" rx="36" ry="14" fill="#1e1b4b" stroke="#60a5fa" stroke-width="3"/>
+    <path d="M-36,-2 L-30,44 C-16,54 16,54 30,44 L36,-2" fill="url(#macRing)" stroke="#bae6fd" stroke-width="2.5" opacity="0.92"/>
+    <ellipse cx="0" cy="-2" rx="22" ry="8" fill="#020617"/>
+    <!-- Fluxo entrando pelo poro -->
+    <g fill="#38bdf8">
+      <circle cx="0" cy="-32" r="4.5"/>
+      <circle cx="-12" cy="-20" r="3.5"/>
+      <circle cx="12" cy="-20" r="3.5"/>
+      <circle cx="0" cy="18" r="4"/>
+      <circle cx="-6" cy="54" r="3.5"/>
+      <circle cx="8" cy="60" r="3.5"/>
+    </g>
+  </g>
+</svg>
