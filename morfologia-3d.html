@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142441">
+  <meta name="description" content="Estúdio Visual 3D de Morfologia & Anatomia Veterinária (FAM · 14 PDFs): Histologia, Cardiovascular, Respiratório, Digestório, Urinário, Genital Feminino/Masculino, Olhos, Orelha, flashcards, relâmpago e simulados 12+3 (A–D).">
+  <title>Morfologia &amp; Anatomia 3D · Bibia Estudos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shared-ui.css">
+  <style>
+    .ag-panel { display: none; }
+    .ag-panel.active { display: block; }
+    .ag-card { margin-bottom: 18px; }
+    .ag-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .ag-head h2, .ag-head h3 { margin: 0; }
+    .ag-muted { color: var(--muted); font-size: .89rem; }
+
+    /* Grid 4x2 desktop / 2x4 tablet / 1 col mobile para os 8 blocos de Morfologia */
+    .lab-subj-grid.morfo-subj-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .lab-subj-card {
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 0;
+      text-align: left;
+      overflow: hidden;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .lab-subj-card:hover { transform: translateY(-2px); border-color: #9bb0ef; }
+    .lab-subj-card.active { border-color: var(--blue); box-shadow: 0 8px 24px rgba(56, 86, 235, 0.16); background: #f8faff; }
+    .lab-hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+    }
+    .lab-hero-icon { font-size: 1.5rem; line-height: 1; }
+    .lab-subj-body { padding: 11px 13px 13px; }
+    .lab-subj-body strong { display: block; font-size: .95rem; color: var(--ink); }
+    .lab-subj-body p { margin: 5px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    .lab-lesson-nav { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .lab-lesson-pill { border: 1px solid var(--line); background: #f8faff; color: var(--ink); padding: 8px 13px; border-radius: 10px; font-size: .84rem; font-weight: 650; }
+    .lab-lesson-pill:hover { border-color: #9bb0ef; }
+    .lab-lesson-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .lab-lesson-pill.done:not(.active) { background: #eaf8f2; border-color: #91d3b7; color: #165b44; }
+
+    .lab-explainer { margin-bottom: 14px; }
+    .lab-explainer h3 { margin: 0 0 6px; font-size: 1.18rem; }
+    .lab-explainer p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .lab-stage-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #1e3a5f; background: #0f1c34; }
+    .lab-3d-canvas { width: 100%; height: 360px; }
+    .lab-3d-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 13px; background: #142441; color: #cbd5e1; font-size: .79rem; }
+    .lab-subhead { font-size: .77rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 6px; }
+    .lab-subhead:first-child { margin-top: 0; }
+    .lab-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .lab-callout { background: #f1f5ff; border: 1px solid #c7d4ed; border-radius: 12px; padding: 13px 15px; font-size: .91rem; color: var(--ink); }
+    .lab-svg-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .lab-mini-card { background: #fbfcff; border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-size: .88rem; }
+    .lab-mini-card p { margin: 6px 0 0; color: var(--muted); }
+    .lab-cycle-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .lab-cycle-node { border: 1px solid var(--line); background: #f8fafc; border-radius: 12px; padding: 12px 10px; text-align: center; font-size: .83rem; transition: all .2s; }
+    .lab-cycle-node.active { border-color: var(--teal); background: #eaf8f2; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(9, 136, 121, 0.14); }
+    .lab-cycle-num { width: 28px; height: 28px; border-radius: 999px; background: #cbd5e1; color: #0f172a; display: inline-grid; place-items: center; font-weight: 800; font-size: .82rem; margin-bottom: 6px; }
+    .lab-cycle-node.active .lab-cycle-num { background: var(--teal); color: #fff; }
+    .lab-lesson-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+    /* Chips, Flashcards, Relâmpago, Simulado */
+    .ag-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .ag-chip { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 7px 12px; border-radius: 999px; font-size: .82rem; font-weight: 650; }
+    .ag-chip:hover { border-color: #a3b3e7; }
+    .ag-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .ag-flash-stage { perspective: 1100px; margin: 12px 0 18px; }
+    .ag-flashcard { display: grid; position: relative; width: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .ag-flashcard.flipped { transform: rotateY(180deg); }
+    .ag-face { grid-area: 1 / 1; position: relative; min-height: 260px; overflow-y: auto; backface-visibility: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow); }
+    .ag-back { transform: rotateY(180deg); background: #f1f5ff; border-color: #b7c7f2; }
+    .ag-fq { font-size: 1.14rem; font-weight: 700; text-align: center; margin: auto 0; line-height: 1.45; }
+    .ag-fa { font-size: 1.01rem; text-align: center; margin: auto 0; color: var(--ink); line-height: 1.55; }
+    .ag-fc-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .ag-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .ag-stat { background: #f3f6fc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: center; }
+    .ag-stat strong { display: block; font-size: 1.3rem; color: var(--blue); }
+    .ag-stat span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+    .ag-opts { display: grid; gap: 10px; margin-top: 12px; }
+    .ag-opt { text-align: left; padding: 13px 15px; border: 1px solid #dbe2ee; border-radius: 12px; background: #fff; color: var(--ink); font-size: .95rem; display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+    .ag-opt:hover:not(:disabled) { border-color: #a3b3e7; background: #f9faff; }
+    .ag-opt.selected { border-color: var(--blue); background: #edf1ff; font-weight: 600; }
+    .ag-fb { margin-top: 12px; padding: 14px 16px; border-radius: 12px; font-size: .91rem; display: none; }
+    .ag-fb.show { display: block; }
+    .ag-fb.ok { background: #e9f7f0; color: #215740; border: 1px solid #91d3b7; }
+    .ag-fb.warn { background: #fff7e5; color: #755515; border: 1px solid #f59e0b; }
+    .ag-fb.err { background: #fff1ed; color: #883c2c; border: 1px solid #e5abb1; }
+    .ag-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: #e9eefb; border: 1px solid #c7d4ed; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+    .ag-timer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 700; background: #fff; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); }
+    .ag-subitem { border: 1px solid var(--line); border-radius: 12px; padding: 15px; margin-top: 12px; background: #fbfcff; }
+    .ag-subitem textarea { width: 100%; min-height: 72px; margin-top: 9px; padding: 10px 12px; border: 1px solid #c7d3e5; border-radius: 9px; font: inherit; font-size: .92rem; color: var(--ink); background: #fff; resize: vertical; }
+    .ag-espelho { display: none; margin-top: 10px; padding: 13px 15px; background: #f1f5ff; border: 1px solid #c7d4ed; border-radius: 10px; font-size: .9rem; color: var(--ink); }
+    .ag-espelho.show { display: block; }
+    .ag-crit { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .ag-crit label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: .87rem; }
+    .ag-crit input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--teal); }
+
+    @media (max-width: 1100px) {
+      .lab-subj-grid.morfo-subj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .lab-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .lab-subj-grid.morfo-subj-grid { grid-template-columns: 1fr !important; }
+      .lab-3d-canvas { height: 270px; }
+      .ag-flashcard, .ag-face { min-height: 300px; }
+      .ag-face { padding: 18px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="pdf-catalog.js" defer></script>
+  <script src="shared-ui.js" defer></script>
+  <script src="exam-engine.js" defer></script>
+  <script src="morfo-3d.js" defer></script>
+  <script src="morfo-labs.js" defer></script>
+  <script src="morfo-data.js" defer></script>
+</head>
+<body data-page="morfologia">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span>
+    </a>
+    <nav class="site-nav subject-switch" aria-label="Navegação global">
+      <a class="site-nav-link subject-pill" href="index.html" data-page="hub"><span class="site-nav-main">Início (Central)</span></a>
+      <a class="site-nav-link subject-pill active" href="morfologia-3d.html" data-page="morfologia" aria-current="page"><span class="site-nav-main">Morfologia 3D</span></a>
+      <a class="site-nav-link subject-pill" href="agentes-infecciosos.html" data-page="agentes"><span class="site-nav-main">Agentes 3D</span></a>
+      <a class="site-nav-link subject-pill" href="imunologia-3d.html" data-page="imunologia"><span class="site-nav-main">Imuno 3D</span><span class="site-nav-count">REC.</span></a>
+      <a class="site-nav-link subject-pill" href="biblioteca-pdfs.html" data-page="biblioteca"><span class="site-nav-main">Biblioteca PDFs</span><span class="site-nav-count">23</span></a>
+      <a class="site-nav-link subject-pill" href="caderno-classico.html" data-page="caderno"><span class="site-nav-main">Caderno Clássico</span></a>
+    </nav>
+    <div class="sidebar-label">MORFOLOGIA &amp; ANATOMIA</div>
+    <nav id="nav" class="nav-4" aria-label="Modos de estudo">
+      <a class="nav-link active" href="#estudar" data-tab="estudar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Estudar 3D</a>
+      <a class="nav-link" href="#flashcards" data-tab="flashcards"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="17" rx="3"/><path d="M3 7v13a2 2 0 0 0 2 2h11M10 8h6M10 12h6"/></svg>Flashcards</a>
+      <a class="nav-link" href="#relampago" data-tab="relampago"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Relâmpago</a>
+      <a class="nav-link" href="#simulado" data-tab="simulado"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Provas &amp; Simulados</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="mini-book" aria-hidden="true">✦</span>
+      <strong>Morfologia &amp; Anatomia 3D</strong>
+      <p>14 PDFs FAM · 16 modelos 3D comparados por espécie, bancada prática e simulados com 2ª chance.</p>
+      <span class="local-label">Progresso salvo neste navegador</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <nav class="breadcrumb" aria-label="Onde você está">
+        <a href="index.html">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-cur" aria-current="page">Morfologia &amp; Anatomia 3D</span>
+      </nav>
+      <div class="topbar-actions">
+        <a href="biblioteca-pdfs.html?materia=morfologia" class="topbar-link">14 PDFs de Morfologia <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
+
+    <main id="main" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">ESTÚDIO VISUAL 3D · MEDICINA VETERINÁRIA · 14 PDFS</div>
+          <h1>Morfologia &amp; Anatomia Veterinária</h1>
+          <p class="lead">Histologia, Cardiovascular, Respiratório, Digestório, Urinário, Genital Feminino/Masculino, Olhos e Orelha em <strong>16 modelos 3D</strong> comparando espécies domésticas (cão, gato, bovino, equino, suíno e aves) + bancada prática e simulados.</p>
+        </div>
+        <button type="button" class="button secondary" id="btn-reset-all" style="font-size:.84rem;padding:9px 14px;">Resetar progresso</button>
+      </div>
+
+      <section id="tab-estudar" class="ag-panel active">
+        <div id="labs-root"></div>
+      </section>
+
+      <section id="tab-flashcards" class="ag-panel" hidden>
+        <div class="card ag-card">
+          <div class="ag-head">
+            <h2 id="flash-heading">Modo "Tomar Matéria" — Flashcards de Morfologia</h2>
+            <span id="flash-mastery" class="ag-tag ag-morfo">0 / 0 dominados</span>
+          </div>
+          <p class="ag-muted" style="margin:0 0 12px;">Leia a frente e responda sem olhar; clique na carta (ou aperte <strong>Espaço</strong>) para conferir a resposta e os links exatos dos PDFs.</p>
+          <div class="ag-filters" id="flash-filters">
+            <button type="button" class="ag-chip active" data-mat="todas">Todas</button>
+            <button type="button" class="ag-chip" data-mat="Histologia">Histologia</button>
+            <button type="button" class="ag-chip" data-mat="Cardiovascular">Cardiovascular</button>
+            <button type="button" class="ag-chip" data-mat="Respiratório">Respiratório</button>
+            <button type="button" class="ag-chip" data-mat="Digestório">Digestório</button>
+            <button type="button" class="ag-chip" data-mat="Urinário">Urinário</button>
+            <button type="button" class="ag-chip" data-mat="Genital Feminino">Genital Feminino</button>
+            <button type="button" class="ag-chip" data-mat="Genital Masculino">Genital Masculino</button>
+            <button type="button" class="ag-chip" data-mat="Olhos e Orelha">Olhos e Orelha</button>
+            <button type="button" class="button secondary" id="btn-flash-pending" style="padding:7px 12px;font-size:.83rem;">Só pendentes</button>
+            <button type="button" class="button secondary" id="btn-flash-shuffle" style="padding:7px 12px;font-size:.83rem;">Embaralhar</button>
+          </div>
+          <div class="ag-flash-stage">
+            <div class="ag-flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Virar flashcard">
+              <div class="ag-face">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span id="fc-tag" class="ag-tag ag-morfo">Sistema</span>
+                  <span id="fc-pos" class="ag-muted">1 / 1</span>
+                </div>
+                <div class="ag-fq" id="fc-q">Carregando...</div>
+                <div class="ag-muted" style="text-align:center;">Clique ou aperte Espaço para ver a resposta</div>
+              </div>
+              <div class="ag-face ag-back">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="ag-tag ag-geral">Resposta Esperada</span>
+                  <span id="fc-status" class="ag-muted">Pendente</span>
+                </div>
+                <div class="ag-fa" id="fc-a">Resposta</div>
+                <div class="ag-muted" style="text-align:center;">Clique para voltar à pergunta</div>
+              </div>
+            </div>
+          </div>
+          <div class="ag-fc-controls">
+            <div class="button-row">
+              <button type="button" class="button secondary" id="btn-fc-prev">← Anterior</button>
+              <button type="button" class="button secondary" id="btn-fc-next">Próxima →</button>
+            </div>
+            <div class="button-row">
+              <button type="button" class="button secondary" id="btn-fc-review">Revisar depois ↻</button>
+              <button type="button" class="button teal" id="btn-fc-ok">Acertei ✓</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-relampago" class="ag-panel" hidden>
+        <div class="card ag-card">
+          <div class="ag-head">
+            <h2 id="rel-heading">Diagnóstico Relâmpago — Casos Anatômicos &amp; Espécies</h2>
+            <button type="button" class="button" id="btn-rel-restart" style="padding:8px 14px;font-size:.85rem;">Nova Rodada Embaralhada</button>
+          </div>
+          <div class="ag-stats">
+            <div class="ag-stat"><strong id="rel-pos">0 / 0</strong><span>Desafio atual</span></div>
+            <div class="ag-stat"><strong id="rel-score">0</strong><span>Acertos</span></div>
+            <div class="ag-stat"><strong id="rel-streak">0</strong><span>Sequência (Combo)</span></div>
+            <div class="ag-stat"><strong id="rel-best">0</strong><span>Recorde salvo</span></div>
+          </div>
+          <div id="rel-stage"></div>
+        </div>
+      </section>
+
+      <section id="tab-simulado" class="ag-panel" hidden>
+        <div class="card ag-card">
+          <div class="ag-head">
+            <h2>Provas &amp; Simulados — Morfologia Veterinária (FAM)</h2>
+            <div class="button-row">
+              <span class="ag-timer" id="exam-timer">00:00</span>
+              <button type="button" class="button secondary" id="btn-timer-toggle" style="padding:8px 12px;font-size:.84rem;">Iniciar Timer</button>
+            </div>
+          </div>
+          <p class="ag-muted" style="margin:0;">Simulados com questões objetivas (múltipla escolha, V ou F, casos clínicos e identificação prática) + 3 questões dissertativas com itens A–D, espelho de correção e explicação alternativa por alternativa.</p>
+        </div>
+
+        <div class="ag-banner" id="exam-summary-banner">
+          <div>
+            <strong id="exam-mode-title">Simulado 1</strong>
+            <div class="ag-muted" id="exam-score-text">Responda as objetivas e confira os espelhos dissertativos (itens A–D).</div>
+          </div>
+          <div class="button-row">
+            <button type="button" class="button" id="btn-grade-obj">Corrigir Objetivas</button>
+            <button type="button" class="button secondary" id="btn-reveal-all-diss">Revelar Todos Espelhos (A–D)</button>
+          </div>
+        </div>
+
+        <h2 style="margin:22px 0 12px;">Parte I — Questões Objetivas</h2>
+        <div id="exam-obj-list"></div>
+
+        <h2 style="margin:28px 0 12px;">Parte II — Questões Dissertativas (Itens A, B, C e D)</h2>
+        <div id="exam-diss-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">Feito para estudar com calma. <span>Bibia Estudos · Morfologia &amp; Anatomia 3D (14 PDFs)</span></footer>
+  </div>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const data = window.MORFO_DATA || { FLASHCARDS: [], RELAMPAGO: [], OBJETIVAS: [], DISSERTATIVAS: [] };
+
+      // Sincroniza chips de filtro caso MORFO_DATA use matérias específicas (ex.: Sentidos vs Olhos e Orelha)
+      if (Array.isArray(data.FLASHCARDS) && data.FLASHCARDS.length > 0) {
+        const filtersEl = document.getElementById('flash-filters');
+        const headingEl = document.getElementById('flash-heading');
+        if (headingEl) {
+          headingEl.textContent = `Modo "Tomar Matéria" — ${data.FLASHCARDS.length} Flashcards`;
+        }
+        if (filtersEl) {
+          const mats = Array.from(new Set(data.FLASHCARDS.map(c => c.mat).filter(Boolean)));
+          const btnPending = document.getElementById('btn-flash-pending');
+          const btnShuffle = document.getElementById('btn-flash-shuffle');
+          const esc = (window.BibiaUI && window.BibiaUI.escapeHtml) || ((v) => String(v ?? ''));
+          filtersEl.innerHTML = `<button type="button" class="ag-chip active" data-mat="todas">Todas (${data.FLASHCARDS.length})</button>` +
+            mats.map(m => `<button type="button" class="ag-chip" data-mat="${esc(m)}">${esc(m)}</button>`).join('');
+          if (btnPending) filtersEl.appendChild(btnPending);
+          if (btnShuffle) filtersEl.appendChild(btnShuffle);
+        }
+      }
+
+      if (Array.isArray(data.RELAMPAGO) && data.RELAMPAGO.length > 0) {
+        const relHead = document.getElementById('rel-heading');
+        if (relHead) {
+          relHead.textContent = `Diagnóstico Relâmpago (${data.RELAMPAGO.length} Casos · 2ª Chance + Dica Fácil)`;
+        }
+      }
+
+      const labsRoot = document.getElementById('labs-root');
+      let tabsApi = null;
+      let studioActive = false;
+
+      const engine = window.BibiaExamEngine.init({
+        storageKey: 'bibia_morfo_v1',
+        dataObjName: 'MORFO_DATA',
+        renderLabDoneFn: (nextState) => {
+          const onEstudar = !tabsApi || tabsApi.getCurrentTab() === 'estudar';
+          if (window.MorfoLabs && labsRoot) {
+            window.MorfoLabs.init(labsRoot, nextState, engine.saveState, { deferRender: !onEstudar });
+            studioActive = onEstudar;
+          }
+        }
+      });
+
+      if (window.MorfoLabs && labsRoot) {
+        window.MorfoLabs.init(labsRoot, engine.getState(), engine.saveState, { deferRender: true });
+      }
+
+      window.BibiaUI.initPage({ pageId: 'morfologia', recordSelfVisit: false });
+
+      tabsApi = window.BibiaUI.initTabs({
+        pageId: 'morfologia',
+        defaultTab: 'estudar',
+        onTabChange: (tab, subId) => {
+          if (tab === 'estudar') {
+            if (subId && window.MorfoLabs && typeof window.MorfoLabs.openLesson === 'function') {
+              window.MorfoLabs.openLesson(subId);
+              studioActive = true;
+            } else if (!studioActive && window.MorfoLabs && typeof window.MorfoLabs.renderStudio === 'function') {
+              window.MorfoLabs.renderStudio();
+              studioActive = true;
+            }
+          } else {
+            studioActive = false;
+            if (window.Morfo3D && typeof window.Morfo3D.dispose === 'function') {
+              window.Morfo3D.dispose();
+            }
+            if (window.MorfoLabs && typeof window.MorfoLabs.stopTimers === 'function') {
+              window.MorfoLabs.stopTimers();
+            }
+          }
+          if (tab !== 'simulado' && engine && typeof engine.pauseExamTimer === 'function') {
+            engine.pauseExamTimer(true);
+          }
+        }
+      });
+
+      const resetAllBtn = document.getElementById('btn-reset-all');
+      if (resetAllBtn) {
+        resetAllBtn.addEventListener('click', () => {
+          if (!confirm('Deseja apagar todo o progresso salvo de Morfologia & Anatomia 3D (lições, flashcards, recorde e simulados)?')) return;
+          engine.resetAllProgress();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

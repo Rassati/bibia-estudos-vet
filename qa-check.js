@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Script automático de QA para Bibia Estudos (Vet).
- * Valida sintaxe JS, HTML inline, assets/links, MODEL_KEYS 3D,
- * bancos de questões (AGENTES_DATA & IMUNO_DATA), regras de simulado/Relâmpago e CSS crítico.
+ * Script automático de QA para Bibia Estudos Vet 2.0.
+ * Valida sintaxe JS, HTML inline, assets/links internos, catálogo dos 23 PDFs,
+ * MODEL_KEYS 3D (Morfo3D, Agentes3D, Imuno3D), bancos de questões (MORFO_DATA,
+ * AGENTES_DATA, IMUNO_DATA), variedade/V-F/2ª chance, paridade Anti-Viés de
+ * Tamanho e regressões críticas de CSS/timers/Cinomose.
  *
  * Uso: node qa-check.js
  */
@@ -43,6 +45,12 @@ const jsFiles = [
   'app.js',
   'core.js',
   'content.js',
+  'pdf-catalog.js',
+  'shared-ui.js',
+  'exam-engine.js',
+  'morfo-data.js',
+  'morfo-3d.js',
+  'morfo-labs.js',
   'agentes-data.js',
   'agentes-3d.js',
   'agentes-labs.js',
@@ -64,8 +72,20 @@ for (const file of jsFiles) {
   }
 }
 
-const htmlFiles = ['index.html', 'agentes-infecciosos.html', 'imunologia-3d.html'];
+const htmlFiles = [
+  'index.html',
+  'morfologia-3d.html',
+  'agentes-infecciosos.html',
+  'imunologia-3d.html',
+  'biblioteca-pdfs.html',
+  'caderno-classico.html'
+];
+
 for (const htmlFile of htmlFiles) {
+  if (!exists(htmlFile)) {
+    fail(`Página HTML ausente: ${htmlFile}`);
+    continue;
+  }
   const html = read(htmlFile);
   const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
   inlineScripts.forEach((m, i) => {
@@ -78,9 +98,10 @@ for (const htmlFile of htmlFiles) {
   });
 }
 
-console.log('\n=== 2. Links internos e assets (HTML + Labs) ===');
+console.log('\n=== 2. Links internos, assets e Catálogo dos 23 PDFs ===');
 for (const htmlFile of htmlFiles) {
-  const html = read(htmlFile);
+  if (!exists(htmlFile)) continue;
+  const html = read(htmlFile).replace(/<script[\s\S]*?<\/script>/gi, '');
   const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/gi)].map(m => m[1]);
   for (const ref of refs) {
     if (/^(?:https?:|data:|mailto:|#)/i.test(ref)) continue;
@@ -104,7 +125,30 @@ for (const labFile of ['agentes-labs.js', 'imuno-labs.js']) {
   }
 }
 
-console.log('\n=== 3. Chaves 3D (MODEL_KEYS vs mount3DStage) ===');
+const pdfSandbox = { window: {}, globalThis: {} };
+pdfSandbox.window = pdfSandbox;
+vm.runInNewContext(read('pdf-catalog.js'), pdfSandbox, { filename: 'pdf-catalog.js' });
+const PDF_CATALOG = pdfSandbox.PDF_CATALOG || {};
+const pdfIds = Object.keys(PDF_CATALOG);
+if (pdfIds.length !== 23) {
+  fail(`PDF_CATALOG deve ter 23 PDFs (achado ${pdfIds.length})`);
+} else {
+  ok(`PDF_CATALOG contém 23 PDFs`);
+}
+
+for (const id of pdfIds) {
+  const entry = PDF_CATALOG[id];
+  if (!entry || !entry.path || !exists(entry.path)) {
+    fail(`PDF ausente em disco: ${id} -> ${entry && entry.path}`);
+  }
+  const baseName = path.basename(entry.path || '');
+  if (!/^[a-z0-9-]+\.pdf$/.test(baseName)) {
+    fail(`Nome de PDF fora do padrão URL-safe: ${entry.path}`);
+  }
+}
+if (errors.length === 0) ok('Todos os 23 PDFs existem em disco com nomes ASCII URL-safe');
+
+console.log('\n=== 3. Chaves 3D (MODEL_KEYS vs *-labs.js) ===');
 function check3DPair(engineFile, labsFile, exportName) {
   const sandbox = { window: {}, globalThis: {} };
   sandbox.window = sandbox;
@@ -124,14 +168,14 @@ function check3DPair(engineFile, labsFile, exportName) {
   for (const m of labsSrc.matchAll(/mount3DStage\([^,]+,\s*'([a-z0-9_]+)'/gi)) {
     usedKeys.add(m[1]);
   }
-  for (const m of labsSrc.matchAll(/\{\s*key:\s*'([a-z0-9_]+)'/gi)) {
-    const k = m[1];
-    if (mod.MODEL_KEYS.includes(k)) usedKeys.add(k);
+  for (const m of labsSrc.matchAll(/mount\([^,]+,\s*'([a-z0-9_]+)'/gi)) {
+    if (mod.MODEL_KEYS.includes(m[1])) usedKeys.add(m[1]);
   }
-  if (labsFile === 'imuno-labs.js') {
-    for (const m of labsSrc.matchAll(/V_TYPES\s*=\s*\[([\s\S]*?)\];/g)) {
-      for (const km of m[1].matchAll(/key:\s*'([a-z0-9_]+)'/g)) usedKeys.add(km[1]);
-    }
+  for (const m of labsSrc.matchAll(/\{\s*key:\s*'([a-z0-9_]+)'/gi)) {
+    if (mod.MODEL_KEYS.includes(m[1])) usedKeys.add(m[1]);
+  }
+  for (const k of mod.MODEL_KEYS) {
+    if (new RegExp(`['"]${k}['"]`).test(labsSrc)) usedKeys.add(k);
   }
 
   for (const k of usedKeys) {
@@ -147,10 +191,10 @@ function check3DPair(engineFile, labsFile, exportName) {
   ok(`${exportName}: ${mod.MODEL_KEYS.length} chaves 3D verificadas contra ${labsFile}`);
 }
 
+check3DPair('morfo-3d.js', 'morfo-labs.js', 'Morfo3D');
 check3DPair('agentes-3d.js', 'agentes-labs.js', 'Agentes3D');
 check3DPair('imuno-3d.js', 'imuno-labs.js', 'Imuno3D');
 
-// Regressão crítica: i_fagocitose highlight keys
 const imuno3dSrc = read('imuno-3d.js');
 if (imuno3dSrc.includes("reg.register('igg_cd32'") && imuno3dSrc.includes("reg.register('c3b_cd35'")) {
   ok('imuno-3d.js registra chaves igg_cd32 e c3b_cd35 no fagócito');
@@ -158,7 +202,68 @@ if (imuno3dSrc.includes("reg.register('igg_cd32'") && imuno3dSrc.includes("reg.r
   fail('imuno-3d.js precisa registrar igg_cd32 e c3b_cd35 em buildFagocitoOpson');
 }
 
-console.log('\n=== 4. Integridade dos bancos de dados (AGENTES_DATA & IMUNO_DATA) ===');
+console.log('\n=== 4. Integridade dos bancos de questões & Anti-Viés de Tamanho ===');
+function validateSrcField(src, label) {
+  if (!src) {
+    fail(`${label}: sem campo src`);
+    return;
+  }
+  const items = Array.isArray(src) ? src : [src];
+  let hasPdfOrExt = false;
+  for (const item of items) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.pdf) {
+      const entry = PDF_CATALOG[item.pdf];
+      if (!entry) {
+        fail(`${label}: pdf '${item.pdf}' não existe em PDF_CATALOG`);
+      } else {
+        const pg = parseInt(item.page, 10);
+        if (!Number.isFinite(pg) || pg < 1 || pg > entry.pages) {
+          fail(`${label}: página inválida (${item.page}) para '${item.pdf}' (1..${entry.pages})`);
+        }
+        hasPdfOrExt = true;
+      }
+    }
+    if (item.ext) hasPdfOrExt = true;
+  }
+  if (!hasPdfOrExt) fail(`${label}: src vazio ou inválido`);
+}
+
+function checkLengthParity(items, groupName) {
+  if (!items.length) return;
+  let strictLong = 0;
+  let sumOk = 0;
+  let sumWr = 0;
+  let wrCount = 0;
+
+  for (const item of items) {
+    const lens = item.opts.map(o => String(o || '').trim().length);
+    const okLen = lens[item.ok];
+    const maxOther = Math.max(...lens.filter((_, idx) => idx !== item.ok));
+    if (okLen > maxOther) strictLong++;
+    sumOk += okLen;
+    lens.forEach((l, idx) => {
+      if (idx !== item.ok) {
+        sumWr += l;
+        wrCount++;
+      }
+    });
+  }
+
+  const maxAllowedLong = Math.floor(items.length / 3);
+  const avgOk = sumOk / items.length;
+  const avgWr = sumWr / Math.max(1, wrCount);
+  const ratio = avgOk / Math.max(1, avgWr);
+
+  if (strictLong > maxAllowedLong) {
+    fail(`${groupName}: viés de tamanho — opção correta é a mais longa em ${strictLong}/${items.length} (máx permitido ${maxAllowedLong})`);
+  }
+  if (ratio < 0.80 || ratio > 1.18) {
+    fail(`${groupName}: razão de caracteres avgOk/avgWr fora da faixa (${ratio.toFixed(3)}, esperado 0.80..1.18)`);
+  }
+  ok(`${groupName}: anti-viés OK (mais longa ${strictLong}/${items.length}, razão=${ratio.toFixed(3)})`);
+}
+
 function checkDataFile(file, exportKey, expected) {
   const sandbox = { window: {} };
   vm.runInNewContext(read(file), sandbox, { filename: file });
@@ -174,28 +279,50 @@ function checkDataFile(file, exportKey, expected) {
   if (OBJETIVAS.length !== expected.obj) fail(`${file}: esperado ${expected.obj} OBJETIVAS, achado ${OBJETIVAS.length}`);
   if (DISSERTATIVAS.length !== expected.diss) fail(`${file}: esperado ${expected.diss} DISSERTATIVAS, achado ${DISSERTATIVAS.length}`);
 
-  const sim1Obj = OBJETIVAS.filter(q => q.sim === 1).length;
-  const sim2Obj = OBJETIVAS.filter(q => q.sim === 2).length;
-  const sim1Diss = DISSERTATIVAS.filter(d => d.sim === 1).length;
-  const sim2Diss = DISSERTATIVAS.filter(d => d.sim === 2).length;
-  if (sim1Obj !== 12 || sim2Obj !== 12) fail(`${file}: sim1/sim2 objetivas devem ter 12 cada (achado ${sim1Obj}/${sim2Obj})`);
-  if (sim1Diss !== 3 || sim2Diss !== 3) fail(`${file}: sim1/sim2 dissertativas devem ter 3 cada (achado ${sim1Diss}/${sim2Diss})`);
+  for (const simNum of [1, 2, 3]) {
+    const simObj = OBJETIVAS.filter(q => q.sim === simNum);
+    const simDiss = DISSERTATIVAS.filter(d => d.sim === simNum);
+    if (simObj.length !== 12) fail(`${file}: sim ${simNum} objetivas deve ter 12 (achado ${simObj.length})`);
+    if (simDiss.length !== 3) fail(`${file}: sim ${simNum} dissertativas deve ter 3 (achado ${simDiss.length})`);
+
+    const vfCount = simObj.filter(q => q.tipo === 'vf').length;
+    const casoCount = simObj.filter(q => q.tipo === 'caso').length;
+    const topoCount = simObj.filter(q => q.tipo === 'topografia').length;
+    if (vfCount < 2 || casoCount < 2 || topoCount < 1) {
+      fail(`${file} sim ${simNum}: variedade insuficiente (vf=${vfCount}, caso=${casoCount}, topo=${topoCount})`);
+    }
+    checkLengthParity(simObj, `${file} sim${simNum}`);
+  }
+  checkLengthParity(RELAMPAGO, `${file} RELAMPAGO`);
 
   FLASHCARDS.forEach((f, i) => {
     if (!f.q || !f.a || !f.mat) fail(`${file} FLASHCARDS[${i}] incompleto`);
+    validateSrcField(f.src, `${file} FLASHCARDS[${i}]`);
   });
 
   RELAMPAGO.forEach((r, i) => {
-    if (!Array.isArray(r.opts) || r.opts.length < 3) fail(`${file} RELAMPAGO[${i}] opções inválidas`);
+    if (!Array.isArray(r.opts) || r.opts.length !== 4) fail(`${file} RELAMPAGO[${i}] precisa de 4 opções`);
     if (typeof r.ok !== 'number' || r.ok < 0 || r.ok >= r.opts.length) fail(`${file} RELAMPAGO[${i}] ok inválido`);
     if (!r.exp || r.exp.trim().length < 10) fail(`${file} RELAMPAGO[${i}] sem explicação`);
     if (!r.dicaErro || r.dicaErro.trim().length < 10) fail(`${file} RELAMPAGO[${i}] sem dicaErro`);
+    validateSrcField(r.src, `${file} RELAMPAGO[${i}]`);
   });
 
   OBJETIVAS.forEach((q, i) => {
     if (!Array.isArray(q.opts) || q.opts.length !== 4) fail(`${file} OBJETIVAS[${i}] precisa ter 4 opções`);
     if (typeof q.ok !== 'number' || q.ok < 0 || q.ok >= q.opts.length) fail(`${file} OBJETIVAS[${i}] ok inválido`);
-    if (!q.exp || q.exp.trim().length < 10) fail(`${file} OBJETIVAS[${i}] sem explicação`);
+    if (!q.exp || q.exp.trim().length < 10) fail(`${file} OBJETIVAS[${i}] sem exp`);
+    if (!q.dicaErro || q.dicaErro.trim().length < 10) fail(`${file} OBJETIVAS[${i}] sem dicaErro`);
+    if (!Array.isArray(q.explicacaoOpcoes) || q.explicacaoOpcoes.length !== 4 || q.explicacaoOpcoes.some(e => !e || e.trim().length < 8)) {
+      fail(`${file} OBJETIVAS[${i}] (${q.id}) precisa de explicacaoOpcoes[4] completo`);
+    }
+    if (!['mc', 'vf', 'caso', 'topografia'].includes(q.tipo)) {
+      fail(`${file} OBJETIVAS[${i}] (${q.id}) tipo inválido: ${q.tipo}`);
+    }
+    if (q.tipo === 'vf' && (!Array.isArray(q.afirmacoes) || q.afirmacoes.length < 3)) {
+      fail(`${file} OBJETIVAS[${i}] (${q.id}) tipo 'vf' sem afirmacoes[]`);
+    }
+    validateSrcField(q.src, `${file} OBJETIVAS[${i}] (${q.id})`);
   });
 
   DISSERTATIVAS.forEach((d, i) => {
@@ -207,45 +334,50 @@ function checkDataFile(file, exportKey, expected) {
         fail(`${file} DISSERTATIVAS[${i}] item ${it.letra} sem espelho ou critérios`);
       }
     });
+    validateSrcField(d.src, `${file} DISSERTATIVAS[${i}] (${d.id})`);
   });
 
-  ok(`${file}: ${FLASHCARDS.length} flashcards, ${RELAMPAGO.length} relâmpago c/ dicaErro, ${OBJETIVAS.length} objetivas, ${DISSERTATIVAS.length} dissertativas A–D`);
+  ok(`${file}: ${FLASHCARDS.length} flashcards, ${RELAMPAGO.length} relâmpago, ${OBJETIVAS.length} objetivas (sim 1–3), ${DISSERTATIVAS.length} dissertativas A–D`);
 }
 
-checkDataFile('agentes-data.js', 'AGENTES_DATA', { flash: 36, rel: 20, obj: 24, diss: 6 });
-checkDataFile('imuno-data.js', 'IMUNO_DATA', { flash: 40, rel: 25, obj: 30, diss: 6 });
+checkDataFile('morfo-data.js', 'MORFO_DATA', { flash: 44, rel: 25, obj: 36, diss: 9 });
+checkDataFile('agentes-data.js', 'AGENTES_DATA', { flash: 36, rel: 25, obj: 36, diss: 9 });
+checkDataFile('imuno-data.js', 'IMUNO_DATA', { flash: 40, rel: 25, obj: 36, diss: 9 });
 
 console.log('\n=== 5. Regressões críticas (content.js, timers, estado e CSS) ===');
 const contentSrc = read('content.js');
 if (contentSrc.includes('["CDV","Cinomose canina"]') && !contentSrc.includes('"Cinose, adenovírus')) {
-  ok('content.js grafia correta de "Cinomose" aplicada');
+  ok('content.js grafia correta de "Cinomose" preservada');
 } else {
-  fail('content.js ainda possui grafia incorreta "Cinose" em tabela/opções');
+  fail('content.js com regressão na grafia "Cinomose"');
 }
 
-for (const labFile of ['agentes-labs.js', 'imuno-labs.js']) {
+for (const labFile of ['morfo-labs.js', 'agentes-labs.js', 'imuno-labs.js']) {
   const src = read(labFile);
   if (src.includes('stopTimers: clearActiveTimer')) ok(`${labFile} expõe stopTimers`);
   else fail(`${labFile} não expõe stopTimers`);
 
   if (/\blet timer\s*=/.test(src)) fail(`${labFile} possui timer local sem gerenciamento central (risco de leak)`);
   else ok(`${labFile} sem timers locais órfãos`);
+
+  if (src.includes('renderSourceBadges')) ok(`${labFile} usa renderSourceBadges`);
+  else fail(`${labFile} não chama renderSourceBadges`);
 }
 
-const cssSrc = read('styles.css');
-for (const cls of ['.subject-switch', '.subject-pill', '.badge-new', '.storage-warning']) {
-  if (cssSrc.includes(cls)) ok(`styles.css contém ${cls}`);
-  else fail(`styles.css ausente: ${cls}`);
+const cssSrc = read('styles.css') + '\n' + read('shared-ui.css');
+for (const cls of ['.subject-switch', '.subject-pill', '.storage-warning', '.source-chip', '.exam-mode-bar', '.vf-list', '.opt-explain-list', '.hub-grid', '.pdf-lib-grid']) {
+  if (cssSrc.includes(cls)) ok(`CSS contém ${cls}`);
+  else fail(`CSS ausente: ${cls}`);
 }
 
-for (const page of ['agentes-infecciosos.html', 'imunologia-3d.html']) {
+for (const page of ['morfologia-3d.html', 'agentes-infecciosos.html', 'imunologia-3d.html']) {
   const html = read(page);
-  for (const token of ['id="storage-warning"', 'resetExamTimer', 'stopTimers()', 'dicaErro', 'grid-area: 1 / 1']) {
+  for (const token of ['id="storage-warning"', 'shared-ui.css', 'shared-ui.js', 'pdf-catalog.js', 'exam-engine.js', 'BibiaExamEngine.init', 'stopTimers()']) {
     if (html.includes(token)) ok(`${page} contém '${token}'`);
     else fail(`${page} está sem '${token}'`);
   }
   if (html.includes('Voltar para Imuno &amp; Vacina')) {
-    fail(`${page} ainda contém topbar-link desatualizada "Voltar para Imuno & Vacina"`);
+    fail(`${page} ainda contém topbar-link desatualizada`);
   }
 }
 

@@ -12,13 +12,29 @@
 
   let activeInstance = null;
 
-  function dispose() {
+  function renderFallback(container, message) {
+    if (!container) return;
+    container.innerHTML =
+      '<div style="display:grid;place-items:center;height:100%;min-height:220px;padding:24px;text-align:center;color:#e2e8f0;background:radial-gradient(circle at top,#1e293b,#0f172a);border-radius:12px;">' +
+        '<div>' +
+          '<div style="font-size:1.5rem;margin-bottom:8px;" aria-hidden="true">🧬</div>' +
+          '<p style="margin:0 0 6px;font-weight:700;color:#f8fafc;">Visualizador 3D indisponível neste dispositivo</p>' +
+          '<p style="margin:0;font-size:0.9rem;color:#cbd5e1;">' + message + '</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function dispose(targetContainer) {
     if (!activeInstance) return;
+    if (targetContainer && activeInstance.container && activeInstance.container !== targetContainer) return;
     const inst = activeInstance;
     activeInstance = null;
     if (inst.raf) cancelAnimationFrame(inst.raf);
     if (inst.ro) inst.ro.disconnect();
     if (inst.cleanupEvents) inst.cleanupEvents();
+    if (inst.wheelBtn && inst.wheelBtn.parentNode) {
+      inst.wheelBtn.parentNode.removeChild(inst.wheelBtn);
+    }
     if (inst.scene) {
       inst.scene.traverse((obj) => {
         if (obj.geometry) obj.geometry.dispose();
@@ -448,24 +464,31 @@
     const options = opts || {};
 
     if (!global.THREE) {
-      container.innerHTML = '<div style="padding:24px;text-align:center;color:#e2e8f0;">Visualizador 3D indisponível offline sem Three.js — use os controles visuais ao lado.</div>';
+      renderFallback(container, 'Three.js não carregou offline — use os botões e cartões comparativos ao lado.');
       return null;
     }
     const THREE = global.THREE;
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+      if (!renderer || (typeof renderer.getContext === 'function' && !renderer.getContext())) {
+        throw new Error('Sem contexto WebGL');
+      }
     } catch (err) {
-      container.innerHTML = '<div style="padding:24px;text-align:center;color:#e2e8f0;">Seu navegador está sem WebGL ativo no momento.</div>';
+      renderFallback(container, 'Seu navegador está sem aceleração WebGL ativa no momento.');
       return null;
     }
 
     container.innerHTML = '';
-    const w = Math.max(container.clientWidth || 480, 260);
-    const h = Math.max(container.clientHeight || 340, 260);
+    if (global.getComputedStyle && global.getComputedStyle(container).position === 'static') {
+      container.style.position = 'relative';
+    }
+
+    let lastW = Math.max(container.clientWidth || 0, 320);
+    let lastH = Math.max(container.clientHeight || 0, 260);
     renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
+    renderer.setSize(lastW, lastH, false);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
@@ -474,21 +497,25 @@
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0f1c34);
+    scene.background = new THREE.Color(0x0b162b);
 
-    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-    let camDist = options.distance || 5.4;
+    const camera = new THREE.PerspectiveCamera(42, lastW / lastH, 0.1, 100);
+    const defaultDist = options.distance || 5.4;
+    let camDist = defaultDist;
     camera.position.set(0, 0.55, camDist);
     camera.lookAt(0, 0, 0);
 
-    const amb = new THREE.AmbientLight(0xdbeafe, 0.85);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
-    keyLight.position.set(4, 6, 5);
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.75);
-    rimLight.position.set(-5, -2, -4);
-    scene.add(amb, keyLight, rimLight);
+    const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.65);
+    const amb = new THREE.AmbientLight(0xdbeafe, 0.55);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    keyLight.position.set(4.5, 6.5, 5.5);
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+    fillLight.position.set(-5.0, 2.0, 4.0);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+    rimLight.position.set(-5, -2.5, -4.5);
+    scene.add(hemi, amb, keyLight, fillLight, rimLight);
 
-    const grid = new THREE.GridHelper(10, 12, 0x1e3a5f, 0x162a47);
+    const grid = new THREE.GridHelper(10, 12, 0x25446b, 0x162a47);
     grid.position.y = -2.0;
     scene.add(grid);
 
@@ -498,8 +525,28 @@
 
     let dragging = false;
     let lastX = 0, lastY = 0;
-    let autoSpin = true;
+    let autoSpin = !(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let wheelZoomEnabled = !!options.captureWheel;
     const dom = renderer.domElement;
+
+    // Toggle discreto para evitar sequestro acidental do scroll da página
+    const wheelBtn = document.createElement('button');
+    wheelBtn.type = 'button';
+    wheelBtn.setAttribute('aria-pressed', wheelZoomEnabled ? 'true' : 'false');
+    wheelBtn.title = 'Ativar ou desativar zoom com a roda do mouse sobre o modelo 3D';
+    wheelBtn.style.cssText = 'position:absolute;top:8px;right:8px;z-index:3;padding:4px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.45);background:rgba(15,23,42,0.82);color:#e2e8f0;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px);';
+    const syncWheelBtn = () => {
+      wheelBtn.textContent = wheelZoomEnabled ? 'Zoom Scroll: ON' : 'Zoom Scroll: OFF';
+      wheelBtn.setAttribute('aria-pressed', wheelZoomEnabled ? 'true' : 'false');
+      wheelBtn.style.borderColor = wheelZoomEnabled ? 'rgba(56,189,248,0.85)' : 'rgba(148,163,184,0.45)';
+    };
+    syncWheelBtn();
+    const onWheelBtnClick = () => {
+      wheelZoomEnabled = !wheelZoomEnabled;
+      syncWheelBtn();
+    };
+    wheelBtn.addEventListener('click', onWheelBtnClick);
+    container.appendChild(wheelBtn);
 
     const onDown = (e) => {
       dragging = true;
@@ -523,9 +570,15 @@
       dom.style.cursor = 'grab';
     };
     const onWheel = (e) => {
+      if (!wheelZoomEnabled && !e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       camDist = Math.max(3.1, Math.min(9.5, camDist + (e.deltaY > 0 ? 0.35 : -0.35)));
       camera.position.z = camDist;
+    };
+    const onContextLost = (e) => {
+      e.preventDefault();
+      dispose(container);
+      renderFallback(container, 'O contexto WebGL foi interrompido. Recarregue a aba para reativar o 3D.');
     };
 
     dom.addEventListener('pointerdown', onDown);
@@ -533,32 +586,52 @@
     dom.addEventListener('pointerup', onUp);
     dom.addEventListener('pointercancel', onUp);
     dom.addEventListener('wheel', onWheel, { passive: false });
+    dom.addEventListener('webglcontextlost', onContextLost);
 
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => {
+    const syncSize = () => {
       const nw = container.clientWidth;
       const nh = container.clientHeight;
       if (!nw || !nh) return;
+      if (nw === lastW && nh === lastH) return;
+      lastW = nw;
+      lastH = nh;
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
-    }) : null;
+      renderer.setSize(nw, nh, false);
+    };
+
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(syncSize) : null;
     if (ro) ro.observe(container);
+    global.addEventListener('resize', syncSize);
+    syncSize();
 
     let t0 = performance.now();
     const inst = {
+      container,
       scene,
       renderer,
       ro,
+      wheelBtn,
       raf: null,
       cleanupEvents: () => {
+        wheelBtn.removeEventListener('click', onWheelBtnClick);
         dom.removeEventListener('pointerdown', onDown);
         dom.removeEventListener('pointermove', onMove);
         dom.removeEventListener('pointerup', onUp);
         dom.removeEventListener('pointercancel', onUp);
         dom.removeEventListener('wheel', onWheel);
+        dom.removeEventListener('webglcontextlost', onContextLost);
+        global.removeEventListener('resize', syncSize);
       },
       highlightPart: (partKey) => {
         if (built.partHighlighter) built.partHighlighter(partKey);
+      },
+      highlight: (partKey) => {
+        if (built.partHighlighter) built.partHighlighter(partKey);
+      },
+      setWheelZoom: (enabled) => {
+        wheelZoomEnabled = !!enabled;
+        syncWheelBtn();
       },
       zoom: (delta) => {
         camDist = Math.max(3.1, Math.min(9.5, camDist + delta));
@@ -566,15 +639,19 @@
       },
       resetView: () => {
         built.root.rotation.set(0, 0, 0);
-        camDist = options.distance || 5.4;
+        camDist = defaultDist;
         camera.position.z = camDist;
-        autoSpin = true;
+        autoSpin = !(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
     };
     activeInstance = inst;
 
     function animate(now) {
       if (activeInstance !== inst) return;
+      if (container.clientWidth > 0 && container.clientHeight > 0 &&
+          (container.clientWidth !== lastW || container.clientHeight !== lastH)) {
+        syncSize();
+      }
       const sec = (now - t0) / 1000;
       if (autoSpin) built.root.rotation.y += 0.007;
       if (built.updater) built.updater(sec);

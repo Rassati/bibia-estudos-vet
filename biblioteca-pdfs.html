@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142441">
+  <meta name="description" content="Biblioteca completa com os 23 PDFs de Medicina Veterinária organizados por matéria: Morfologia (14), Agentes Infecciosos (4) e Imunologia (5).">
+  <title>Biblioteca de PDFs (23) · Bibia Estudos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shared-ui.css">
+  <script src="pdf-catalog.js" defer></script>
+  <script src="shared-ui.js" defer></script>
+</head>
+<body data-page="biblioteca">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span>
+    </a>
+    <nav class="site-nav subject-switch" aria-label="Navegação global">
+      <a class="site-nav-link subject-pill" href="index.html" data-page="hub"><span class="site-nav-main">Início (Central)</span></a>
+      <a class="site-nav-link subject-pill" href="morfologia-3d.html" data-page="morfologia"><span class="site-nav-main">Morfologia 3D</span></a>
+      <a class="site-nav-link subject-pill" href="agentes-infecciosos.html" data-page="agentes"><span class="site-nav-main">Agentes 3D</span></a>
+      <a class="site-nav-link subject-pill" href="imunologia-3d.html" data-page="imunologia"><span class="site-nav-main">Imuno 3D</span><span class="site-nav-count">REC.</span></a>
+      <a class="site-nav-link subject-pill active" href="biblioteca-pdfs.html" data-page="biblioteca" aria-current="page"><span class="site-nav-main">Biblioteca PDFs</span><span class="site-nav-count">23</span></a>
+      <a class="site-nav-link subject-pill" href="caderno-classico.html" data-page="caderno"><span class="site-nav-main">Caderno Clássico</span></a>
+    </nav>
+    <div class="sidebar-label">ACERVO DE AULAS</div>
+    <nav id="nav" class="nav-4" aria-label="Filtrar PDFs por matéria">
+      <a class="nav-link active" href="#todos" data-lib-filter="todos" aria-current="page">Todos (23)</a>
+      <a class="nav-link" href="#morfologia" data-lib-filter="morfologia">Morfologia (14)</a>
+      <a class="nav-link" href="#agentes" data-lib-filter="agentes">Agentes (4)</a>
+      <a class="nav-link" href="#imunologia" data-lib-filter="imunologia">Imuno (5)</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="mini-book" aria-hidden="true">✦</span>
+      <strong>23 PDFs Oficiais</strong>
+      <p>Slides das aulas, roteiros práticos FAM e diretrizes WSAVA 2024 em um só lugar.</p>
+      <span class="local-label">Abertura direta em nova aba</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <nav class="breadcrumb" aria-label="Onde você está">
+        <a href="index.html">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-cur" aria-current="page">Biblioteca de PDFs (23)</span>
+      </nav>
+      <div class="topbar-actions">
+        <a href="index.html" class="topbar-link">Central de Estudos <span aria-hidden="true">←</span></a>
+      </div>
+    </header>
+    <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode consultar todos os PDFs normalmente.</div>
+
+    <main id="main" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">ACERVO COMPLETO · SLIDES E ROTEIROS</div>
+          <h1>Biblioteca de PDFs</h1>
+          <p class="lead">Todos os <strong>23 materiais oficiais</strong> das disciplinas de Morfologia &amp; Anatomia (14), Agentes Infecciosos (4) e Imunologia &amp; Vacinação (5), com contagem de páginas e abertura direta.</p>
+        </div>
+        <span class="pill" id="pdf-count-pill">23 de 23 PDFs</span>
+      </div>
+
+      <section class="card ag-card" style="margin-bottom:22px;">
+        <div class="pdf-toolbar">
+          <div class="ag-filters" id="pdf-subject-filters" style="margin-bottom:0;">
+            <button type="button" class="ag-chip active" data-mat-filter="todos">Todos (23)</button>
+            <button type="button" class="ag-chip" data-mat-filter="morfologia">Morfologia &amp; Anatomia (14)</button>
+            <button type="button" class="ag-chip" data-mat-filter="agentes">Agentes Infecciosos (4)</button>
+            <button type="button" class="ag-chip" data-mat-filter="imunologia">Imunologia &amp; WSAVA (5)</button>
+          </div>
+          <div class="pdf-search-wrap">
+            <label for="pdf-search" class="sr-only">Buscar PDF por título ou assunto</label>
+            <input id="pdf-search" class="pdf-search-input" type="search" placeholder="Buscar por tema, sistema ou professor..." autocomplete="off">
+          </div>
+        </div>
+        <p class="ag-muted" id="pdf-filter-status" style="margin:0;">Mostrando todos os 23 PDFs agrupados por matéria.</p>
+      </section>
+
+      <div id="pdf-library-root"></div>
+
+      <section class="card ag-card" style="margin-top:26px;">
+        <div class="ag-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px;">EXTRAS DO CADERNO CLÁSSICO</div>
+            <h2>Guias Imprimíveis de Exercícios</h2>
+          </div>
+          <a class="button secondary" href="caderno-classico.html">Ir para o Caderno Clássico →</a>
+        </div>
+        <div class="pdf-lib-grid">
+          <article class="card pdf-card">
+            <div class="pdf-card-top">
+              <span class="ag-tag ag-geral">Caderno Clássico</span>
+              <span class="pdf-pages-pill">14 páginas</span>
+            </div>
+            <h3>Guia de Exercícios (para imprimir)</h3>
+            <p>Questões de imunologia, hipersensibilidade alimentar e vacinação com espaço para responder à mão.</p>
+            <div class="pdf-card-footer">
+              <a class="button secondary" href="guia-exercicios.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+            </div>
+          </article>
+          <article class="card pdf-card">
+            <div class="pdf-card-top">
+              <span class="ag-tag ag-geral">Caderno Clássico</span>
+              <span class="pdf-pages-pill">Gabarito</span>
+            </div>
+            <h3>Guia com Respostas Comentadas</h3>
+            <p>Versão completa com todas as lacunas preenchidas, tabelas resolvidas e explicações comentadas.</p>
+            <div class="pdf-card-footer">
+              <a class="button secondary" href="guia-com-respostas.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <noscript>
+        <section class="card ag-card">
+          <h2>Lista direta dos 23 PDFs</h2>
+          <ul>
+            <li><a href="pdfs/morfologia/introducao-histologia.pdf" target="_blank" rel="noopener">Introdução da Histologia — Aula 01 (20 p.)</a></li>
+            <li><a href="pdfs/morfologia/lista-estruturas-urinario-coracao.pdf" target="_blank" rel="noopener">Lista de Estruturas Anatômicas — Urinário e Coração (2 p.)</a></li>
+            <li><a href="pdfs/morfologia/cardiovascular-vasos-circulacao.pdf" target="_blank" rel="noopener">Sistema Cardiovascular — Vasos e Circulação (8 p.)</a></li>
+            <li><a href="pdfs/morfologia/pratica-digestorio-respiratorio-cardiovascular.pdf" target="_blank" rel="noopener">Aula Prática — Digestório, Respiratório e Cardiovascular (36 p.)</a></li>
+            <li><a href="pdfs/morfologia/sistema-respiratorio.pdf" target="_blank" rel="noopener">Anatomia do Sistema Respiratório (50 p.)</a></li>
+            <li><a href="pdfs/morfologia/digestorio-aula-02.pdf" target="_blank" rel="noopener">Sistema Digestório [Aula 02] (46 p.)</a></li>
+            <li><a href="pdfs/morfologia/digestorio-aula-03.pdf" target="_blank" rel="noopener">Sistema Digestório [Aula 03] (50 p.)</a></li>
+            <li><a href="pdfs/morfologia/urinario-macroscopia.pdf" target="_blank" rel="noopener">Aspectos Macroscópicos do Sistema Urinário (52 p.)</a></li>
+            <li><a href="pdfs/morfologia/urinario-microscopia.pdf" target="_blank" rel="noopener">Sistema Urinário — Microscopia e Néfron (5 p.)</a></li>
+            <li><a href="pdfs/morfologia/pratica-sistema-urinario.pdf" target="_blank" rel="noopener">Aula Prática — Sistema Urinário (7 p.)</a></li>
+            <li><a href="pdfs/morfologia/genital-feminino.pdf" target="_blank" rel="noopener">Órgãos Genitais Femininos (24 p.)</a></li>
+            <li><a href="pdfs/morfologia/genital-masculino.pdf" target="_blank" rel="noopener">Órgãos Genitais Masculinos: Anatomia (46 p.)</a></li>
+            <li><a href="pdfs/morfologia/olhos.pdf" target="_blank" rel="noopener">Olhos — Bulbo do Olho e Anexos (11 p.)</a></li>
+            <li><a href="pdfs/morfologia/orelha.pdf" target="_blank" rel="noopener">Orelha — Órgão Vestibulococlear (13 p.)</a></li>
+            <li><a href="pdfs/agentes/bacteriologia.pdf" target="_blank" rel="noopener">Bacteriologia (33 p.)</a></li>
+            <li><a href="pdfs/agentes/micologia.pdf" target="_blank" rel="noopener">Micologia Básica (27 p.)</a></li>
+            <li><a href="pdfs/agentes/virologia.pdf" target="_blank" rel="noopener">Virologia (23 p.)</a></li>
+            <li><a href="pdfs/agentes/parasitologia.pdf" target="_blank" rel="noopener">Parasitologia (15 p.)</a></li>
+            <li><a href="pdfs/imunologia/componentes-sistema-imune.pdf" target="_blank" rel="noopener">Componentes do Sistema Imunológico (23 p.)</a></li>
+            <li><a href="pdfs/imunologia/imunidade-inata.pdf" target="_blank" rel="noopener">Imunidade Inata (28 p.)</a></li>
+            <li><a href="pdfs/imunologia/resposta-adaptativa.pdf" target="_blank" rel="noopener">Sistema Imune Adaptativo (26 p.)</a></li>
+            <li><a href="pdfs/imunologia/anticorpo-resposta-humoral.pdf" target="_blank" rel="noopener">Anticorpos e Resposta Humoral (20 p.)</a></li>
+            <li><a href="pdfs/imunologia/wsava-vacinacao-2024.pdf" target="_blank" rel="noopener">Diretrizes WSAVA 2024 para Vacinação (40 p.)</a></li>
+          </ul>
+        </section>
+      </noscript>
+    </main>
+
+    <footer class="app-footer">Feito para estudar com calma. <span>Bibia Estudos · Biblioteca de 23 PDFs</span></footer>
+  </div>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.BibiaUI) {
+        window.BibiaUI.initPage({ pageId: 'biblioteca' });
+      }
+
+      const catalog = window.PDF_CATALOG || {};
+      const getHref = window.getPdfHref || ((id) => (catalog[id] ? catalog[id].path : ''));
+      const esc = (window.BibiaUI && window.BibiaUI.escapeHtml) || ((v) => String(v ?? ''));
+
+      const SUBJECT_GROUPS = [
+        {
+          id: 'morfologia',
+          title: 'Morfologia & Anatomia Veterinária',
+          subtitle: '14 PDFs · Histologia, Digestório, Respiratório, Cardiovascular, Urinário, Genitais, Olhos e Orelha',
+          tagClass: 'ag-morfo',
+          tagLabel: 'Morfologia',
+          studyHref: 'morfologia-3d.html'
+        },
+        {
+          id: 'agentes',
+          title: 'Agentes Infecciosos',
+          subtitle: '4 PDFs · Bacteriologia, Micologia, Virologia e Parasitologia (Profª Paula Irusta)',
+          tagClass: 'ag-bact',
+          tagLabel: 'Agentes',
+          studyHref: 'agentes-infecciosos.html'
+        },
+        {
+          id: 'imunologia',
+          title: 'Imunologia & Vacinação WSAVA 2024',
+          subtitle: '5 PDFs · Componentes, Inata, Adaptativa, Anticorpos e Diretrizes WSAVA 2024',
+          tagClass: 'ag-adapt',
+          tagLabel: 'Imunologia',
+          studyHref: 'imunologia-3d.html'
+        }
+      ];
+
+      const allItems = Object.values(catalog);
+      const params = new URLSearchParams(location.search);
+      const initialParam = params.get('materia');
+      const initialHash = location.hash.replace(/^#/, '');
+      let activeSubject = ['morfologia', 'agentes', 'imunologia'].includes(initialParam)
+        ? initialParam
+        : ['morfologia', 'agentes', 'imunologia'].includes(initialHash)
+          ? initialHash
+          : 'todos';
+      let searchTerm = '';
+
+      function normalize(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function syncFilterButtons() {
+        document.querySelectorAll('[data-mat-filter]').forEach(btn => {
+          const isCur = btn.dataset.matFilter === activeSubject;
+          btn.classList.toggle('active', isCur);
+          btn.setAttribute('aria-pressed', String(isCur));
+        });
+        document.querySelectorAll('[data-lib-filter]').forEach(link => {
+          const isCur = link.dataset.libFilter === activeSubject;
+          link.classList.toggle('active', isCur);
+          if (isCur) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      function renderLibrary() {
+        syncFilterButtons();
+        const root = document.getElementById('pdf-library-root');
+        const pill = document.getElementById('pdf-count-pill');
+        const status = document.getElementById('pdf-filter-status');
+        const query = normalize(searchTerm);
+
+        const filtered = allItems.filter(item => {
+          if (activeSubject !== 'todos' && item.subject !== activeSubject) return false;
+          if (!query) return true;
+          const hay = normalize(`${item.title} ${item.shortTitle} ${item.description} ${item.path}`);
+          return hay.includes(query);
+        });
+
+        pill.textContent = `${filtered.length} de ${allItems.length} PDFs`;
+        status.textContent = filtered.length === 0
+          ? 'Nenhum PDF encontrado com esse filtro. Tente limpar a busca.'
+          : query
+            ? `Mostrando ${filtered.length} PDF(s) para "${searchTerm.trim()}".`
+            : `Mostrando ${filtered.length} de ${allItems.length} PDFs.`;
+
+        if (filtered.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <h2>Nenhum PDF corresponde à busca</h2>
+              <p>Limpe o termo de busca ou volte para "Todos (23)" para visualizar todo o acervo.</p>
+              <button type="button" class="button" id="btn-clear-pdf-filters">Limpar filtros</button>
+            </div>
+          `;
+          root.querySelector('#btn-clear-pdf-filters').addEventListener('click', () => {
+            activeSubject = 'todos';
+            searchTerm = '';
+            document.getElementById('pdf-search').value = '';
+            renderLibrary();
+          });
+          return;
+        }
+
+        const groupsToShow = SUBJECT_GROUPS.filter(g => activeSubject === 'todos' || g.id === activeSubject);
+
+        root.innerHTML = groupsToShow.map(group => {
+          const items = filtered.filter(it => it.subject === group.id);
+          if (!items.length) return '';
+          return `
+            <section class="pdf-group-section" aria-labelledby="group-${group.id}">
+              <div class="pdf-group-head">
+                <div>
+                  <h2 id="group-${group.id}">${esc(group.title)}</h2>
+                  <p class="ag-muted" style="margin:2px 0 0;">${esc(group.subtitle)}</p>
+                </div>
+                <a class="button secondary mini" href="${esc(group.studyHref)}">Abrir Estúdio 3D →</a>
+              </div>
+              <div class="pdf-lib-grid">
+                ${items.map(item => {
+                  const href = esc(getHref(item.id, 1));
+                  const pagesLabel = item.pages === 1 ? '1 página' : `${item.pages} páginas`;
+                  return `
+                    <article class="card pdf-card">
+                      <div class="pdf-card-top">
+                        <span class="ag-tag ${group.tagClass}">${esc(group.tagLabel)}</span>
+                        <span class="pdf-pages-pill">${esc(pagesLabel)}</span>
+                      </div>
+                      <h3>${esc(item.title)}</h3>
+                      <p>${esc(item.description)}</p>
+                      <div class="pdf-card-footer">
+                        <a class="button" href="${href}" target="_blank" rel="noopener">Abrir PDF ↗</a>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-mat-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubject = btn.dataset.matFilter;
+          renderLibrary();
+        });
+      });
+
+      document.querySelectorAll('[data-lib-filter]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          activeSubject = link.dataset.libFilter;
+          renderLibrary();
+        });
+      });
+
+      const searchInput = document.getElementById('pdf-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          searchTerm = searchInput.value;
+          renderLibrary();
+        });
+      }
+
+      renderLibrary();
+    });
+  </script>
+</body>
+</html>

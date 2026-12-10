@@ -210,6 +210,7 @@
       id: 'c_pasteur',
       subject: 'comp',
       titulo: 'Experimento de Pasteur & 3 Linhas de Defesa',
+      src: [{ pdf: 'comp', page: 3 }, { pdf: 'comp', page: 4 }],
       render: (host) => {
         let grupo = 'velha';
         let lineIdx = 0;
@@ -311,6 +312,7 @@
       id: 'c_primarios',
       subject: 'comp',
       titulo: 'Órgãos Linfoides Primários Clicáveis',
+      src: [{ pdf: 'comp', page: 12 }, { pdf: 'comp', page: 15 }, { pdf: 'comp', page: 16 }],
       render: (host) => {
         let cur = PRIMARY_ORGANS[0];
         let peyerMode = 'ileo';
@@ -394,6 +396,7 @@
       id: 'c_sec_3d',
       subject: 'comp',
       titulo: 'Órgãos Secundários em 3D: Linfonodo & Baço',
+      src: [{ pdf: 'comp', page: 19 }, { pdf: 'comp', page: 21 }],
       render: (host) => {
         let organ = 'linfonodo';
         const NODE_PARTS = [
@@ -455,6 +458,7 @@
       id: 'c_circulacao',
       subject: 'comp',
       titulo: 'Circulação dos Linfócitos & Funções da Linfa',
+      src: [{ pdf: 'comp', page: 6 }, { pdf: 'comp', page: 22 }],
       render: (host) => {
         let step = 0;
         const STOPS = [
@@ -530,6 +534,7 @@
       id: 'i_sensores',
       subject: 'inata',
       titulo: 'PAMPs vs DAMPs & Tabela Clicável de TLRs',
+      src: [{ pdf: 'inata', page: 3 }, { ext: 'Tizard, Imunologia Veterinária 9ª ed. (TLRs 1–11)' }],
       render: (host) => {
         let mode = 'pamp_ext';
         let activeTlr = TLR_LIST[3]; // TLR4 LPS
@@ -622,6 +627,7 @@
       id: 'i_inflamacao',
       subject: 'inata',
       titulo: '5 Sinais da Inflamação, Comportamento Doentio & Febre',
+      src: [{ pdf: 'inata', page: 6 }, { pdf: 'inata', page: 8 }, { pdf: 'inata', page: 17 }],
       render: (host) => {
         let signIdx = 0;
         let sickIdx = 0;
@@ -709,6 +715,7 @@
       id: 'i_fagocitose',
       subject: 'inata',
       titulo: 'Diapedese, Fagocitose + Opsonização 3D & Macrófagos Teciduais',
+      src: [{ pdf: 'inata', page: 10 }, { pdf: 'inata', page: 12 }, { ext: 'Tizard, Imunologia Veterinária 9ª ed. (CD32/CD35 e macrófagos teciduais)' }],
       render: (host) => {
         let diaStep = 0;
         const DIA = [
@@ -809,6 +816,7 @@
       id: 'i_complemento_vias',
       subject: 'inata',
       titulo: 'As 3 Vias do Sistema Complemento Passo a Passo',
+      src: [{ pdf: 'inata', page: 21 }, { pdf: 'inata', page: 23 }, { pdf: 'inata', page: 24 }, { pdf: 'inata', page: 25 }],
       render: (host) => {
         let via = 'alternativa';
         let step = 0;
@@ -924,6 +932,7 @@
       id: 'i_mac_3d',
       subject: 'inata',
       titulo: 'Poro MAC em 3D (C5b–C9) & "Nada se Desperdiça"',
+      src: [{ pdf: 'inata', page: 21 }, { pdf: 'inata', page: 26 }],
       render: (host) => {
         const MAC_PARTS = [
           { k: 'todas', nome: 'Ver MAC completo', d: 'O Complexo de Ataque à Membrana (MAC = C5b-C6-C7-C8-poli-C9) abre um túnel na parede do patógeno, entra água/íons e a célula estoura (lise osmótica).' },
@@ -976,6 +985,7 @@
       id: 'a_mhc_3d',
       subject: 'adapt',
       titulo: 'MHC Classe I, II, III em 3D & Siglas das Espécies',
+      src: [{ pdf: 'adapt', page: 3 }, { pdf: 'adapt', page: 4 }, { pdf: 'adapt', page: 5 }],
       render: (host) => {
         let mhcKey = 'mhc1_cd8';
         let spKey = 'DLA';
@@ -1058,6 +1068,7 @@
       id: 'a_nk_3d',
       subject: 'adapt',
       titulo: 'Célula NK em 3D: O Truque do "Missing Self"',
+      src: [{ pdf: 'adapt', page: 7 }, { pdf: 'adapt', page: 8 }],
       render: (host) => {
         let nkMode = 'normal';
         host.innerHTML = `
@@ -1104,6 +1115,7 @@
       id: 'a_th_cd8',
       subject: 'adapt',
       titulo: 'Subpopulações CD4+ (Th1, Th2, Th17, Treg), CD8+ & Curva Clonal',
+      src: [{ pdf: 'adapt', page: 15 }, { pdf: 'adapt', page: 18 }, { pdf: 'adapt', page: 21 }, { ext: 'Tizard, Imunologia Veterinária 9ª ed. (Treg & curva clonal)' }],
       render: (host) => {
         let cur = TH_SUBSETS[0];
         let phase = 1;
@@ -1183,6 +1195,7 @@
       id: 'a_linf_b',
       subject: 'adapt',
       titulo: 'Linfócito B, Coestímulo & Resposta Primária vs Secundária',
+      src: [{ pdf: 'adapt', page: 23 }, { pdf: 'adapt', page: 24 }, { pdf: 'antic', page: 17 }],
       render: (host) => {
         let resp = 'primaria';
         host.innerHTML = `
@@ -1250,6 +1263,7 @@
       id: 'h_isotipos_3d',
       subject: 'antic',
       titulo: 'Galeria 3D dos 5 Isótipos (IgG, IgM, IgA, IgE, IgD)',
+      src: [{ pdf: 'antic', page: 3 }, { pdf: 'antic', page: 5 }],
       render: (host) => {
         let cur = ISOTYPES[0];
         host.innerHTML = `
@@ -1288,6 +1302,7 @@
       id: 'h_funcoes',
       subject: 'antic',
       titulo: 'Simulador: Sem vs Com Anticorpo & 4 Mecanismos Efetores',
+      src: [{ pdf: 'antic', page: 12 }, { pdf: 'antic', page: 13 }, { pdf: 'antic', page: 14 }],
       render: (host) => {
         let hasAb = true;
         let mech = 0;
@@ -1356,6 +1371,7 @@
       id: 'h_dinamica',
       subject: 'antic',
       titulo: 'Dinâmica Temporal (PCR vs IgM vs IgG) & Ehrlichiose Canina',
+      src: [{ pdf: 'antic', page: 17 }, { pdf: 'antic', page: 19 }],
       render: (host) => {
         let dia = 10;
         let reinf = true;
@@ -1384,7 +1400,7 @@
           <div class="lab-svg-box" style="margin-bottom:14px;">
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px;">
               <label style="font-weight:700;font-size:.92rem;">Dia pós-infecção: <strong id="dia-val" style="color:#1d4ed8;">Dia 10</strong>
-                <input type="range" id="dia-slider" min="0" max="42" value="10" style="width:min(220px,100%);vertical-align:middle;margin-left:8px;">
+                <input type="range" id="dia-slider" min="0" max="42" value="10" style="width:100%;max-width:220px;display:block;margin-top:6px;">
               </label>
               <button class="ag-chip active" id="btn-reinf">Simular Reinfecção no Dia 28 (Memória IgG)</button>
             </div>
@@ -1498,6 +1514,7 @@
       id: 'v_tipos_3d',
       subject: 'vac',
       titulo: 'Tipos de Vacinas em 3D: VVM, Subunidade & Vetor (Canarypox)',
+      src: [{ pdf: 'wsava', page: 7 }, { pdf: 'wsava', page: 30 }],
       render: (host) => {
         const V_TYPES = [
           {
@@ -1563,6 +1580,7 @@
       id: 'v_mda',
       subject: 'vac',
       titulo: 'Simulador da Janela de Suscetibilidade (MDA) — WSAVA 2024',
+      src: [{ pdf: 'wsava', page: 8 }, { pdf: 'wsava', page: 9 }, { pdf: 'wsava', page: 12 }],
       render: (host) => {
         let weeks = 10;
 
@@ -1575,7 +1593,7 @@
           <div class="lab-svg-box" style="margin-bottom:14px;">
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px;">
               <label style="font-weight:700;font-size:.95rem;">Idade do filhote: <strong id="wk-val" style="color:#b45309;">10 semanas</strong>
-                <input type="range" id="wk-slider" min="4" max="26" value="10" style="width:min(230px,100%);vertical-align:middle;margin-left:8px;">
+                <input type="range" id="wk-slider" min="4" max="26" value="10" style="width:100%;max-width:230px;display:block;margin-top:6px;">
               </label>
               <div class="lab-chip-grid">
                 <button class="ag-chip" data-wk="8">8 sem</button>
@@ -1668,6 +1686,7 @@
       id: 'v_classificacao',
       subject: 'vac',
       titulo: 'Classificador WSAVA 2024: Cães, Gatos & Abrigos',
+      src: [{ pdf: 'wsava', page: 11 }, { pdf: 'wsava', page: 17 }, { pdf: 'wsava', page: 21 }, { pdf: 'wsava', page: 23 }],
       render: (host) => {
         let sp = 'caes';
         const DATA = {
@@ -1755,6 +1774,7 @@
       id: 'v_ssif_eapv',
       subject: 'vac',
       titulo: 'Calculadora Regra 3-2-1 (SSIF), Locais em Gatos & Conservação',
+      src: [{ pdf: 'wsava', page: 24 }, { pdf: 'wsava', page: 25 }, { pdf: 'wsava', page: 27 }, { pdf: 'wsava', page: 32 }],
       render: (host) => {
         const flags = { m3: false, c2: false, g1: false };
         let site = 'distal';
@@ -1891,18 +1911,18 @@
             <h2 style="margin:0;">Estúdio Visual 3D de Imunologia &amp; Vacinação — Clique para explorar</h2>
             <p class="ag-muted" style="margin:4px 0 0;">Zero paredão de texto: clique nas 5 matérias para girar órgãos, anticorpos e vacinas em 3D e testar simuladores.</p>
           </div>
-          <span class="ag-tag ag-geral">${totalDone} / ${LESSONS.length} lições entendidas (${totalPct}%)</span>
+          <span class="ag-tag ag-geral" id="labs-total-badge">${totalDone} / ${LESSONS.length} lições entendidas (${totalPct}%)</span>
         </div>
-        <div class="lab-subj-grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="lab-subj-grid">
           ${SUBJECTS.map(s => {
             const c = countDone(s.id);
             return `
-              <button class="lab-subj-card ${s.id === currentSubject ? 'active' : ''}" data-subj="${s.id}">
+              <button type="button" class="lab-subj-card ${s.id === currentSubject ? 'active' : ''}" data-subj="${s.id}">
                 <div class="lab-hero-img"><img src="${s.img}" alt="${s.nome}" loading="lazy"></div>
                 <div class="lab-subj-body">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                     <strong>${s.nome}</strong>
-                    <span class="ag-tag" style="background:${s.bg};color:${s.cor};">${c.done}/${c.total}</span>
+                    <span class="ag-tag" data-subj-badge="${s.id}" style="background:${s.bg};color:${s.cor};">${c.done}/${c.total}</span>
                   </div>
                   <p>${s.subtitulo}</p>
                 </div>
@@ -1915,19 +1935,20 @@
       <div class="card ag-card">
         <div class="lab-lesson-nav" id="lesson-pills">
           ${subjLessons.map((l, i) => `
-            <button class="lab-lesson-pill ${l.id === currentLessonId ? 'active' : ''} ${appState.checks[l.id] ? 'done' : ''}" data-lid="${l.id}">
+            <button type="button" class="lab-lesson-pill ${l.id === currentLessonId ? 'active' : ''} ${appState.checks[l.id] ? 'done' : ''}" data-lid="${l.id}">
               <span>${appState.checks[l.id] ? '✓ ' : `${i + 1}. `}${l.titulo}</span>
             </button>
           `).join('')}
         </div>
         <div id="lesson-stage" style="margin-top:16px;"></div>
+        <div id="lesson-sources"></div>
         <div class="lab-lesson-footer">
-          <button class="button ${isDone ? 'secondary' : 'teal'}" id="btn-mark-done">
+          <button type="button" class="button ${isDone ? 'secondary' : 'teal'}" id="btn-mark-done" aria-pressed="${isDone}">
             ${isDone ? '✓ Tópico marcado como entendido (clique para desmarcar)' : 'Entendi esse tópico ✓'}
           </button>
           <div class="button-row">
-            ${lessonIdx > 0 ? '<button class="button secondary" id="btn-prev-lesson">← Anterior</button>' : ''}
-            ${lessonIdx < subjLessons.length - 1 ? '<button class="button" id="btn-next-lesson">Próxima lição →</button>' : ''}
+            ${lessonIdx > 0 ? '<button type="button" class="button secondary" id="btn-prev-lesson">← Anterior</button>' : ''}
+            ${lessonIdx < subjLessons.length - 1 ? '<button type="button" class="button" id="btn-next-lesson">Próxima lição →</button>' : ''}
           </div>
         </div>
       </div>
@@ -1950,11 +1971,47 @@
 
     curLesson.render(rootContainer.querySelector('#lesson-stage'));
 
-    rootContainer.querySelector('#btn-mark-done').addEventListener('click', () => {
-      appState.checks[curLesson.id] = !appState.checks[curLesson.id];
-      if (typeof appSave === 'function') appSave();
-      renderStudio();
-    });
+    const sourcesEl = rootContainer.querySelector('#lesson-sources');
+    if (sourcesEl && typeof global.renderSourceBadges === 'function' && curLesson.src) {
+      sourcesEl.innerHTML = global.renderSourceBadges(curLesson.src);
+    }
+
+    const markBtn = rootContainer.querySelector('#btn-mark-done');
+    if (markBtn) {
+      markBtn.addEventListener('click', () => {
+        const nextDone = !appState.checks[curLesson.id];
+        appState.checks[curLesson.id] = nextDone;
+        if (typeof appSave === 'function') appSave();
+
+        markBtn.className = 'button ' + (nextDone ? 'secondary' : 'teal');
+        markBtn.setAttribute('aria-pressed', String(nextDone));
+        markBtn.textContent = nextDone
+          ? '✓ Tópico marcado como entendido (clique para desmarcar)'
+          : 'Entendi esse tópico ✓';
+
+        const pill = rootContainer.querySelector(`.lab-lesson-pill[data-lid="${curLesson.id}"]`);
+        if (pill) {
+          pill.classList.toggle('done', nextDone);
+          const pillSpan = pill.querySelector('span');
+          if (pillSpan) {
+            pillSpan.textContent = (nextDone ? '✓ ' : `${lessonIdx + 1}. `) + curLesson.titulo;
+          }
+        }
+
+        const subjBadge = rootContainer.querySelector(`[data-subj-badge="${curLesson.subject}"]`);
+        if (subjBadge) {
+          const c = countDone(curLesson.subject);
+          subjBadge.textContent = `${c.done}/${c.total}`;
+        }
+
+        const totalBadge = rootContainer.querySelector('#labs-total-badge');
+        if (totalBadge) {
+          const doneNow = LESSONS.filter(l => appState.checks[l.id]).length;
+          const pctNow = Math.round((doneNow / LESSONS.length) * 100);
+          totalBadge.textContent = `${doneNow} / ${LESSONS.length} lições entendidas (${pctNow}%)`;
+        }
+      });
+    }
 
     const prevBtn = rootContainer.querySelector('#btn-prev-lesson');
     if (prevBtn) prevBtn.addEventListener('click', () => { currentLessonId = subjLessons[lessonIdx - 1].id; renderStudio(); });
@@ -1962,11 +2019,22 @@
     if (nextBtn) nextBtn.addEventListener('click', () => { currentLessonId = subjLessons[lessonIdx + 1].id; renderStudio(); });
   }
 
-  function init(containerEl, state, saveFn) {
+  function openLesson(lessonId) {
+    const found = LESSONS.find(l => l.id === lessonId);
+    if (!found) return false;
+    currentSubject = found.subject;
+    currentLessonId = found.id;
+    renderStudio();
+    return true;
+  }
+
+  function init(containerEl, state, saveFn, opts) {
     rootContainer = containerEl;
     appState = state || { checks: {} };
     appSave = saveFn || function () {};
-    renderStudio();
+    if (!opts || !opts.deferRender) {
+      renderStudio();
+    }
   }
 
   function setHeroImage(subjectId, path) {
@@ -1974,5 +2042,5 @@
     if (s) s.img = path;
   }
 
-  global.ImunoLabs = { init, renderStudio, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
+  global.ImunoLabs = { init, renderStudio, openLesson, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
 })(window);

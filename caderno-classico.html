@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142441">
+  <meta name="description" content="Caderno Clássico de Exercícios de Medicina Veterinária: 14 capítulos e 153 exercícios com lacunas, associações, cartões espaçados e progresso local.">
+  <title>Caderno Clássico · Bibia Estudos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shared-ui.css">
+  <script src="pdf-catalog.js" defer></script>
+  <script src="shared-ui.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="caderno">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span>
+    </a>
+    <nav class="site-nav subject-switch" aria-label="Navegação global">
+      <a class="site-nav-link subject-pill" href="index.html" data-page="hub"><span class="site-nav-main">Início (Central)</span></a>
+      <a class="site-nav-link subject-pill" href="morfologia-3d.html" data-page="morfologia"><span class="site-nav-main">Morfologia 3D</span></a>
+      <a class="site-nav-link subject-pill" href="agentes-infecciosos.html" data-page="agentes"><span class="site-nav-main">Agentes 3D</span></a>
+      <a class="site-nav-link subject-pill" href="imunologia-3d.html" data-page="imunologia"><span class="site-nav-main">Imuno 3D</span><span class="site-nav-count">REC.</span></a>
+      <a class="site-nav-link subject-pill" href="biblioteca-pdfs.html" data-page="biblioteca"><span class="site-nav-main">Biblioteca PDFs</span><span class="site-nav-count">23</span></a>
+      <a class="site-nav-link subject-pill active" href="caderno-classico.html" data-page="caderno" aria-current="page"><span class="site-nav-main">Caderno Clássico</span></a>
+    </nav>
+    <div class="sidebar-label">CADERNO CLÁSSICO</div>
+    <nav id="nav" aria-label="Seções do Caderno Clássico"></nav>
+    <div class="sidebar-bottom">
+      <span class="mini-book" aria-hidden="true">✦</span>
+      <strong>Um assunto de cada vez.</strong>
+      <p>14 capítulos e 153 exercícios com revisão espaçada.</p>
+      <span class="local-label">Progresso salvo neste navegador</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <nav class="breadcrumb" aria-label="Onde você está">
+        <a href="index.html">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-cur" aria-current="page">Caderno Clássico</span>
+      </nav>
+      <div class="topbar-actions">
+        <a href="biblioteca-pdfs.html" class="topbar-link">Biblioteca de PDFs (23) <span aria-hidden="true">↗</span></a>
+        <a href="#materiais" class="topbar-link">Guias de Exercícios <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
+    <main id="main" tabindex="-1">
+      <noscript>Ative o JavaScript do navegador para usar os exercícios e a correção. Os PDFs podem ser abertos em <a href="guia-exercicios.pdf">Exercícios</a>, <a href="guia-com-respostas.pdf">Respostas</a> e na <a href="biblioteca-pdfs.html">Biblioteca de PDFs</a>.</noscript>
+    </main>
+    <footer class="app-footer">Feito para estudar com calma. <span>Material de revisão · consulte as fontes para os detalhes clínicos.</span></footer>
+  </div>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="reset-dialog">
+    <h2>Apagar o progresso deste navegador?</h2>
+    <p>As notas, respostas e revisões salvas serão removidas. O material de estudo permanece disponível.</p>
+    <div class="button-row">
+      <button class="button secondary" data-action="cancel-reset">Manter progresso</button>
+      <button class="button danger" data-action="confirm-reset">Apagar progresso</button>
+    </div>
+  </dialog>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.BibiaUI) {
+        window.BibiaUI.initPage({ pageId: 'caderno' });
+      }
+    });
+  </script>
+</body>
+</html>

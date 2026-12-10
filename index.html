@@ -4,34 +4,263 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142441">
-  <meta name="description" content="Estude imunologia, hipersensibilidade alimentar, vacinação e agentes infecciosos veterinários com exercícios, respostas explicadas, flashcards e simulados.">
-  <title>Bibia Estudos · Medicina Veterinária</title>
+  <meta name="description" content="Central de Estudos de Medicina Veterinária da Bibia: Morfologia 3D (14 PDFs), Agentes Infecciosos 3D, Imunologia 3D, Biblioteca de 23 PDFs e Caderno Clássico.">
+  <title>Bibia Estudos · Central de Medicina Veterinária</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var h = window.location.hash || '';
+      if (!h) return;
+      if (h === '#materiais') {
+        window.location.replace('biblioteca-pdfs.html');
+        return;
+      }
+      if (/^#(?:capitulo(?:\/\d+)?|capitulos|praticar|cartoes|progresso|sessao|resultado)$/.test(h)) {
+        window.location.replace('caderno-classico.html' + h);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
-  <script src="content.js" defer></script>
-  <script src="core.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="shared-ui.css">
+  <script src="pdf-catalog.js" defer></script>
+  <script src="shared-ui.js" defer></script>
 </head>
-<body>
+<body data-page="hub">
   <a class="skip-link" href="#main">Ir para o conteúdo</a>
   <aside class="sidebar" aria-label="Navegação principal">
-    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">B</span><span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span></a>
-    <div class="subject-switch" aria-label="Trocar disciplina">
-      <a class="subject-pill" href="imunologia-3d.html">Imuno 3D (Rec.) <span class="badge-new">NOVO</span></a>
-      <a class="subject-pill" href="agentes-infecciosos.html">Agentes 3D</a>
-      <a class="subject-pill active" href="index.html" aria-current="page">Caderno Clássico</a>
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span>
+    </a>
+    <nav class="site-nav subject-switch" aria-label="Navegação global">
+      <a class="site-nav-link subject-pill active" href="index.html" data-page="hub" aria-current="page"><span class="site-nav-main">Início (Central)</span></a>
+      <a class="site-nav-link subject-pill" href="morfologia-3d.html" data-page="morfologia"><span class="site-nav-main">Morfologia 3D</span></a>
+      <a class="site-nav-link subject-pill" href="agentes-infecciosos.html" data-page="agentes"><span class="site-nav-main">Agentes 3D</span></a>
+      <a class="site-nav-link subject-pill" href="imunologia-3d.html" data-page="imunologia"><span class="site-nav-main">Imuno 3D</span><span class="site-nav-count">REC.</span></a>
+      <a class="site-nav-link subject-pill" href="biblioteca-pdfs.html" data-page="biblioteca"><span class="site-nav-main">Biblioteca PDFs</span><span class="site-nav-count">23</span></a>
+      <a class="site-nav-link subject-pill" href="caderno-classico.html" data-page="caderno"><span class="site-nav-main">Caderno Clássico</span></a>
+    </nav>
+    <div class="sidebar-label">NAVEGAÇÃO RÁPIDA</div>
+    <nav id="nav" class="nav-4" aria-label="Atalhos da Central">
+      <a class="nav-link active" href="#materias" aria-current="page">Matérias 3D</a>
+      <a class="nav-link" href="biblioteca-pdfs.html">23 PDFs</a>
+      <a class="nav-link" href="caderno-classico.html#praticar">Exercícios</a>
+      <a class="nav-link" href="caderno-classico.html#progresso">Progresso</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="mini-book" aria-hidden="true">✦</span>
+      <strong>Um assunto de cada vez.</strong>
+      <p>Estúdios 3D, flashcards, relâmpago, provas com 2ª chance e todos os PDFs.</p>
+      <span class="local-label">Progresso salvo neste navegador</span>
     </div>
-    <div class="sidebar-label">SEU ESPAÇO DE ESTUDO</div>
-    <nav id="nav"></nav>
-    <div class="sidebar-bottom"><span class="mini-book" aria-hidden="true">✦</span><strong>Um assunto de cada vez.</strong><p>Pratique, entenda o erro e volte a revisar.</p><span class="local-label">Progresso salvo neste navegador</span></div>
   </aside>
+
   <div class="workspace">
-    <header class="topbar"><span>Seu caderno de <strong>Veterinária</strong></span><a href="#materiais" class="topbar-link">PDFs e fontes <span aria-hidden="true">↗</span></a></header>
+    <header class="topbar">
+      <nav class="breadcrumb" aria-label="Onde você está">
+        <span class="breadcrumb-cur" aria-current="page">Início · Central de Estudos</span>
+      </nav>
+      <div class="topbar-actions">
+        <a href="biblioteca-pdfs.html" class="topbar-link">Biblioteca de PDFs (23) <span aria-hidden="true">↗</span></a>
+        <a href="caderno-classico.html" class="topbar-link">Caderno Clássico <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
     <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
-    <main id="main" tabindex="-1"><noscript>Ative o JavaScript do navegador para usar os exercícios e a correção. Os PDFs podem ser abertos em <a href="guia-exercicios.pdf">Exercícios</a> e <a href="guia-com-respostas.pdf">Respostas</a>.</noscript></main>
-    <footer class="app-footer">Feito para estudar com calma. <span>Material de revisão · consulte as fontes para os detalhes clínicos.</span></footer>
+
+    <main id="main" tabindex="-1">
+      <section class="card hub-hero">
+        <div>
+          <div class="eyebrow">CENTRAL DE MEDICINA VETERINÁRIA · BIBIA ESTUDOS</div>
+          <h1>O que vamos estudar hoje, Bibia?</h1>
+          <p class="lead">Escolha uma matéria para abrir os modelos 3D, revisar com flashcards, fazer provas com 2ª chance ou consultar direto os 23 PDFs das aulas.</p>
+        </div>
+        <div class="hub-hero-badges" aria-label="Resumo do acervo">
+          <div class="hub-hero-stat"><strong>3</strong><span>Matérias 3D</span></div>
+          <div class="hub-hero-stat"><strong>9</strong><span>Provas Oficiais</span></div>
+          <div class="hub-hero-stat"><strong>23</strong><span>PDFs de Aula</span></div>
+        </div>
+      </section>
+
+      <section class="hub-continue" id="hub-continue" aria-live="polite">
+        <div>
+          <div class="hub-continue-meta" id="continue-meta">POR ONDE COMEÇAR</div>
+          <h2 id="continue-title">Escolha sua matéria ou continue sua última revisão</h2>
+          <p id="continue-subtitle">Seu progresso em lições 3D, flashcards, simulados e no Caderno Clássico fica salvo automaticamente aqui neste navegador.</p>
+        </div>
+        <a class="button teal" id="continue-cta" href="imunologia-3d.html#estudar">Começar agora →</a>
+      </section>
+
+      <div class="section-head" id="materias">
+        <h2>Matérias com Estúdio 3D &amp; Provas</h2>
+        <p>Modo Estudo com 2ª chance + explicação A/B/C/D</p>
+      </div>
+
+      <section class="hub-grid" aria-label="Matérias principais">
+        <article class="card hub-subject-card theme-morfo">
+          <div class="hub-subj-top">
+            <span class="ag-tag ag-morfo">Morfologia &amp; Anatomia</span>
+            <span class="pdf-pages-pill">14 PDFs · 3 Provas</span>
+          </div>
+          <h2>Morfologia &amp; Anatomia 3D</h2>
+          <p class="hub-subj-desc">Histologia, Digestório, Respiratório, Cardiovascular, Urinário, Genital Feminino/Masculino, Olhos e Orelha em 3D, com identificação topográfica e espécies.</p>
+          <div class="hub-progress-wrap">
+            <div class="hub-progress-head">
+              <span>Progresso geral</span>
+              <span id="morfo-progress-text">0%</span>
+            </div>
+            <div class="hub-progress-bar"><span id="morfo-progress-bar" style="width:0%"></span></div>
+            <div class="hub-mini-stats" id="morfo-mini-stats">
+              <span>0 lições entendidas</span>
+              <span>0 flashcards</span>
+              <span>0 provas corrigidas</span>
+            </div>
+          </div>
+          <div class="hub-actions">
+            <a class="button" href="morfologia-3d.html#estudar">Estudar 3D</a>
+            <a class="button secondary" href="morfologia-3d.html#provas">Fazer Provas</a>
+            <a class="button secondary" href="morfologia-3d.html#flashcards">Flashcards</a>
+            <a class="button secondary" href="biblioteca-pdfs.html?materia=morfologia">14 PDFs ↗</a>
+          </div>
+        </article>
+
+        <article class="card hub-subject-card theme-agentes">
+          <div class="hub-subj-top">
+            <span class="ag-tag ag-bact">Micro &amp; Parasito</span>
+            <span class="pdf-pages-pill">4 PDFs · 3 Provas</span>
+          </div>
+          <h2>Agentes Infecciosos 3D</h2>
+          <p class="hub-subj-desc">Bacteriologia (Gram, Ziehl-Neelsen), Micologia, Virologia e Parasitologia com bancadas visuais, Relâmpago e simulados 12 + 3 (A–D).</p>
+          <div class="hub-progress-wrap">
+            <div class="hub-progress-head">
+              <span>Progresso geral</span>
+              <span id="agentes-progress-text">0%</span>
+            </div>
+            <div class="hub-progress-bar"><span id="agentes-progress-bar" style="width:0%"></span></div>
+            <div class="hub-mini-stats" id="agentes-mini-stats">
+              <span>0 / 19 lições</span>
+              <span>0 / 36 flashcards</span>
+              <span>Recorde Relâmpago: 0</span>
+            </div>
+          </div>
+          <div class="hub-actions">
+            <a class="button teal" href="agentes-infecciosos.html#estudar">Estudar 3D</a>
+            <a class="button secondary" href="agentes-infecciosos.html#simulado">Fazer Provas</a>
+            <a class="button secondary" href="agentes-infecciosos.html#flashcards">Flashcards</a>
+            <a class="button secondary" href="biblioteca-pdfs.html?materia=agentes">4 PDFs ↗</a>
+          </div>
+        </article>
+
+        <article class="card hub-subject-card theme-imuno">
+          <div class="hub-subj-top">
+            <span class="ag-tag ag-adapt">Recuperação FAM</span>
+            <span class="pdf-pages-pill">5 PDFs · 3 Provas</span>
+          </div>
+          <h2>Imunologia &amp; Vacinação 3D</h2>
+          <p class="hub-subj-desc">Órgãos linfoides, Inata (TLRs, Complemento), Adaptativa (MHC I/II), Anticorpos e Diretrizes WSAVA 2024 com 40 flashcards e simulados 12 + 3.</p>
+          <div class="hub-progress-wrap">
+            <div class="hub-progress-head">
+              <span>Progresso geral</span>
+              <span id="imuno-progress-text">0%</span>
+            </div>
+            <div class="hub-progress-bar"><span id="imuno-progress-bar" style="width:0%"></span></div>
+            <div class="hub-mini-stats" id="imuno-mini-stats">
+              <span>0 / 20 lições</span>
+              <span>0 / 40 flashcards</span>
+              <span>Recorde Relâmpago: 0</span>
+            </div>
+          </div>
+          <div class="hub-actions">
+            <a class="button" href="imunologia-3d.html#estudar">Estudar 3D</a>
+            <a class="button secondary" href="imunologia-3d.html#simulado">Fazer Provas</a>
+            <a class="button secondary" href="imunologia-3d.html#flashcards">Flashcards</a>
+            <a class="button secondary" href="biblioteca-pdfs.html?materia=imunologia">5 PDFs ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head">
+        <h2>Biblioteca &amp; Caderno Clássico</h2>
+        <p>Consulta rápida aos materiais originais e exercícios dirigidos</p>
+      </div>
+
+      <section class="hub-quick-grid" aria-label="Acesso rápido">
+        <article class="card hub-quick-card">
+          <div class="hub-subj-top">
+            <span class="ag-tag ag-geral">Acervo Completo</span>
+            <span class="pdf-pages-pill">23 PDFs</span>
+          </div>
+          <h2>Biblioteca de 23 PDFs</h2>
+          <p>Todos os slides das aulas, roteiros práticos da FAM e diretrizes WSAVA 2024 organizados por matéria, com busca instantânea e contagem de páginas.</p>
+          <div class="button-row">
+            <a class="button" href="biblioteca-pdfs.html">Abrir Biblioteca (23) →</a>
+            <a class="button secondary" href="biblioteca-pdfs.html?materia=morfologia">Só Morfologia (14)</a>
+          </div>
+        </article>
+
+        <article class="card hub-quick-card">
+          <div class="hub-subj-top">
+            <span class="ag-tag ag-vac">Estudo Dirigido</span>
+            <span class="pdf-pages-pill" id="caderno-progress-pill">14 capítulos · 153 exercícios</span>
+          </div>
+          <h2>Caderno Clássico de Exercícios</h2>
+          <p id="caderno-progress-text">Leitura guiada de Imunologia, Hipersensibilidade Alimentar e Vacinação com lacunas, associações, cartões espaçados e guias em PDF.</p>
+          <div class="button-row">
+            <a class="button secondary" href="caderno-classico.html">Abrir Caderno Clássico →</a>
+            <a class="button secondary" href="caderno-classico.html#praticar">Prática Rápida</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">Feito para estudar com calma. <span>Bibia Estudos · Central de Medicina Veterinária</span></footer>
   </div>
+
   <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
-  <dialog id="reset-dialog"><h2>Apagar o progresso deste navegador?</h2><p>As notas, respostas e revisões salvas serão removidas. O material de estudo permanece disponível.</p><div class="button-row"><button class="button secondary" data-action="cancel-reset">Manter progresso</button><button class="button danger" data-action="confirm-reset">Apagar progresso</button></div></dialog>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.BibiaUI) return;
+      window.BibiaUI.initPage({ pageId: 'hub', recordSelfVisit: false });
+
+      const summary = window.BibiaUI.getProgressSummary();
+
+      function applySubjectCard(prefix, data) {
+        const pctEl = document.getElementById(`${prefix}-progress-text`);
+        const barEl = document.getElementById(`${prefix}-progress-bar`);
+        const statsEl = document.getElementById(`${prefix}-mini-stats`);
+        if (pctEl) pctEl.textContent = `${data.pct}%`;
+        if (barEl) barEl.style.width = `${data.pct}%`;
+        if (statsEl) {
+          statsEl.innerHTML = `
+            <span>${data.lessonsDone} / ${data.lessonsTotal} lições</span>
+            <span>${data.flashDone} / ${data.flashTotal} flashcards</span>
+            <span>${data.examsGraded > 0 ? `${data.examsGraded} prova(s) corrigida(s)` : `Relâmpago: ${data.relBest}`}</span>
+          `;
+        }
+      }
+
+      applySubjectCard('morfo', summary.morfologia);
+      applySubjectCard('agentes', summary.agentes);
+      applySubjectCard('imuno', summary.imunologia);
+
+      const cadPill = document.getElementById('caderno-progress-pill');
+      const cadText = document.getElementById('caderno-progress-text');
+      if (cadPill && summary.caderno.hasProgress) {
+        cadPill.textContent = `${summary.caderno.mastered} / ${summary.caderno.total} dominados (${summary.caderno.pct}%)`;
+      }
+      if (cadText && summary.caderno.hasProgress) {
+        cadText.textContent = `Você já praticou ${summary.caderno.seen} e dominou ${summary.caderno.mastered} de ${summary.caderno.total} exercícios no Caderno Clássico.`;
+      }
+
+      if (summary.lastStudy) {
+        document.getElementById('continue-meta').textContent = 'CONTINUE DE ONDE PAROU';
+        document.getElementById('continue-title').textContent = summary.lastStudy.title;
+        document.getElementById('continue-subtitle').textContent = summary.lastStudy.subtitle || 'Retomar exatamente a sua última atividade salva.';
+        const cta = document.getElementById('continue-cta');
+        cta.href = summary.lastStudy.href;
+        cta.textContent = 'Continuar estudo →';
+      }
+    });
+  </script>
 </body>
 </html>

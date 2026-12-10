@@ -8,22 +8,16 @@
   <title>Agentes Infecciosos 3D · Bibia Estudos</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shared-ui.css">
   <style>
     .ag-panel { display: none; }
     .ag-panel.active { display: block; }
     .ag-card { margin-bottom: 18px; }
     .ag-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .ag-head h2, .ag-head h3 { margin: 0; }
-    .ag-tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .01em; }
-    .ag-bact { background: #e0f2fe; color: #0369a1; }
-    .ag-mico { background: #fef3c7; color: #92400e; }
-    .ag-viro { background: #ede9fe; color: #5b21b6; }
-    .ag-para { background: #dcfce7; color: #166534; }
-    .ag-geral { background: #e8edff; color: var(--blue); }
     .ag-muted { color: var(--muted); font-size: .89rem; }
 
-    /* Estúdio Visual & 3D */
-    .lab-subj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    /* Estúdio Visual & 3D (específico de Agentes) */
     .lab-subj-card { border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 0; text-align: left; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; display: flex; flex-direction: column; }
     .lab-subj-card:hover { transform: translateY(-2px); border-color: #9bb0ef; }
     .lab-subj-card.active { border-color: var(--blue); box-shadow: 0 8px 24px rgba(56, 86, 235, 0.16); background: #f8faff; }
@@ -40,21 +34,17 @@
     .lab-lesson-pill.done:not(.active) { background: #eaf8f2; border-color: #91d3b7; color: #165b44; }
 
     .lab-explainer { margin-bottom: 14px; }
-    .lab-badge { display: inline-block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--teal); background: #e6f7f1; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
     .lab-explainer h3 { margin: 0 0 6px; font-size: 1.18rem; }
     .lab-explainer p { margin: 0; color: var(--muted); font-size: .94rem; }
 
-    .lab-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr); gap: 16px; align-items: start; }
     .lab-stage-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #1e3a5f; background: #0f1c34; }
     .lab-3d-canvas { width: 100%; height: 340px; }
-    .lab-3d-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 13px; background: #142441; color: #cbd5e1; font-size: .79rem; }
-    .lab-mini-btn { padding: 5px 10px !important; font-size: .79rem !important; }
+    .lab-3d-bar { background: #142441; color: #cbd5e1; font-size: .79rem; }
     .lab-subhead { font-size: .77rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 6px; }
     .lab-subhead:first-child { margin-top: 0; }
     .lab-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
     .lab-callout { background: #f1f5ff; border: 1px solid #c7d4ed; border-radius: 12px; padding: 13px 15px; font-size: .91rem; color: var(--ink); }
     .lab-svg-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .lab-cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .lab-mini-card { background: #fbfcff; border: 1px solid var(--line); border-radius: 12px; padding: 13px; font-size: .88rem; }
     .lab-mini-card p { margin: 6px 0 0; color: var(--muted); }
     .lab-pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -87,10 +77,8 @@
     .ag-stat span { font-size: .78rem; color: var(--muted); font-weight: 600; }
     .ag-opts { display: grid; gap: 10px; margin-top: 12px; }
     .ag-opt { text-align: left; padding: 13px 15px; border: 1px solid #dbe2ee; border-radius: 12px; background: #fff; color: var(--ink); font-size: .95rem; display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
-    .ag-opt:hover { border-color: #a3b3e7; background: #f9faff; }
+    .ag-opt:hover:not(:disabled) { border-color: #a3b3e7; background: #f9faff; }
     .ag-opt.selected { border-color: var(--blue); background: #edf1ff; font-weight: 600; }
-    .ag-opt.correct { border-color: #91d3b7; background: #eaf8f2; color: #165b44; font-weight: 600; }
-    .ag-opt.wrong { border-color: #e5abb1; background: #fff0f0; color: #883c2c; }
     .ag-fb { margin-top: 12px; padding: 14px 16px; border-radius: 12px; font-size: .91rem; display: none; }
     .ag-fb.show { display: block; }
     .ag-fb.ok { background: #e9f7f0; color: #215740; border: 1px solid #91d3b7; }
@@ -106,38 +94,41 @@
     .ag-crit label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: .87rem; }
     .ag-crit input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--teal); }
 
-    @media (max-width: 1100px) {
-      .lab-subj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .lab-split { grid-template-columns: 1fr; }
-    }
     @media (max-width: 750px) {
       .lab-ox-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lab-cycle-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 650px) {
-      #nav.nav-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .lab-subj-grid { grid-template-columns: 1fr; }
       .lab-3d-canvas { height: 270px; }
       .ag-flashcard, .ag-face { min-height: 300px; }
       .ag-face { padding: 18px; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+  <script src="pdf-catalog.js" defer></script>
+  <script src="shared-ui.js" defer></script>
+  <script src="exam-engine.js" defer></script>
   <script src="agentes-data.js" defer></script>
   <script src="agentes-3d.js" defer></script>
   <script src="agentes-labs.js" defer></script>
 </head>
-<body>
+<body data-page="agentes">
   <a class="skip-link" href="#main">Ir para o conteúdo</a>
   <aside class="sidebar" aria-label="Navegação principal">
-    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">B</span><span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span></a>
-    <div class="subject-switch" aria-label="Trocar disciplina">
-      <a class="subject-pill" href="imunologia-3d.html">Imuno 3D (Rec.) <span class="badge-new">NOVO</span></a>
-      <a class="subject-pill active" href="agentes-infecciosos.html" aria-current="page">Agentes 3D</a>
-      <a class="subject-pill" href="index.html">Caderno Clássico</a>
-    </div>
+    <a class="brand" href="index.html">
+      <span class="brand-icon" aria-hidden="true">B</span>
+      <span>Bibia Estudos<small>MEDICINA VETERINÁRIA</small></span>
+    </a>
+    <nav class="site-nav subject-switch" aria-label="Navegação global">
+      <a class="site-nav-link subject-pill" href="index.html" data-page="hub"><span class="site-nav-main">Início (Central)</span></a>
+      <a class="site-nav-link subject-pill" href="morfologia-3d.html" data-page="morfologia"><span class="site-nav-main">Morfologia 3D</span></a>
+      <a class="site-nav-link subject-pill active" href="agentes-infecciosos.html" data-page="agentes" aria-current="page"><span class="site-nav-main">Agentes 3D</span></a>
+      <a class="site-nav-link subject-pill" href="imunologia-3d.html" data-page="imunologia"><span class="site-nav-main">Imuno 3D</span><span class="site-nav-count">REC.</span></a>
+      <a class="site-nav-link subject-pill" href="biblioteca-pdfs.html" data-page="biblioteca"><span class="site-nav-main">Biblioteca PDFs</span><span class="site-nav-count">23</span></a>
+      <a class="site-nav-link subject-pill" href="caderno-classico.html" data-page="caderno"><span class="site-nav-main">Caderno Clássico</span></a>
+    </nav>
     <div class="sidebar-label">AGENTES INFECCIOSOS</div>
-    <nav id="nav" class="nav-4">
+    <nav id="nav" class="nav-4" aria-label="Modos de estudo em Agentes Infecciosos">
       <a class="nav-link active" href="#estudar" data-tab="estudar" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Estudar 3D</a>
       <a class="nav-link" href="#flashcards" data-tab="flashcards"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="17" rx="3"/><path d="M3 7v13a2 2 0 0 0 2 2h11M10 8h6M10 12h6"/></svg>Flashcards</a>
       <a class="nav-link" href="#relampago" data-tab="relampago"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Relâmpago</a>
@@ -146,15 +137,22 @@
     <div class="sidebar-bottom">
       <span class="mini-book" aria-hidden="true">✦</span>
       <strong>Agentes Infecciosos 3D</strong>
-      <p>Profª Paula Irusta · Modelos 3D, simuladores, 12 alternativas + 3 dissertativas (A–D).</p>
+      <p>Profª Paula Irusta · 19 lições 3D/simuladores, 36 flashcards e simulados 12 + 3 (A–D).</p>
       <span class="local-label">Progresso salvo neste navegador</span>
     </div>
   </aside>
 
   <div class="workspace">
     <header class="topbar">
-      <span>Caderno Visual 3D · <strong>Agentes Infecciosos</strong> (Profª Paula Irusta)</span>
-      <a href="index.html" class="topbar-link">Ir para Caderno Clássico <span aria-hidden="true">↗</span></a>
+      <nav class="breadcrumb" aria-label="Onde você está">
+        <a href="index.html">Início</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-cur" aria-current="page">Agentes Infecciosos 3D</span>
+      </nav>
+      <div class="topbar-actions">
+        <a href="biblioteca-pdfs.html?materia=agentes" class="topbar-link">PDFs de Agentes (4) <span aria-hidden="true">↗</span></a>
+        <a href="index.html" class="topbar-link">Central de Estudos <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
     <div id="storage-warning" class="storage-warning" hidden>Este navegador não permitiu salvar o progresso. Você pode estudar normalmente, mas o histórico desta sessão pode não permanecer ao fechar.</div>
 
@@ -165,28 +163,28 @@
           <h1>Agentes Infecciosos</h1>
           <p class="lead">Bacteriologia, Micologia básica, Virologia e Parasitologia explicadas com modelos 3D giratórios, bancada de laboratório e ciclos animados — além de flashcards e simulados 12 + 3 (A–D).</p>
         </div>
-        <button class="button secondary" id="btn-reset-all" style="font-size:.84rem;padding:9px 14px;">Resetar progresso</button>
+        <button type="button" class="button secondary" id="btn-reset-all" style="font-size:.84rem;padding:9px 14px;">Resetar progresso</button>
       </div>
 
       <section id="tab-estudar" class="ag-panel active">
         <div id="labs-root"></div>
       </section>
 
-      <section id="tab-flashcards" class="ag-panel">
+      <section id="tab-flashcards" class="ag-panel" hidden>
         <div class="card ag-card">
           <div class="ag-head">
             <h2>Modo "Tomar Matéria" — 36 Flashcards</h2>
             <span id="flash-mastery" class="ag-tag ag-para">0 / 36 dominados</span>
           </div>
-          <p class="ag-muted" style="margin:0 0 12px;">Leia a frente para ela responder sem olhar; clique na carta (ou aperte <strong>Espaço</strong>) para conferir e marque se acertou.</p>
+          <p class="ag-muted" style="margin:0 0 12px;">Leia a frente e tente responder sem olhar; clique na carta (ou aperte <strong>Espaço</strong>) para conferir a resposta e os links para os slides.</p>
           <div class="ag-filters" id="flash-filters">
-            <button class="ag-chip active" data-mat="todas">Todas (36)</button>
-            <button class="ag-chip" data-mat="Bacteriologia">Bacteriologia</button>
-            <button class="ag-chip" data-mat="Micologia">Micologia</button>
-            <button class="ag-chip" data-mat="Virologia">Virologia</button>
-            <button class="ag-chip" data-mat="Parasitologia">Parasitologia</button>
-            <button class="button secondary" id="btn-flash-pending" style="padding:7px 12px;font-size:.83rem;">Só pendentes</button>
-            <button class="button secondary" id="btn-flash-shuffle" style="padding:7px 12px;font-size:.83rem;">Embaralhar</button>
+            <button type="button" class="ag-chip active" data-mat="todas">Todas (36)</button>
+            <button type="button" class="ag-chip" data-mat="Bacteriologia">Bacteriologia</button>
+            <button type="button" class="ag-chip" data-mat="Micologia">Micologia</button>
+            <button type="button" class="ag-chip" data-mat="Virologia">Virologia</button>
+            <button type="button" class="ag-chip" data-mat="Parasitologia">Parasitologia</button>
+            <button type="button" class="button secondary mini" id="btn-flash-pending">Só pendentes</button>
+            <button type="button" class="button secondary mini" id="btn-flash-shuffle">Embaralhar</button>
           </div>
           <div class="ag-flash-stage">
             <div class="ag-flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Virar flashcard">
@@ -210,22 +208,22 @@
           </div>
           <div class="ag-fc-controls">
             <div class="button-row">
-              <button class="button secondary" id="btn-fc-prev">← Anterior</button>
-              <button class="button secondary" id="btn-fc-next">Próxima →</button>
+              <button type="button" class="button secondary" id="btn-fc-prev">← Anterior</button>
+              <button type="button" class="button secondary" id="btn-fc-next">Próxima →</button>
             </div>
             <div class="button-row">
-              <button class="button secondary" id="btn-fc-review">Revisar depois ↻</button>
-              <button class="button teal" id="btn-fc-ok">Ela acertou ✓</button>
+              <button type="button" class="button secondary" id="btn-fc-review">Revisar depois ↻</button>
+              <button type="button" class="button teal" id="btn-fc-ok">Acertou ✓</button>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="tab-relampago" class="ag-panel">
+      <section id="tab-relampago" class="ag-panel" hidden>
         <div class="card ag-card">
           <div class="ag-head">
             <h2>Diagnóstico Relâmpago (20 Casos Rápidos)</h2>
-            <button class="button" id="btn-rel-restart" style="padding:8px 14px;font-size:.85rem;">Nova Rodada Embaralhada</button>
+            <button type="button" class="button mini" id="btn-rel-restart">Nova Rodada Embaralhada</button>
           </div>
           <div class="ag-stats">
             <div class="ag-stat"><strong id="rel-pos">1 / 20</strong><span>Desafio atual</span></div>
@@ -237,31 +235,26 @@
         </div>
       </section>
 
-      <section id="tab-simulado" class="ag-panel">
+      <section id="tab-simulado" class="ag-panel" hidden>
         <div class="card ag-card">
           <div class="ag-head">
             <h2>Simulado Oficial — Modelo da Profª Paula Irusta</h2>
             <div class="button-row">
               <span class="ag-timer" id="exam-timer">00:00</span>
-              <button class="button secondary" id="btn-timer-toggle" style="padding:8px 12px;font-size:.84rem;">Iniciar Timer</button>
+              <button type="button" class="button secondary mini" id="btn-timer-toggle">Iniciar Timer</button>
             </div>
           </div>
-          <p class="ag-muted" style="margin:0 0 14px;">Exatamente igual à prova: <strong>12 questões objetivas (3 de cada matéria)</strong> + <strong>3 questões dissertativas com itens A, B, C e D</strong> e espelho de correção com checklist.</p>
-          <div class="button-row">
-            <button class="button" data-exam="sim1">Simulado 1 (Inédito)</button>
-            <button class="button secondary" data-exam="sim2">Simulado 2 (Inédito)</button>
-            <button class="button secondary" data-exam="rand">Prova Aleatória (12 + 3)</button>
-          </div>
+          <p class="ag-muted" style="margin:0;">Exatamente igual à prova: <strong>12 questões objetivas (3 de cada matéria)</strong> + <strong>3 questões dissertativas com itens A, B, C e D</strong> e espelho de correção com checklist. Escolha o simulado e o modo de correção abaixo.</p>
         </div>
 
         <div class="ag-banner" id="exam-summary-banner">
           <div>
-            <strong id="exam-mode-title">Simulado 1 carregado</strong>
+            <strong id="exam-mode-title">Simulado 1 · Modo Estudo (2ª Chance)</strong>
             <div class="ag-muted" id="exam-score-text">Responda as 12 objetivas e corrija os 12 itens dissertativos (3 questões × A–D).</div>
           </div>
           <div class="button-row">
-            <button class="button" id="btn-grade-obj">Corrigir 12 Objetivas</button>
-            <button class="button secondary" id="btn-reveal-all-diss">Revelar Todos Espelhos (A–D)</button>
+            <button type="button" class="button" id="btn-grade-obj">Corrigir 12 Objetivas</button>
+            <button type="button" class="button secondary" id="btn-reveal-all-diss">Revelar Todos Espelhos (A–D)</button>
           </div>
         </div>
 
@@ -276,586 +269,60 @@
     <footer class="app-footer">Feito para estudar com calma. <span>Bibia Estudos · Agentes Infecciosos 3D (Profª Paula Irusta)</span></footer>
   </div>
 
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const STORAGE_KEY = 'bibia-agentes-infecciosos-v1';
-      const { FLASHCARDS, RELAMPAGO, OBJETIVAS, DISSERTATIVAS } = window.AGENTES_DATA;
+      const labsRoot = document.getElementById('labs-root');
+      let studioActive = false;
+      let tabsApi = null;
 
-      const defaultState = () => ({
-        checks: {},
-        flash: {},
-        relBest: 0,
-        examMode: 'sim1',
-        simRandObjIds: [],
-        simRandDissIds: [],
-        simObjAns: {},
-        simObjGraded: false,
-        simDissCrit: {},
-        simDissText: {}
+      const engine = window.BibiaExamEngine.init({
+        storageKey: 'bibia_agentes_v1',
+        legacyStorageKeys: ['bibia-agentes-infecciosos-v1'],
+        dataObjName: 'AGENTES_DATA',
+        renderLabDoneFn: (nextState) => {
+          const onEstudar = !tabsApi || tabsApi.getCurrentTab() === 'estudar';
+          window.AgentesLabs.init(labsRoot, nextState, engine.saveState, { deferRender: !onEstudar });
+          studioActive = onEstudar;
+        }
       });
 
-      function showStorageWarning() {
-        const w = document.getElementById('storage-warning');
-        if (w) w.hidden = false;
-      }
+      window.AgentesLabs.init(labsRoot, engine.getState(), engine.saveState, { deferRender: true });
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          return Object.assign(defaultState(), JSON.parse(raw));
-        } catch (e) {
-          showStorageWarning();
-          return defaultState();
+      window.BibiaUI.initPage({
+        pageId: 'agentes',
+        recordSelfVisit: false
+      });
+
+      tabsApi = window.BibiaUI.initTabs({
+        pageId: 'agentes',
+        defaultTab: 'estudar',
+        onTabChange: (tab, subId) => {
+          if (tab === 'estudar') {
+            const opened = subId && window.AgentesLabs.openLesson ? window.AgentesLabs.openLesson(subId) : false;
+            if (!opened && !studioActive) {
+              window.AgentesLabs.renderStudio();
+            }
+            studioActive = true;
+          } else {
+            studioActive = false;
+            if (window.Agentes3D) window.Agentes3D.dispose();
+            if (window.AgentesLabs && window.AgentesLabs.stopTimers) {
+              window.AgentesLabs.stopTimers();
+            }
+          }
+          if (tab !== 'simulado' && engine && typeof engine.pauseExamTimer === 'function') {
+            engine.pauseExamTimer(true);
+          }
         }
-      }
-      let state = loadState();
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showStorageWarning(); }
-      }
-
-      function tagClass(mat) {
-        if (mat === 'Bacteriologia') return 'ag-bact';
-        if (mat === 'Micologia') return 'ag-mico';
-        if (mat === 'Virologia') return 'ag-viro';
-        if (mat === 'Parasitologia') return 'ag-para';
-        return 'ag-geral';
-      }
-
-      function setActiveTab(tab) {
-        document.querySelectorAll('#nav .nav-link').forEach(a => {
-          const isCur = a.dataset.tab === tab;
-          a.classList.toggle('active', isCur);
-          if (isCur) a.setAttribute('aria-current', 'page');
-          else a.removeAttribute('aria-current');
-        });
-        document.querySelectorAll('.ag-panel').forEach(p => {
-          p.classList.toggle('active', p.id === 'tab-' + tab);
-        });
-        if (tab === 'estudar') {
-          window.AgentesLabs.renderStudio();
-        } else {
-          if (window.Agentes3D) window.Agentes3D.dispose();
-          if (window.AgentesLabs && window.AgentesLabs.stopTimers) window.AgentesLabs.stopTimers();
-        }
-      }
-
-      document.querySelectorAll('#nav .nav-link').forEach(a => {
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          const tab = a.dataset.tab;
-          history.replaceState(null, '', '#' + tab);
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
       });
 
       document.getElementById('btn-reset-all').addEventListener('click', () => {
         if (confirm('Deseja apagar todo o progresso salvo de Agentes Infecciosos (lições, flashcards, recorde e simulados)?')) {
-          state = defaultState();
-          saveState();
-          resetExamTimer();
-          window.AgentesLabs.init(document.getElementById('labs-root'), state, saveState);
-          rebuildFlashDeck();
-          initRelampago();
-          loadExam(state.examMode || 'sim1', true);
+          engine.resetAllProgress();
         }
       });
-
-      // ==================== FLASHCARDS ====================
-      let flashFilter = 'todas';
-      let flashOnlyPending = false;
-      let flashDeck = [...FLASHCARDS];
-      let flashIdx = 0;
-
-      function rebuildFlashDeck() {
-        flashDeck = FLASHCARDS.filter(c => {
-          if (flashFilter !== 'todas' && c.mat !== flashFilter) return false;
-          if (flashOnlyPending && state.flash[c.id] === 'ok') return false;
-          return true;
-        });
-        if (flashIdx >= flashDeck.length) flashIdx = 0;
-        renderFlashcard();
-      }
-
-      function updateFlashMastery() {
-        const okCount = FLASHCARDS.filter(c => state.flash[c.id] === 'ok').length;
-        document.getElementById('flash-mastery').textContent = `${okCount} / ${FLASHCARDS.length} dominados`;
-      }
-
-      function renderFlashcard() {
-        updateFlashMastery();
-        const fcEl = document.getElementById('flashcard-el');
-        fcEl.classList.remove('flipped');
-        if (flashDeck.length === 0) {
-          document.getElementById('fc-tag').className = 'ag-tag ag-para';
-          document.getElementById('fc-tag').textContent = 'Concluído';
-          document.getElementById('fc-pos').textContent = '0 / 0';
-          document.getElementById('fc-q').textContent = 'Nenhuma carta pendente neste filtro! Ela dominou todas.';
-          document.getElementById('fc-a').textContent = 'Desative "Só pendentes" para revisar tudo novamente.';
-          document.getElementById('fc-status').textContent = '—';
-          return;
-        }
-        const card = flashDeck[flashIdx];
-        document.getElementById('fc-tag').className = 'ag-tag ' + tagClass(card.mat);
-        document.getElementById('fc-tag').textContent = card.mat;
-        document.getElementById('fc-pos').textContent = `${flashIdx + 1} / ${flashDeck.length}`;
-        document.getElementById('fc-q').textContent = card.q;
-        document.getElementById('fc-a').textContent = card.a;
-        const st = state.flash[card.id];
-        document.getElementById('fc-status').textContent = st === 'ok' ? 'Dominada ✓' : st === 'rev' ? 'Revisar ↻' : 'Pendente';
-      }
-
-      const flashEl = document.getElementById('flashcard-el');
-      flashEl.addEventListener('click', () => flashEl.classList.toggle('flipped'));
-      flashEl.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' || e.code === 'Enter') {
-          e.preventDefault();
-          flashEl.classList.toggle('flipped');
-        }
-      });
-
-      document.querySelectorAll('#flash-filters .ag-chip').forEach(ch => {
-        ch.addEventListener('click', () => {
-          document.querySelectorAll('#flash-filters .ag-chip').forEach(x => x.classList.remove('active'));
-          ch.classList.add('active');
-          flashFilter = ch.dataset.mat;
-          flashIdx = 0;
-          rebuildFlashDeck();
-        });
-      });
-
-      document.getElementById('btn-flash-pending').addEventListener('click', (e) => {
-        flashOnlyPending = !flashOnlyPending;
-        e.target.classList.toggle('secondary', !flashOnlyPending);
-        flashIdx = 0;
-        rebuildFlashDeck();
-      });
-
-      document.getElementById('btn-flash-shuffle').addEventListener('click', () => {
-        for (let i = flashDeck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [flashDeck[i], flashDeck[j]] = [flashDeck[j], flashDeck[i]];
-        }
-        flashIdx = 0;
-        renderFlashcard();
-      });
-
-      document.getElementById('btn-fc-prev').addEventListener('click', () => {
-        if (!flashDeck.length) return;
-        flashIdx = (flashIdx - 1 + flashDeck.length) % flashDeck.length;
-        renderFlashcard();
-      });
-      document.getElementById('btn-fc-next').addEventListener('click', () => {
-        if (!flashDeck.length) return;
-        flashIdx = (flashIdx + 1) % flashDeck.length;
-        renderFlashcard();
-      });
-      document.getElementById('btn-fc-ok').addEventListener('click', () => {
-        if (!flashDeck.length) return;
-        const cur = flashDeck[flashIdx];
-        state.flash[cur.id] = 'ok';
-        saveState();
-        if (flashOnlyPending) rebuildFlashDeck();
-        else {
-          flashIdx = (flashIdx + 1) % flashDeck.length;
-          renderFlashcard();
-        }
-      });
-      document.getElementById('btn-fc-review').addEventListener('click', () => {
-        if (!flashDeck.length) return;
-        const cur = flashDeck[flashIdx];
-        state.flash[cur.id] = 'rev';
-        saveState();
-        flashIdx = (flashIdx + 1) % flashDeck.length;
-        renderFlashcard();
-      });
-
-      // ==================== RELÂMPAGO ====================
-      let relDeck = [];
-      let relIdx = 0;
-      let relScore = 0;
-      let relStreak = 0;
-      let relAnswered = false;
-      let relAttempts = 0;
-
-      function shuffleCopy(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      }
-
-      function initRelampago() {
-        relDeck = shuffleCopy(RELAMPAGO).map(item => {
-          const pairs = item.opts.map((txt, idx) => ({ txt, isOk: idx === item.ok }));
-          const shuffled = shuffleCopy(pairs);
-          return {
-            mat: item.mat,
-            q: item.q,
-            opts: shuffled.map(p => p.txt),
-            ok: shuffled.findIndex(p => p.isOk),
-            dicaErro: item.dicaErro,
-            exp: item.exp
-          };
-        });
-        relIdx = 0;
-        relScore = 0;
-        relStreak = 0;
-        relAnswered = false;
-        relAttempts = 0;
-        renderRelampago();
-      }
-
-      function renderRelampago() {
-        document.getElementById('rel-best').textContent = state.relBest || 0;
-        document.getElementById('rel-score').textContent = relScore;
-        document.getElementById('rel-streak').textContent = relStreak;
-        const stage = document.getElementById('rel-stage');
-
-        if (relIdx >= relDeck.length) {
-          document.getElementById('rel-pos').textContent = `${relDeck.length} / ${relDeck.length}`;
-          stage.innerHTML = `
-            <div style="text-align:center;padding:20px 10px;">
-              <h3>Rodada Finalizada!</h3>
-              <p>Vocês acertaram <strong>${relScore} de ${relDeck.length}</strong> casos clínicos rápidos.</p>
-              <button class="button" id="btn-rel-again">Jogar Novamente</button>
-            </div>
-          `;
-          stage.querySelector('#btn-rel-again').addEventListener('click', initRelampago);
-          return;
-        }
-
-        document.getElementById('rel-pos').textContent = `${relIdx + 1} / ${relDeck.length}`;
-        const cur = relDeck[relIdx];
-        relAnswered = false;
-        relAttempts = 0;
-
-        stage.innerHTML = `
-          <div style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="ag-tag ${tagClass(cur.mat)}">${cur.mat}</span>
-            <span class="ag-muted">Até 2 tentativas por caso</span>
-          </div>
-          <p style="font-size:1.03rem;font-weight:700;margin:6px 0 12px;">${cur.q}</p>
-          <div class="ag-opts">
-            ${cur.opts.map((op, i) => `<button class="ag-opt" data-relopt="${i}"><strong>${String.fromCharCode(65 + i)})</strong> <span>${op}</span></button>`).join('')}
-          </div>
-          <div class="ag-fb" id="rel-fb"></div>
-          <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-            <button class="button" id="btn-rel-next" style="display:none;">Próximo Caso →</button>
-          </div>
-        `;
-
-        stage.querySelectorAll('.ag-opt').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (relAnswered || btn.disabled) return;
-            const chosen = Number(btn.dataset.relopt);
-            const isOk = chosen === cur.ok;
-            const fb = document.getElementById('rel-fb');
-            relAttempts++;
-
-            if (!isOk && relAttempts === 1) {
-              btn.classList.add('wrong');
-              btn.disabled = true;
-              fb.className = 'ag-fb show warn';
-              fb.innerHTML = `<strong>Ainda não! Mais 1 chance (dica):</strong> ${cur.dicaErro || 'Releia a pista clínica do enunciado e tente outra alternativa.'}`;
-              return;
-            }
-
-            relAnswered = true;
-            stage.querySelectorAll('.ag-opt').forEach((b, idx) => {
-              b.disabled = true;
-              if (idx === cur.ok) b.classList.add('correct');
-              else if (idx === chosen) b.classList.add('wrong');
-            });
-
-            if (isOk) {
-              fb.className = 'ag-fb show ok';
-              fb.innerHTML = `<strong>${relAttempts === 1 ? 'Acertou de primeira!' : 'Boa! Acertou na 2ª chance!'}</strong> ${cur.exp}`;
-              relScore++;
-              relStreak++;
-              if (relScore > (state.relBest || 0)) {
-                state.relBest = relScore;
-                saveState();
-              }
-            } else {
-              fb.className = 'ag-fb show err';
-              fb.innerHTML = `<strong>Errou as 2 chances!</strong> ${cur.exp}`;
-              relStreak = 0;
-            }
-            document.getElementById('rel-score').textContent = relScore;
-            document.getElementById('rel-streak').textContent = relStreak;
-            document.getElementById('rel-best').textContent = state.relBest || 0;
-            document.getElementById('btn-rel-next').style.display = 'inline-flex';
-          });
-        });
-
-        document.getElementById('btn-rel-next').addEventListener('click', () => {
-          relIdx++;
-          renderRelampago();
-        });
-      }
-
-      document.getElementById('btn-rel-restart').addEventListener('click', initRelampago);
-
-      // ==================== SIMULADO ====================
-      let currentExamMode = 'sim1';
-      let currentObj = [];
-      let currentDiss = [];
-      let timerSeconds = 0;
-      let timerInterval = null;
-
-      function fmtTime(sec) {
-        const m = String(Math.floor(sec / 60)).padStart(2, '0');
-        const s = String(sec % 60).padStart(2, '0');
-        return `${m}:${s}`;
-      }
-
-      function resetExamTimer() {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-        timerSeconds = 0;
-        document.getElementById('exam-timer').textContent = fmtTime(0);
-        document.getElementById('btn-timer-toggle').textContent = 'Iniciar Timer';
-      }
-
-      document.getElementById('btn-timer-toggle').addEventListener('click', (e) => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          e.target.textContent = 'Retomar Timer';
-        } else {
-          timerInterval = setInterval(() => {
-            timerSeconds++;
-            document.getElementById('exam-timer').textContent = fmtTime(timerSeconds);
-          }, 1000);
-          e.target.textContent = 'Pausar Timer';
-        }
-      });
-
-      function buildExamQuestions(mode, restoreSaved) {
-        if (mode === 'sim1') {
-          currentObj = OBJETIVAS.filter(q => q.sim === 1);
-          currentDiss = DISSERTATIVAS.filter(d => d.sim === 1);
-        } else if (mode === 'sim2') {
-          currentObj = OBJETIVAS.filter(q => q.sim === 2);
-          currentDiss = DISSERTATIVAS.filter(d => d.sim === 2);
-        } else {
-          if (restoreSaved && Array.isArray(state.simRandObjIds) && state.simRandObjIds.length === 12 && Array.isArray(state.simRandDissIds) && state.simRandDissIds.length === 3) {
-            const restoredObj = state.simRandObjIds.map(id => OBJETIVAS.find(q => q.id === id)).filter(Boolean);
-            const restoredDiss = state.simRandDissIds.map(id => DISSERTATIVAS.find(d => d.id === id)).filter(Boolean);
-            if (restoredObj.length === 12 && restoredDiss.length === 3) {
-              currentObj = restoredObj;
-              currentDiss = restoredDiss;
-              return;
-            }
-          }
-          const mats = ['Bacteriologia', 'Micologia', 'Virologia', 'Parasitologia'];
-          currentObj = mats.flatMap(m => shuffleCopy(OBJETIVAS.filter(q => q.mat === m)).slice(0, 3));
-          const dBact = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Bacteriologia'))[0];
-          const dMico = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Micologia'))[0];
-          const dVP = shuffleCopy(DISSERTATIVAS.filter(d => d.mat === 'Virologia' || d.mat === 'Parasitologia'))[0];
-          currentDiss = [dBact, dMico, dVP];
-          state.simRandObjIds = currentObj.map(q => q.id);
-          state.simRandDissIds = currentDiss.map(d => d.id);
-        }
-      }
-
-      function updateExamBanner() {
-        const modeName = currentExamMode === 'sim1' ? 'Simulado 1 (Inédito)' : currentExamMode === 'sim2' ? 'Simulado 2 (Inédito)' : 'Prova Aleatória (12 + 3)';
-        document.getElementById('exam-mode-title').textContent = modeName;
-
-        let totalCrit = 0, okCrit = 0;
-        currentDiss.forEach(d => {
-          d.itens.forEach(it => {
-            it.criterios.forEach((_, ci) => {
-              totalCrit++;
-              const k = `${d.id}_${it.letra}_${ci}`;
-              if (state.simDissCrit[k]) okCrit++;
-            });
-          });
-        });
-
-        let objMsg = 'Objetivas ainda não corrigidas';
-        if (state.simObjGraded) {
-          let acertos = 0;
-          const porMat = {};
-          currentObj.forEach(q => {
-            porMat[q.mat] = porMat[q.mat] || { ok: 0, tot: 0 };
-            porMat[q.mat].tot++;
-            if (state.simObjAns[q.id] === q.ok) {
-              acertos++;
-              porMat[q.mat].ok++;
-            }
-          });
-          const det = Object.entries(porMat).map(([m, v]) => `${m}: ${v.ok}/${v.tot}`).join(' · ');
-          objMsg = `Objetivas: ${acertos}/${currentObj.length} (${det})`;
-        }
-        document.getElementById('exam-score-text').textContent = `${objMsg} | Critérios dissertativos marcados: ${okCrit}/${totalCrit}`;
-      }
-
-      function renderExam() {
-        const objWrap = document.getElementById('exam-obj-list');
-        objWrap.innerHTML = currentObj.map((q, idx) => {
-          const chosen = state.simObjAns[q.id];
-          const graded = state.simObjGraded;
-          const optsHtml = q.opts.map((op, oi) => {
-            let cls = '';
-            if (graded) {
-              if (oi === q.ok) cls = 'correct';
-              else if (chosen === oi) cls = 'wrong';
-            } else if (chosen === oi) {
-              cls = 'selected';
-            }
-            return `<button class="ag-opt ${cls}" data-qid="${q.id}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)})</strong> <span>${op}</span></button>`;
-          }).join('');
-
-          let fbHtml = '';
-          if (graded) {
-            const acertou = chosen === q.ok;
-            fbHtml = `<div class="ag-fb show ${acertou ? 'ok' : 'err'}"><strong>${acertou ? 'Correta!' : chosen === undefined ? 'Em branco!' : 'Incorreta!'}</strong> ${q.exp}</div>`;
-          }
-
-          return `
-            <div class="card ag-card">
-              <div class="ag-head">
-                <strong>Questão ${idx + 1}</strong>
-                <span class="ag-tag ${tagClass(q.mat)}">${q.mat}</span>
-              </div>
-              <p style="margin:6px 0 10px;font-weight:600;">${q.q}</p>
-              <div class="ag-opts">${optsHtml}</div>
-              ${fbHtml}
-            </div>
-          `;
-        }).join('');
-
-        objWrap.querySelectorAll('.ag-opt').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (state.simObjGraded) return;
-            state.simObjAns[btn.dataset.qid] = Number(btn.dataset.oi);
-            saveState();
-            renderExam();
-          });
-        });
-
-        const dissWrap = document.getElementById('exam-diss-list');
-        dissWrap.innerHTML = currentDiss.map((d, di) => {
-          const subHtml = d.itens.map(it => {
-            const textKey = `${d.id}_${it.letra}`;
-            const savedTxt = state.simDissText[textKey] || '';
-            const critsHtml = it.criterios.map((c, ci) => {
-              const ck = `${d.id}_${it.letra}_${ci}`;
-              const checked = !!state.simDissCrit[ck];
-              return `<label><input type="checkbox" data-crit="${ck}" ${checked ? 'checked' : ''} /> <span>${c}</span></label>`;
-            }).join('');
-
-            return `
-              <div class="ag-subitem">
-                <div><strong>Item ${it.letra})</strong> ${it.pergunta}</div>
-                <textarea data-dtext="${textKey}" placeholder="Digite a resposta dela aqui (ou peça para ela falar em voz alta e confira no espelho abaixo)...">${savedTxt}</textarea>
-                <div style="margin-top:8px;">
-                  <button class="button secondary" style="padding:7px 12px;font-size:.83rem;" data-toggle-espelho="esp_${textKey}">Revelar Espelho de Correção</button>
-                </div>
-                <div class="ag-espelho" id="esp_${textKey}">
-                  <div><strong>Espelho de Resposta (Item ${it.letra}):</strong> ${it.espelho}</div>
-                  <div style="margin-top:8px;font-weight:700;">Checklist para você corrigir a resposta dela:</div>
-                  <ul class="ag-crit">${critsHtml}</ul>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          return `
-            <div class="card ag-card">
-              <div class="ag-head">
-                <strong>Dissertativa ${di + 1} — ${d.titulo}</strong>
-                <span class="ag-tag ${tagClass(d.mat)}">${d.mat}</span>
-              </div>
-              <p class="ag-muted" style="margin:4px 0 8px;">${d.enunciado}</p>
-              ${subHtml}
-            </div>
-          `;
-        }).join('');
-
-        dissWrap.querySelectorAll('textarea[data-dtext]').forEach(ta => {
-          ta.addEventListener('input', () => {
-            state.simDissText[ta.dataset.dtext] = ta.value;
-            saveState();
-          });
-        });
-
-        dissWrap.querySelectorAll('button[data-toggle-espelho]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const box = document.getElementById(btn.dataset.toggleEspelho);
-            box.classList.toggle('show');
-            btn.textContent = box.classList.contains('show') ? 'Ocultar Espelho' : 'Revelar Espelho de Correção';
-          });
-        });
-
-        dissWrap.querySelectorAll('input[data-crit]').forEach(inp => {
-          inp.addEventListener('change', () => {
-            state.simDissCrit[inp.dataset.crit] = inp.checked;
-            saveState();
-            updateExamBanner();
-          });
-        });
-
-        updateExamBanner();
-      }
-
-      function loadExam(mode, resetGraded) {
-        const validMode = ['sim1', 'sim2', 'rand'].includes(mode) ? mode : 'sim1';
-        currentExamMode = validMode;
-        state.examMode = validMode;
-        if (resetGraded) {
-          state.simObjGraded = false;
-        }
-        buildExamQuestions(validMode, !resetGraded);
-        saveState();
-        document.querySelectorAll('[data-exam]').forEach(b => {
-          b.classList.toggle('secondary', b.dataset.exam !== validMode);
-        });
-        renderExam();
-      }
-
-      document.querySelectorAll('[data-exam]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (confirm('Carregar este modo de simulado? As marcações das objetivas deste painel serão reabertas para nova tentativa.')) {
-            state.simObjAns = {};
-            resetExamTimer();
-            loadExam(btn.dataset.exam, true);
-          }
-        });
-      });
-
-      document.getElementById('btn-grade-obj').addEventListener('click', () => {
-        state.simObjGraded = true;
-        saveState();
-        renderExam();
-        window.scrollTo({ top: document.getElementById('exam-summary-banner').offsetTop - 30, behavior: 'smooth' });
-      });
-
-      document.getElementById('btn-reveal-all-diss').addEventListener('click', () => {
-        document.querySelectorAll('#exam-diss-list .ag-espelho').forEach(b => b.classList.add('show'));
-        document.querySelectorAll('#exam-diss-list button[data-toggle-espelho]').forEach(btn => {
-          btn.textContent = 'Ocultar Espelho';
-        });
-      });
-
-      // ==================== INICIALIZAÇÃO ====================
-      window.AgentesLabs.init(document.getElementById('labs-root'), state, saveState);
-      rebuildFlashDeck();
-      initRelampago();
-      loadExam(state.examMode || 'sim1', false);
-
-      const initialHash = location.hash.replace('#', '');
-      if (['estudar', 'flashcards', 'relampago', 'simulado'].includes(initialHash)) {
-        setActiveTab(initialHash);
-      }
     });
   </script>
 </body>

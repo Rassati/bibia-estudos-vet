@@ -189,6 +189,7 @@
     // ==================== BACTERIOLOGIA (5) ====================
     {
       id: 'b_formas', subject: 'bact', titulo: 'Formas e Arranjos em 3D',
+      src: [{ pdf: 'bact', page: 2 }, { pdf: 'bact', page: 3 }, { pdf: 'bact', page: 4 }, { pdf: 'bact', page: 5 }],
       render: (host) => {
         let cur = BACT_SHAPES[4];
         host.innerHTML = `
@@ -243,6 +244,7 @@
     },
     {
       id: 'b_anatomia', subject: 'bact', titulo: 'Por Dentro da Bactéria em 3D',
+      src: [{ pdf: 'bact', page: 6 }, { pdf: 'bact', page: 20 }, { pdf: 'bact', page: 24 }, { pdf: 'bact', page: 26 }],
       render: (host) => {
         host.innerHTML = `
           <div class="lab-explainer">
@@ -292,6 +294,7 @@
     },
     {
       id: 'b_paredes', subject: 'bact', titulo: 'Raio-X das 4 Paredes (+ Endotoxina)',
+      src: [{ pdf: 'bact', page: 11 }, { pdf: 'bact', page: 15 }, { pdf: 'bact', page: 17 }, { pdf: 'bact', page: 18 }],
       render: (host) => {
         let wall = 'gram_neg';
         let dead = false;
@@ -410,6 +413,7 @@
     },
     {
       id: 'b_gram', subject: 'bact', titulo: 'Bancada da Coloração de Gram (+ Ziehl-Neelsen)',
+      src: [{ pdf: 'bact', page: 16 }, { pdf: 'bact', page: 18 }],
       render: (host) => {
         let step = 0;
         const STEPS = [
@@ -465,6 +469,7 @@
     },
     {
       id: 'b_oxigenio', subject: 'bact', titulo: 'Tubos de Oxigênio + Plasmólise',
+      src: [{ pdf: 'bact', page: 29 }, { pdf: 'bact', page: 31 }],
       render: (host) => {
         let curOx = OX_GROUPS[2];
         let salty = false;
@@ -536,6 +541,7 @@
     // ==================== MICOLOGIA (4) ====================
     {
       id: 'm_formas3d', subject: 'mico', titulo: 'Levedura vs Filamentoso em 3D',
+      src: [{ pdf: 'mico', page: 6 }, { pdf: 'mico', page: 7 }, { pdf: 'mico', page: 9 }, { pdf: 'mico', page: 12 }],
       render: (host) => {
         const M_MODELS = [
           { key: 'levedura', nome: 'Levedura brotando', desc: 'Unicelular, oval, colônia cremosa/mucoide/pastosa. A bolinha menor nascendo em cima é a GÊMULA, separada pelo SEPTO. Reproduz por brotamento e fissão binária.' },
@@ -576,6 +582,7 @@
     },
     {
       id: 'm_micoses', subject: 'mico', titulo: 'Micoses, 7 Gatilhos e Antibióticos dos Fungos',
+      src: [{ pdf: 'mico', page: 14 }, { pdf: 'mico', page: 16 }, { pdf: 'mico', page: 17 }, { pdf: 'mico', page: 18 }],
       render: (host) => {
         host.innerHTML = `
           <div class="lab-explainer">
@@ -615,6 +622,7 @@
     },
     {
       id: 'm_sporothrix', subject: 'mico', titulo: 'Termômetro Vivo: Sporothrix schenckii',
+      src: [{ pdf: 'mico', page: 25 }, { pdf: 'mico', page: 26 }],
       render: (host) => {
         let temp = 27;
         host.innerHTML = `
@@ -675,6 +683,7 @@
     },
     {
       id: 'm_outros3', subject: 'mico', titulo: 'Dermatófitos, Malassezia e Cryptococcus',
+      src: [{ pdf: 'mico', page: 19 }, { pdf: 'mico', page: 21 }, { pdf: 'mico', page: 23 }],
       render: (host) => {
         let tab = 'dermato';
         let dStep = 0;
@@ -790,6 +799,7 @@
     // ==================== VIROLOGIA (4) ====================
     {
       id: 'v_3d', subject: 'viro', titulo: 'Galeria 3D: Como são os Vírus por Dentro',
+      src: [{ pdf: 'viro', page: 2 }, { pdf: 'viro', page: 6 }, { pdf: 'viro', page: 9 }, { pdf: 'viro', page: 11 }],
       render: (host) => {
         const V_MODELS = [
           { key: 'virus_poliedrico', nome: 'Poliédrico (ex.: HPV / Parvovírus)', desc: 'Capsídeo geométrico com várias faces triangulares feito de subunidades chamadas CAPSÔMEROS. Protege o DNA ou RNA.' },
@@ -829,6 +839,7 @@
     },
     {
       id: 'v_replicacao', subject: 'viro', titulo: 'Animação das 6 Etapas da Invasão Viral',
+      src: [{ pdf: 'viro', page: 16 }, { pdf: 'viro', page: 18 }, { pdf: 'viro', page: 19 }],
       render: (host) => {
         let step = 0;
         let env = true;
@@ -898,6 +909,7 @@
     },
     {
       id: 'v_fago', subject: 'viro', titulo: 'Bacteriófago: Ciclo Lítico vs Lisogênico (Toxinas!)',
+      src: [{ pdf: 'viro', page: 20 }, { pdf: 'viro', page: 21 }, { pdf: 'viro', page: 22 }],
       render: (host) => {
         let mode = 'liso';
         host.innerHTML = `
@@ -950,6 +962,7 @@
     },
     {
       id: 'v_familias', subject: 'viro', titulo: 'Painel Visual: Famílias Virais ↔ Doenças Vet',
+      src: [{ pdf: 'viro', page: 7 }, { ext: 'Tabela clínica de famílias virais (aula Profª Paula Irusta)' }],
       render: (host) => {
         let filtro = 'Todos';
         host.innerHTML = `
@@ -983,6 +996,7 @@
     // ==================== PARASITOLOGIA (6) ====================
     {
       id: 'p_mapa', subject: 'para', titulo: 'Mapa Visual: Quem é Quem nos Parasitas',
+      src: [{ pdf: 'para', page: 3 }, { pdf: 'para', page: 4 }, { pdf: 'para', page: 10 }],
       render: (host) => {
         host.innerHTML = `
           <div class="lab-explainer">
@@ -1023,11 +1037,12 @@
   ];
 
   // Adiciona dinamicamente as 5 lições de ciclos animados (Ancylostoma, Dirofilaria, Fasciola, Dipylidium, Giardia)
-  function makeCycleLesson(id, shortTitle, key) {
+  function makeCycleLesson(id, shortTitle, key, src) {
     return {
       id,
       subject: 'para',
       titulo: shortTitle,
+      src,
       render: (host) => {
         const c = CYCLES[key];
         let rota = key === 'ancylostoma' ? 'pele' : null;
@@ -1099,11 +1114,11 @@
   }
 
   LESSONS.push(
-    makeCycleLesson('p_ancylostoma', 'Ciclo 1: Ancylostoma caninum (Pele & Leite)', 'ancylostoma'),
-    makeCycleLesson('p_dirofilaria', 'Ciclo 2: Dirofilaria immitis (Coração & Mosquito)', 'dirofilaria'),
-    makeCycleLesson('p_fasciola', 'Ciclo 3: Fasciola hepatica (Fígado & Caramujo)', 'fasciola'),
-    makeCycleLesson('p_dipylidium', 'Ciclo 4: Dipylidium caninum (Verme da Pulga)', 'dipylidium'),
-    makeCycleLesson('p_giardia', 'Ciclo 5: Giardia spp. (Cisto vs Trofozoíto)', 'giardia')
+    makeCycleLesson('p_ancylostoma', 'Ciclo 1: Ancylostoma caninum (Pele & Leite)', 'ancylostoma', [{ pdf: 'para', page: 5 }, { pdf: 'para', page: 6 }]),
+    makeCycleLesson('p_dirofilaria', 'Ciclo 2: Dirofilaria immitis (Coração & Mosquito)', 'dirofilaria', [{ pdf: 'para', page: 7 }]),
+    makeCycleLesson('p_fasciola', 'Ciclo 3: Fasciola hepatica (Fígado & Caramujo)', 'fasciola', [{ pdf: 'para', page: 11 }]),
+    makeCycleLesson('p_dipylidium', 'Ciclo 4: Dipylidium caninum (Verme da Pulga)', 'dipylidium', [{ pdf: 'para', page: 4 }, { pdf: 'para', page: 12 }]),
+    makeCycleLesson('p_giardia', 'Ciclo 5: Giardia spp. (Cisto vs Trofozoíto)', 'giardia', [{ pdf: 'para', page: 14 }])
   );
 
   let currentSubject = 'bact';
@@ -1126,6 +1141,46 @@
     return { done, total: list.length };
   }
 
+  function updateDoneUI() {
+    if (!rootContainer || !appState) return;
+    const subjLessons = LESSONS.filter(l => l.subject === currentSubject);
+    const lessonIdx = subjLessons.findIndex(l => l.id === currentLessonId);
+    if (lessonIdx < 0) return;
+    const curLesson = subjLessons[lessonIdx];
+    const isDone = Boolean(appState.checks[curLesson.id]);
+
+    const totalDone = LESSONS.filter(l => appState.checks[l.id]).length;
+    const totalPct = Math.round((totalDone / LESSONS.length) * 100);
+    const totalBadge = rootContainer.querySelector('#labs-total-badge');
+    if (totalBadge) {
+      totalBadge.textContent = `${totalDone} / ${LESSONS.length} lições entendidas (${totalPct}%)`;
+    }
+
+    const subjCount = countDone(currentSubject);
+    const subjBadge = rootContainer.querySelector(`[data-subj-count="${currentSubject}"]`);
+    if (subjBadge) {
+      subjBadge.textContent = `${subjCount.done}/${subjCount.total}`;
+    }
+
+    const pill = rootContainer.querySelector(`.lab-lesson-pill[data-lid="${curLesson.id}"]`);
+    if (pill) {
+      pill.classList.toggle('done', isDone);
+      const span = pill.querySelector('span');
+      if (span) {
+        span.textContent = `${isDone ? '✓ ' : `${lessonIdx + 1}. `}${curLesson.titulo}`;
+      }
+    }
+
+    const markBtn = rootContainer.querySelector('#btn-mark-done');
+    if (markBtn) {
+      markBtn.className = `button ${isDone ? 'secondary' : 'teal'}`;
+      markBtn.setAttribute('aria-pressed', String(isDone));
+      markBtn.textContent = isDone
+        ? '✓ Tópico marcado como entendido (clique para desmarcar)'
+        : 'Entendi esse tópico ✓';
+    }
+  }
+
   function renderStudio() {
     clearActiveTimer();
     if (!rootContainer) return;
@@ -1141,6 +1196,9 @@
 
     const totalDone = LESSONS.filter(l => appState.checks[l.id]).length;
     const totalPct = Math.round((totalDone / LESSONS.length) * 100);
+    const srcHtml = (curLesson.src && typeof global.renderSourceBadges === 'function')
+      ? global.renderSourceBadges(curLesson.src)
+      : '';
 
     rootContainer.innerHTML = `
       <div class="card ag-card">
@@ -1149,7 +1207,7 @@
             <h2 style="margin:0;">Estúdio Visual 3D — Clique na matéria para explorar</h2>
             <p class="ag-muted" style="margin:4px 0 0;">Sem paredão de texto: clique nas lições abaixo para girar modelos 3D, testar reagentes e animar ciclos.</p>
           </div>
-          <span class="ag-tag ag-geral">${totalDone} / ${LESSONS.length} lições entendidas (${totalPct}%)</span>
+          <span class="ag-tag ag-geral" id="labs-total-badge">${totalDone} / ${LESSONS.length} lições entendidas (${totalPct}%)</span>
         </div>
         <div class="lab-subj-grid">
           ${SUBJECTS.map(s => {
@@ -1160,7 +1218,7 @@
                 <div class="lab-subj-body">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                     <strong>${s.nome}</strong>
-                    <span class="ag-tag" style="background:${s.bg};color:${s.cor};">${c.done}/${c.total}</span>
+                    <span class="ag-tag" data-subj-count="${s.id}" style="background:${s.bg};color:${s.cor};">${c.done}/${c.total}</span>
                   </div>
                   <p>${s.subtitulo}</p>
                 </div>
@@ -1179,8 +1237,9 @@
           `).join('')}
         </div>
         <div id="lesson-stage" style="margin-top:16px;"></div>
+        ${srcHtml ? `<div id="lesson-sources" style="margin-top:14px;">${srcHtml}</div>` : ''}
         <div class="lab-lesson-footer">
-          <button class="button ${isDone ? 'secondary' : 'teal'}" id="btn-mark-done">
+          <button class="button ${isDone ? 'secondary' : 'teal'}" id="btn-mark-done" aria-pressed="${isDone}">
             ${isDone ? '✓ Tópico marcado como entendido (clique para desmarcar)' : 'Entendi esse tópico ✓'}
           </button>
           <div class="button-row">
@@ -1211,7 +1270,7 @@
     rootContainer.querySelector('#btn-mark-done').addEventListener('click', () => {
       appState.checks[curLesson.id] = !appState.checks[curLesson.id];
       appSave();
-      renderStudio();
+      updateDoneUI();
     });
 
     const prevBtn = rootContainer.querySelector('#btn-prev-lesson');
@@ -1220,11 +1279,24 @@
     if (nextBtn) nextBtn.addEventListener('click', () => { currentLessonId = subjLessons[lessonIdx + 1].id; renderStudio(); });
   }
 
-  function init(containerEl, state, saveFn) {
+  function openLesson(lessonId) {
+    const found = LESSONS.find(l => l.id === lessonId);
+    if (!found) return false;
+    currentSubject = found.subject;
+    currentLessonId = found.id;
+    if (rootContainer && appState) {
+      renderStudio();
+    }
+    return true;
+  }
+
+  function init(containerEl, state, saveFn, opts) {
     rootContainer = containerEl;
     appState = state;
     appSave = saveFn;
-    renderStudio();
+    if (!opts || !opts.deferRender) {
+      renderStudio();
+    }
   }
 
   function setHeroImage(subjectId, path) {
@@ -1232,5 +1304,5 @@
     if (s) s.img = path;
   }
 
-  global.AgentesLabs = { init, renderStudio, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
+  global.AgentesLabs = { init, renderStudio, openLesson, setHeroImage, stopTimers: clearActiveTimer, LESSONS };
 })(window);

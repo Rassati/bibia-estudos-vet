@@ -5,49 +5,57 @@ const FLASHCARDS = [
     id: 'f1',
     mat: 'Componentes',
     q: 'O que Louis Pasteur descobriu com a bactéria da cólera aviária (Pasteurella multocida) e por que isso mudou a imunologia?',
-    a: 'Ao injetar uma cultura envelhecida (enfraquecida) de Pasteurella multocida em galinhas, elas tiveram apenas sinais leves e ficaram protegidas contra uma nova dose mortal da bactéria fresca. Em termos simples: treinar o corpo com um "inimigo enfraquecido" ensina a defesa a vencer o inimigo forte depois — assim nasceu a vacina viva atenuada.'
+    a: 'Ao injetar uma cultura envelhecida (enfraquecida) de Pasteurella multocida em galinhas, elas tiveram apenas sinais leves e ficaram protegidas contra uma nova dose mortal da bactéria fresca. Em termos simples: treinar o corpo com um "inimigo enfraquecido" ensina a defesa a vencer o inimigo forte depois — assim nasceu a vacina viva atenuada.',
+    src: { pdf: 'comp', page: 3 }
   },
   {
     id: 'f2',
     mat: 'Componentes',
     q: 'Quais são as 3 linhas de defesa do organismo e como elas trabalham em sequência?',
-    a: '1) Barreiras físicas, químicas e biológicas (pele, mucosas, cílios, pH ácido, microbiota) impedem a entrada. 2) Imunidade inata age em minutos/horas de forma rápida contra sinais gerais de perigo, mas sem memória específica. 3) Imunidade adaptativa demora alguns dias na 1ª vez, mira exatamente aquele invasor (linfócitos T e B) e cria memória duradoura.'
+    a: '1) Barreiras físicas, químicas e biológicas (pele, mucosas, cílios, pH ácido, microbiota) impedem a entrada. 2) Imunidade inata age em minutos/horas de forma rápida contra sinais gerais de perigo, mas sem memória específica. 3) Imunidade adaptativa demora alguns dias na 1ª vez, mira exatamente aquele invasor (linfócitos T e B) e cria memória duradoura.',
+    src: { pdf: 'comp', page: 4 }
   },
   {
     id: 'f3',
     mat: 'Componentes',
     q: 'Quais são as funções do sistema linfático e qual célula predomina na linfa?',
-    a: 'O sistema linfático drena o excesso de líquido dos tecidos (evitando edema), absorve e transporta gorduras do intestino e leva invasores e células sentinelas até os linfonodos para disparar a defesa. Na linfa há grande predomínio de linfócitos (quase sem hemácias, ao contrário do sangue).'
+    a: 'O sistema linfático drena o excesso de líquido dos tecidos (evitando edema), absorve e transporta gorduras do intestino e leva invasores e células sentinelas até os linfonodos para disparar a defesa. Na linfa há grande predomínio de linfócitos (quase sem hemácias, ao contrário do sangue).',
+    src: { pdf: 'comp', page: 6, ext: 'Componentes p. 6–7' }
   },
   {
     id: 'f4',
     mat: 'Componentes',
     q: 'Quais são os órgãos linfoides primários de acordo com cada espécie animal?',
-    a: 'O Timo amadurece linfócitos T em todas as espécies. Para linfócitos B: nas aves é a Bursa de Fabricius; em primatas e roedores é a Medula Óssea; já em ruminantes (especialmente cordeiros), suínos, equinos e caninos, as Placas de Peyer do íleo atuam como órgão primário até ~1 ano de idade (involuindo depois), enquanto as Placas de Peyer do jejuno funcionam a vida toda como órgão secundário.'
+    a: 'O Timo amadurece linfócitos T em todas as espécies. Para linfócitos B: nas aves é a Bursa de Fabricius; em primatas e roedores é a Medula Óssea; em ruminantes jovens (modelo clássico em cordeiros), as Placas de Peyer do íleo atuam como órgão primário até ~1 ano de idade (involuindo depois), enquanto as Placas de Peyer do jejuno atuam por toda a vida como órgão secundário (também descritas em suínos, equinos e cães, com variações experimentais entre espécies).',
+    src: { pdf: 'comp', page: 15, ext: 'Componentes p. 12–15' }
   },
   {
     id: 'f5',
     mat: 'Componentes',
     q: 'Qual a diferença entre medula óssea vermelha e amarela, e o que significam CD34, Sca-1 e plasmócitos ali?',
-    a: 'A medula vermelha é a "fábrica ativa" de células do sangue e defesa: abriga células-tronco hematopoiéticas (identificadas por marcadores como CD34+ e Sca-1+) e também guarda plasmócitos de longa vida que produzem anticorpos (IgG) por anos. A medula amarela predomina em ossos longos de adultos, é rica em gordura (reserva) e pode voltar a virar vermelha em emergências.'
+    a: 'A medula vermelha é a "fábrica ativa" de células do sangue e defesa: abriga células-tronco hematopoiéticas (marcadas por CD34+ em mamíferos como cães/humanos e Sca-1+ no modelo murino) e também guarda plasmócitos de longa vida que produzem anticorpos (IgG) por anos. A medula amarela predomina em ossos longos de adultos, é rica em gordura (reserva) e pode voltar a virar vermelha em emergências.',
+    src: { pdf: 'comp', page: 16 }
   },
   {
     id: 'f6',
     mat: 'Componentes',
     q: 'Como se dividem as regiões do linfonodo (córtex, paracórtex e medula) e quem mora em cada uma?',
-    a: 'Pense no linfonodo como uma delegacia que filtra a linfa: no Córtex (parte externa) ficam os folículos de linfócitos B; no Paracórtex (meio) moram os linfócitos T e células dendríticas apresentando antígenos; na Medula (centro) ficam macrófagos e plasmócitos fabricando anticorpos. (Curiosidade: em suínos, essa estrutura é invertida!).'
+    a: 'Pense no linfonodo como uma delegacia que filtra a linfa: no Córtex (parte externa) ficam os folículos de linfócitos B; no Paracórtex (meio) moram os linfócitos T e células dendríticas apresentando antígenos; na Medula (centro) ficam macrófagos e plasmócitos fabricando anticorpos. (Curiosidade: em suínos, essa estrutura é invertida!).',
+    src: { pdf: 'comp', page: 19, ext: 'Tizard, 9ª ed. (arquitetura do linfonodo)' }
   },
   {
     id: 'f7',
     mat: 'Componentes',
     q: 'Qual a diferença entre polpa vermelha e polpa branca no baço?',
-    a: 'O baço filtra o sangue (não a linfa). A polpa vermelha faz a "limpeza pesada" (hemocaterese): macrófagos removem hemácias velhas/defeituosas, plaquetas e restos, reciclando ferro. A polpa branca é a parte imune ao redor das arteríolas, com bainhas de linfócitos T (PALS) e folículos de linfócitos B prontos para reagir a micróbios que caíram no sangue.'
+    a: 'O baço filtra o sangue (não a linfa). A polpa vermelha faz a "limpeza pesada" (hemocaterese): macrófagos removem hemácias velhas/defeituosas, plaquetas e restos, reciclando ferro. A polpa branca é a parte imune ao redor das arteríolas, com bainhas de linfócitos T (PALS) e folículos de linfócitos B prontos para reagir a micróbios que caíram no sangue.',
+    src: { pdf: 'comp', page: 21 }
   },
   {
     id: 'f8',
     mat: 'Componentes',
     q: 'Como funciona a recirculação contínua dos linfócitos entre sangue e linfa?',
-    a: 'Os linfócitos viajam pelo sangue, saem para os linfonodos atravessando vênulas especiais (HEVs), inspecionam os antígenos ali e, se não encontrarem o seu alvo, saem pela linfa eferente até o ducto torácico, voltando para o sangue. É como uma ronda policial contínua para aumentar a chance de o linfócito certo achar seu invasor.'
+    a: 'Os linfócitos viajam pelo sangue, saem para os linfonodos atravessando vênulas especiais (HEVs), inspecionam os antígenos ali e, se não encontrarem o seu alvo, saem pela linfa eferente até o ducto torácico, voltando para o sangue. É como uma ronda policial contínua para aumentar a chance de o linfócito certo achar seu invasor.',
+    src: { pdf: 'comp', page: 22 }
   },
 
   // Inata (8)
@@ -55,49 +63,57 @@ const FLASHCARDS = [
     id: 'f9',
     mat: 'Inata',
     q: 'O que são PAMPs, DAMPs (Alarminas) e quais alvos reconhecem os TLRs 3, 4, 5, 7/8 e 9?',
-    a: 'PAMPs são "uniformes exclusivos" de micróbios que nossas células não têm; DAMPs/Alarminas são sinais de socorro soltos quando nossas próprias células morrem por trauma/necrose. Os receptores TLRs (PRRs) reconhecem: TLR3 = dsRNA viral; TLR4 = LPS (parede de Gram-negativas); TLR5 = flagelina; TLR7/8 = ssRNA viral; TLR9 = DNA CpG (bacteriano/viral).'
+    a: 'PAMPs são "uniformes exclusivos" de micróbios que nossas células não têm; DAMPs/Alarminas são sinais de socorro soltos quando nossas próprias células morrem por trauma/necrose. Os receptores TLRs (PRRs) reconhecem: TLR3 = dsRNA viral; TLR4 = LPS (parede de Gram-negativas); TLR5 = flagelina; TLR7/8 = ssRNA viral; TLR9 = DNA CpG (bacteriano/viral).',
+    src: { pdf: 'inata', page: 3, ext: 'Tizard / Abbas (ligantes dos TLRs)' }
   },
   {
     id: 'f10',
     mat: 'Inata',
     q: 'Quais são os principais produtos liberados pelas células sentinelas (macrófagos, mastócitos e dendríticas) ao detectar perigo?',
-    a: 'Elas disparam o alarme liberando: 1) Citocinas pró-inflamatórias (IL-1, IL-6 e TNF-α), que chamam reforços e geram febre; 2) Moléculas vasoativas (histamina, prostaglandinas), que dilatam vasos e trazem células/proteínas do sangue; e 3) Moléculas antimicrobianas (defensinas, lisozima) para atacar os invasores na hora.'
+    a: 'Elas disparam o alarme liberando: 1) Citocinas pró-inflamatórias (IL-1, IL-6 e TNF-α), que chamam reforços e geram febre; 2) Moléculas vasoativas (histamina, prostaglandinas), que dilatam vasos e trazem células/proteínas do sangue; e 3) Moléculas antimicrobianas (defensinas, lisozima) para atacar os invasores na hora.',
+    src: { pdf: 'inata', page: 5, ext: 'Imunidade Inata p. 5–7' }
   },
   {
     id: 'f11',
     mat: 'Inata',
     q: 'Quais são os 5 sinais clássicos da inflamação e o que acontece no "comportamento doentio" (cérebro, músculo e fígado)?',
-    a: 'Os 5 sinais locais são: Calor, Rubor (vermelhidão), Inchaço/Edema (tumor), Dor e Perda da função. No corpo todo, IL-1, IL-6 e TNF-α causam o comportamento doentio: no Cérebro dão febre, apatia e falta de apetite (poupa energia); no Músculo quebram proteínas (dão fraqueza para fornecer aminoácidos); no Fígado mandam fabricar proteínas de fase aguda (PCR, fibrinogênio).'
+    a: 'Os 5 sinais locais são: Calor, Rubor (vermelhidão), Inchaço/Edema (tumor), Dor e Perda da função. No corpo todo, IL-1, IL-6 e TNF-α causam o comportamento doentio: no Cérebro dão febre, apatia e falta de apetite (poupa energia); no Músculo quebram proteínas (dão fraqueza para fornecer aminoácidos); no Fígado mandam fabricar proteínas de fase aguda (PCR, fibrinogênio).',
+    src: { pdf: 'inata', page: 6, ext: 'Imunidade Inata p. 6 e 8' }
   },
   {
     id: 'f12',
     mat: 'Inata',
     q: 'Como a febre é produzida pela via COX-2 e quais são seus benefícios para a defesa?',
-    a: 'As citocinas IL-1, IL-6 e TNF-α avisam o hipotálamo (o termostato do cérebro), que ativa a enzima COX-2 para produzir prostaglandinas (PGE2), subindo a temperatura corporal. Benefícios: o calor atrapalha a multiplicação de vários vírus e bactérias e acelera a velocidade de trabalho dos fagócitos e linfócitos.'
+    a: 'As citocinas IL-1, IL-6 e TNF-α avisam o hipotálamo (o termostato do cérebro), que ativa a enzima COX-2 para produzir prostaglandinas (PGE2), subindo a temperatura corporal. Benefícios: o calor atrapalha a multiplicação de vários vírus e bactérias e acelera a velocidade de trabalho dos fagócitos e linfócitos.',
+    src: { pdf: 'inata', page: 17 }
   },
   {
     id: 'f13',
     mat: 'Inata',
     q: 'Quais são as etapas da diapedese (saída dos neutrófilos do vaso sanguíneo para o tecido)?',
-    a: '1) Marginação e Rolamento: o neutrófilo encosta na parede do vaso e "rola" devagar preso por SELECTINAS. 2) Adesão firme: sinais inflamatórios ativam INTEGRINAS, que travam o neutrófilo no endotélio. 3) Migração/Diapedese: ele se espreme entre as células do vaso e sai. 4) Quimiotaxia: segue a trilha química (como C5a) até o foco da lesão.'
+    a: '1) Marginação e Rolamento: o neutrófilo encosta na parede do vaso e "rola" devagar preso por SELECTINAS. 2) Adesão firme: sinais inflamatórios ativam INTEGRINAS, que travam o neutrófilo no endotélio. 3) Migração/Diapedese: ele se espreme entre as células do vaso e sai. 4) Quimiotaxia: segue a trilha química (como C5a) até o foco da lesão.',
+    src: { pdf: 'inata', page: 10 }
   },
   {
     id: 'f14',
     mat: 'Inata',
     q: 'Como ocorre a fagocitose e qual o papel das opsoninas (receptores CD32 e CD35)?',
-    a: 'Na fagocitose, o neutrófilo ou macrófago gruda no alvo, engole formando o fagossomo, junta com lisossomos (fagolisossomo) e destrói com enzimas e radicais livres. As opsoninas são "molhos/etiquetas" que deixam o micróbio fácil de agarrar: anticorpos IgG (encaixam no receptor Fc / CD32) e fragmento C3b do complemento (encaixa no receptor CR1 / CD35).'
+    a: 'Na fagocitose, o neutrófilo ou macrófago gruda no alvo, engole formando o fagossomo, junta com lisossomos (fagolisossomo) e destrói com enzimas e radicais livres. As opsoninas são "etiquetas" que facilitam a captura: anticorpos IgG (encaixam em receptores Fcγ como FcγRI e FcγRII/CD32) e fragmento C3b do complemento (encaixa no receptor CR1 / CD35).',
+    src: { pdf: 'inata', page: 12, ext: 'Tizard, 9ª ed. (receptores Fcγ/CD32 e CD35)' }
   },
   {
     id: 'f15',
     mat: 'Inata',
     q: 'Quais são os nomes específicos dos macrófagos residentes no fígado, pulmão, cérebro, tecido conjuntivo e osso?',
-    a: 'Cada órgão dá um apelido ao seu macrófago fixo: Fígado = Células de Kupffer; Pulmão = Macrófago alveolar; Cérebro (SNC) = Micróglia; Tecido conjuntivo = Histiócito; Osso = Osteoclasto.'
+    a: 'Cada órgão dá um apelido ao seu macrófago fixo: Fígado = Células de Kupffer; Pulmão = Macrófago alveolar; Cérebro (SNC) = Micróglia; Tecido conjuntivo = Histiócito; Osso = Osteoclasto.',
+    src: { pdf: 'inata', page: 14, ext: 'Tizard, 9ª ed. (macrófagos teciduais)' }
   },
   {
     id: 'f16',
     mat: 'Inata',
     q: 'Quais são as 3 vias de ativação do sistema complemento e o que fazem C3a/C5a, C3b e MAC (C5b-C9)?',
-    a: 'As 3 vias são: Alternativa (C3 sofre hidrólise espontânea e gruda direto no micróbio), Clássica (complexo antígeno-anticorpo IgG/IgM ativa C1) e Lectina (proteína MBL liga-se à manose do micróbio). Todas geram: C3a e C5a (inflamam e chamam células por quimiotaxia), C3b (opsonização/etiqueta) e MAC C5b-C9 (perfura a membrana causando lise).'
+    a: 'As 3 vias são: Alternativa (hidrólise espontânea de C3 em fase fluida gera C3(H2O), que se liga ao Fator B clivado pelo Fator D formando C3(H2O)Bb e deposita C3b na superfície microbiana para gerar C3bBb), Clássica (complexo IgG/IgM ativa tipicamente C1) e Lectina (lectinas como MBL ligam-se a açúcares/manose do micróbio). Todas convergem para: C3a e C5a (inflamam e chamam células por quimiotaxia), C3b (opsonização) e MAC C5b-C9 (perfura a membrana causando lise).',
+    src: { pdf: 'inata', page: 21 }
   },
 
   // Adaptativa (8)
@@ -105,49 +121,57 @@ const FLASHCARDS = [
     id: 'f17',
     mat: 'Adaptativa',
     q: 'Quando a imunidade adaptativa entra em ação e qual a diferença entre como o Linfócito T e o Linfócito B reconhecem antígenos?',
-    a: 'Ela é ativada quando a inata não resolve sozinha ou precisa de reforço de precisão: células dendríticas levam pedaços do invasor aos linfonodos. A grande diferença: o Linfócito B enxerga o antígeno inteiro e solto diretamente (via BCR); já o Linfócito T só enxerga pedacinhos processados exibidos na "bandeja" do MHC por uma APC.'
+    a: 'Ela é ativada quando a inata não resolve sozinha ou precisa de reforço específico: células dendríticas levam antígenos aos linfonodos. O Linfócito B reconhece o antígeno nativo diretamente (via BCR); já o Linfócito T só reconhece peptídeos processados apresentados no MHC por uma APC (exigindo coestimulação para ativação completa).',
+    src: { pdf: 'adapt', page: 2 }
   },
   {
     id: 'f18',
     mat: 'Adaptativa',
     q: 'Quais são as siglas do MHC (Complexo Principal de Histocompatibilidade) em cães, coelhos, bovinos, equinos e suínos?',
-    a: 'É só lembrar da inicial da espécie em inglês + LA (Leukocyte Antigen): Cães = DLA (Dog); Coelhos = RLA (Rabbit); Bovinos = BoLA (Bovine); Equinos = ELA (Equine); Suínos = SLA (Swine).'
+    a: 'É só lembrar da inicial da espécie em inglês + LA (Leukocyte Antigen): Cães = DLA (Dog); Coelhos = RLA (Rabbit); Bovinos = BoLA (Bovine); Equinos = ELA (Equine); Suínos = SLA (Swine).',
+    src: { pdf: 'adapt', page: 3 }
   },
   {
     id: 'f19',
     mat: 'Adaptativa',
     q: 'Diferencie MHC Classe I, MHC Classe II e MHC Classe III.',
-    a: 'MHC Classe I fica em TODAS as células nucleadas e mostra problemas de dentro da célula (vírus, tumores) para o T CD8+. MHC Classe II fica só nas APCs profissionais (dendríticas, macrófagos, B) e mostra coisas engolidas de fora para o T CD4+. MHC Classe III não apresenta antígenos: codifica proteínas solúveis de defesa como C4, C2, Fator B e TNF-α.'
+    a: 'MHC Classe I fica em quase todas as células nucleadas e apresenta antígenos endógenos (vírus, tumores) para o T CD8+. MHC Classe II predomina nas APCs profissionais (dendríticas, macrófagos, linfócitos B) e apresenta peptídeos exógenos fagocitados para o T CD4+. MHC Classe III não apresenta antígenos: codifica proteínas solúveis de defesa como C4, C2, Fator B e TNF-α.',
+    src: { pdf: 'adapt', page: 4 }
   },
   {
     id: 'f20',
     mat: 'Adaptativa',
     q: 'O que faz a Célula NK (Natural Killer) e como ela decide matar uma célula usando o MHC-I?',
-    a: 'A NK representa 5–10% dos linfócitos do sangue, mas é da imunidade inata (não tem TCR nem BCR). O MHC-I normal funciona como um "crachá de célula saudável" que freia a NK. Se um vírus ou câncer esconde o MHC-I para fugir dos T CD8+, o freio solta e a NK mata essa célula sem crachá (além de matar alvos com anticorpos na ADCC).'
+    a: 'A NK representa uma fração menor dos linfócitos circulantes (~5–10% em humanos/modelos clássicos) e pertence à imunidade inata (não tem TCR nem BCR). O MHC-I normal envia um sinal inibitório que freia a NK; quando um vírus ou tumor reduz o MHC-I, esse freio cessa e, na presença de ligantes ativadores, favorece a citotoxicidade da NK (além de atuar por ADCC).',
+    src: { pdf: 'adapt', page: 8, ext: 'Adaptativa p. 7–8' }
   },
   {
     id: 'f21',
     mat: 'Adaptativa',
     q: 'O que são TCR, BCR e por que o marcador CD3+ identifica todos os linfócitos T?',
-    a: 'TCR é a antena do linfócito T para ler peptídeo+MHC; BCR é a antena do linfócito B (um anticorpo preso na membrana). Como o TCR tem cauda curta, ele sempre anda grudado ao complexo CD3+, que manda o sinal de ativação para dentro da célula. Por isso, todo linfócito T maduro é CD3+.'
+    a: 'TCR é a antena do linfócito T para ler peptídeo+MHC; BCR é a antena do linfócito B (um anticorpo preso na membrana). Como o TCR tem cauda curta, ele sempre anda grudado ao complexo CD3+, que manda o sinal de ativação para dentro da célula. Por isso, todo linfócito T maduro é CD3+.',
+    src: { pdf: 'adapt', page: 10 }
   },
   {
     id: 'f22',
     mat: 'Adaptativa',
     q: 'Quais são as funções e citocinas dos 4 subtipos de Linfócito T CD4+ (Th1, Th2, Th17 e Treg)?',
-    a: 'O CD4+ é o "maestro" que escolhe a estratégia: Th1 (IFN-γ) ativa macrófagos contra micróbios intracelulares; Th2 (IL-4, IL-5, IL-13) puxa IgE e eosinófilos contra helmintos e gera alergia; Th17 (IL-17, IL-22) recruta neutrófilos contra bactérias extracelulares e fungos; Treg (IL-10) freia a inflamação e garante autotolerância.'
+    a: 'O CD4+ é o "maestro" que escolhe a estratégia: Th1 (IFN-γ) ativa macrófagos contra micróbios intracelulares; Th2 (IL-4, IL-5, IL-13) puxa IgE e eosinófilos contra helmintos e gera alergia; Th17 (IL-17, IL-22) recruta neutrófilos contra bactérias extracelulares e fungos; Treg (IL-10) freia a inflamação e garante autotolerância.',
+    src: { pdf: 'adapt', page: 18, ext: 'Abbas / Tizard (citocinas Th1, Th2, Th17, Treg)' }
   },
   {
     id: 'f23',
     mat: 'Adaptativa',
     q: 'Qual é o papel do Linfócito T CD8+ citotóxico?',
-    a: 'Ele é o "atirador de elite" da resposta adaptativa. Quando seu TCR reconhece um peptídeo viral ou tumoral exibido no MHC-I de qualquer célula nucleada, o T CD8+ libera perforinas (abrem poros) e granzimas (ativam apoptose), destruindo a célula infectada ou cancerosa antes que o problema se espalhe.'
+    a: 'Ele é o "atirador de elite" da resposta adaptativa. Quando seu TCR reconhece um peptídeo viral ou tumoral exibido no MHC-I de qualquer célula nucleada, o T CD8+ libera perforinas (abrem poros) e granzimas (ativam apoptose), destruindo a célula infectada ou cancerosa antes que o problema se espalhe.',
+    src: { pdf: 'adapt', page: 21 }
   },
   {
     id: 'f24',
     mat: 'Adaptativa',
     q: 'Como o Linfócito B é ativado (papel de B7 e citocinas) e como a resposta primária difere da secundária?',
-    a: 'Primeiro a APC usa B7 para coestimular o T CD4+, que então ajuda o B (CD40L + citocinas). O B vira plasmócito (fábrica de anticorpos) ou célula B de memória. Na resposta primária demora mais, o pico é menor e sai mais IgM que IgG; na secundária (com memória), é super rápida, com pico enorme e predomínio de IgG de alta afinidade.'
+    a: 'Primeiro a APC usa B7 para coestimular o T CD4+, que então ajuda o B (CD40L + citocinas). O B vira plasmócito (fábrica de anticorpos) ou célula B de memória. Na resposta primária demora mais, o pico é menor e sai mais IgM que IgG; na secundária (com memória), é super rápida, com pico enorme e predomínio de IgG de alta afinidade.',
+    src: { pdf: 'adapt', page: 23 }
   },
 
   // Anticorpos (8)
@@ -155,49 +179,57 @@ const FLASHCARDS = [
     id: 'f25',
     mat: 'Anticorpos',
     q: 'O que são os anticorpos e qual sua relação com o BCR?',
-    a: 'Anticorpos (imunoglobulinas) são proteínas em forma de Y secretadas pelos plasmócitos. Na prática, eles são a versão solúvel ("destacada e multiplicada") do BCR que ficava preso na membrana do linfócito B, viajando pelo sangue e fluidos para neutralizar invasores e toxinas.'
+    a: 'Anticorpos (imunoglobulinas) são proteínas em forma de Y secretadas pelos plasmócitos. Na prática, eles são a versão solúvel ("destacada e multiplicada") do BCR que ficava preso na membrana do linfócito B, viajando pelo sangue e fluidos para neutralizar invasores e toxinas.',
+    src: { pdf: 'antic', page: 2 }
   },
   {
     id: 'f26',
     mat: 'Anticorpos',
     q: 'Qual é a ordem de concentração dos 5 isótipos de anticorpos no soro sanguíneo e onde eles são produzidos?',
-    a: 'Da maior para a menor quantidade no sangue: IgG > IgM > IgA > IgD / IgE (IgG é a campeã absoluta no sangue; IgE circula em traços porque fica grudada em mastócitos). Anticorpos sistêmicos (IgG/IgM) são produzidos principalmente no baço, linfonodos e medula óssea; IgA é produzida sobretudo na lâmina própria das mucosas.'
+    a: 'Da maior para a menor quantidade no sangue: IgG > IgM > IgA > IgD / IgE (IgG é a campeã absoluta no sangue; IgE circula em traços porque fica grudada em mastócitos). Anticorpos sistêmicos (IgG/IgM) são produzidos principalmente no baço, linfonodos e medula óssea; IgA é produzida sobretudo na lâmina própria das mucosas.',
+    src: { pdf: 'antic', page: 3 }
   },
   {
     id: 'f27',
     mat: 'Anticorpos',
     q: 'Compare a estrutura e as funções da IgM e da IgG.',
-    a: 'IgM é um "pentâmero" gigante (5 Ys unidos por uma cadeia J, com 10 pontas de agarre): é a primeira a aparecer na fase aguda e é a melhor ativadora do complemento (via clássica). IgG é um "monômero" pequeno (1 Y): domina na fase crônica e memória, sai fácil dos vasos, faz ótima opsonização, ativa complemento e protege o feto/neonato (via placenta em humanos ou colostro nos domésticos).'
+    a: 'IgM é um "pentâmero" gigante (5 Ys unidos por uma cadeia J, com 10 pontas de agarre): é a primeira a aparecer na fase aguda e é a melhor ativadora do complemento (via clássica). IgG é um "monômero" pequeno (1 Y): domina na fase crônica e memória, sai fácil dos vasos, faz ótima opsonização, ativa complemento e protege o feto/neonato (via placenta em humanos ou colostro nos domésticos).',
+    src: { pdf: 'antic', page: 5, ext: 'Anticorpos p. 5–7' }
   },
   {
     id: 'f28',
     mat: 'Anticorpos',
     q: 'Como a IgA protege as mucosas (cadeia J + componente secretor) e onde ela atua?',
-    a: 'Nas secreções (saliva, lágrimas, leite, muco intestinal e respiratório), a IgA sai como dímero (2 Ys unidos pela cadeia J) e ganha um "escudo" chamado componente secretor para não ser digerida por enzimas. Ela faz neutralização (exclusão imune), impedindo micróbios de grudar na mucosa sem gerar inflamação.'
+    a: 'Nas secreções (saliva, lágrimas, leite, muco intestinal e respiratório), a IgA sai como dímero (2 Ys unidos pela cadeia J) e ganha um "escudo" chamado componente secretor para não ser digerida por enzimas. Ela faz neutralização (exclusão imune), impedindo micróbios de grudar na mucosa sem gerar inflamação.',
+    src: { pdf: 'antic', page: 8, ext: 'Anticorpos p. 5 e 8' }
   },
   {
     id: 'f29',
     mat: 'Anticorpos',
     q: 'Qual é o papel da IgE e da IgD?',
-    a: 'A IgE é estimulada pela resposta Th2 e funciona como gatilho preso em mastócitos, basófilos e eosinófilos: protege contra vermes (helmintos) e dispara reações alérgicas rápidas (coceira, edema, anafilaxia). A IgD quase não circula no soro: fica na superfície de linfócitos B maduros virgens agindo como receptor BCR.'
+    a: 'A IgE é estimulada pela resposta Th2 e funciona como gatilho preso em mastócitos, basófilos e eosinófilos: protege contra vermes (helmintos) e dispara reações alérgicas rápidas (coceira, edema, anafilaxia). A IgD quase não circula no soro: fica na superfície de linfócitos B maduros virgens agindo como receptor BCR.',
+    src: { pdf: 'antic', page: 9, ext: 'Anticorpos p. 9–10' }
   },
   {
     id: 'f30',
     mat: 'Anticorpos',
-    q: 'Quais são as 4 principais funções efetoras dos anticorpos (incluindo FcγRI, ADCC e MAC)?',
-    a: '1) Neutralização: bloqueia vírus e toxinas para não entrarem nas células. 2) Opsonização: IgG reveste o invasor e encaixa no receptor FcγRI dos fagócitos para facilitar a fagocitose. 3) ADCC: célula NK reconhece o alvo coberto de IgG e o destrói. 4) Ativação do complemento: IgM/IgG ligam C1 e geram inflamação, C3b e poros do MAC.'
+    q: 'Quais são as 4 principais funções efetoras dos anticorpos (incluindo FcγRI/CD32, ADCC e MAC)?',
+    a: '1) Neutralização: bloqueia vírus e toxinas para não entrarem nas células. 2) Opsonização: IgG reveste o invasor e encaixa em receptores Fcγ (como FcγRI e FcγRII/CD32) dos fagócitos para facilitar a fagocitose. 3) ADCC: célula NK reconhece o alvo coberto de IgG e o destrói. 4) Ativação do complemento: IgM/IgG ligam C1 e geram inflamação, C3b e poros do MAC.',
+    src: { pdf: 'antic', page: 12 }
   },
   {
     id: 'f31',
     mat: 'Anticorpos',
     q: 'Como interpretar juntos os exames de PCR, IgM e IgG ao longo de uma infecção?',
-    a: 'No início (fase aguda precoce), a carga do patógeno sobe rápido e o PCR já dá positivo, antes mesmo dos anticorpos aparecerem. Em seguida sobe a IgM (marca fase aguda/recente) e depois cai. A IgG sobe um pouco mais tarde, fica alta na fase crônica ou pós-cura e permanece como memória (uma única IgG+ sem clínica/PCR não prova infecção ativa).'
+    a: 'No início (dependendo do agente, da amostra e do momento da coleta), a carga do patógeno sobe e o PCR pode dar positivo antes da soroconversão. Em seguida tende a subir a IgM (marcador de fase aguda/recente) e depois declina. A IgG sobe mais tarde, mantém-se elevada na fase crônica ou pós-cura como memória (uma IgG+ isolada sem clínica/PCR não confirma infecção ativa).',
+    src: { pdf: 'antic', page: 17 }
   },
   {
     id: 'f32',
     mat: 'Anticorpos',
-    q: 'Como se comportam as plaquetas e a IgG nos 3 estágios da Erliquiose Canina (Ehrlichia canis)?',
-    a: '1) Agudo: bactéria no sangue (PCR+), queda brusca de plaquetas (trombocitopenia) e início da subida de IgG. 2) Subclínico: o cão parece bem e as plaquetas sobem/normalizam, mas a bactéria segue escondida e a IgG fica bem alta. 3) Crônico: a medula óssea entra em falência, ocorre nova queda grave de plaquetas (e pancitopenia) com IgG ainda alta.'
+    q: 'Como tendem a se comportar as plaquetas e a IgG nos 3 estágios da Erliquiose Canina (Ehrlichia canis)?',
+    a: '1) Agudo: bactéria detectável (PCR+ conforme fase/amostra), tendência à queda brusca de plaquetas (trombocitopenia) e início da subida de IgG. 2) Subclínico: o cão parece bem e as plaquetas tendem a subir/normalizar, mas o agente pode persistir com IgG elevada. 3) Crônico: comprometimento medular, nova queda grave de plaquetas (e pancitopenia) mantendo IgG alta.',
+    src: { pdf: 'antic', page: 19 }
   },
 
   // Vacinação WSAVA 2024 (8)
@@ -205,49 +237,57 @@ const FLASHCARDS = [
     id: 'f33',
     mat: 'Vacinação',
     q: 'Quais são as vacinas essenciais para cães e gatos segundo a WSAVA 2024?',
-    a: 'Cães: CDV (cinomose), CAV (adenovírus, usando cepa CAV-2), CPV (parvovirose) + Raiva (onde endêmica/obrigatória) + Leptospirose (onde for endêmica e houver vacina para os sorogrupos locais). Gatos: FPV (panleucopenia), FCV (calicivírus), FHV-1 (rinotraqueíte) + Raiva (onde endêmica) + FeLV (essencial para todos <1 ano e adultos com acesso à rua/risco em áreas endêmicas).'
+    a: 'Cães: CDV (cinomose), CAV (adenovírus, usando cepa CAV-2), CPV (parvovirose) + Raiva (onde endêmica/obrigatória) + Leptospirose (onde for endêmica, com sorogrupos conhecidos e vacina adequada disponível). Gatos: FPV (panleucopenia), FCV (calicivírus), FHV-1 (rinotraqueíte) + Raiva (onde endêmica) + FeLV (essencial em áreas endêmicas/prevalentes para todos <1 ano e adultos com acesso à rua/risco contínuo).',
+    src: { pdf: 'wsava', page: 12, ext: 'WSAVA 2024 Tab. 1 (p. 12) e Tab. 2 (p. 17–18)' }
   },
   {
     id: 'f34',
     mat: 'Vacinação',
     q: 'Diferencie os 5 tipos de tecnologia de vacinas (VVM, inativada, subunidade, vetor Canarypox e DNA/RNA).',
-    a: 'VVM (viva modificada): agente vivo enfraquecido, gera imunidade forte e duradoura sem adjuvante, mas contraindicada em gestantes/imunossuprimidos. Inativada: agente morto, segura, precisa de adjuvante e mais doses. Subunidade: só pedaços purificados do agente. Vetor Canarypox: vírus inofensivo de canário entrega genes de CDV/FeLV (segura e sem adjuvante em gatos). DNA/RNA: entrega instrução genética (ainda limitada em cães/gatos).'
+    a: 'VVM (viva modificada): agente vivo enfraquecido, gera imunidade forte e duradoura sem adjuvante, mas geralmente contraindicada em gestantes/imunossuprimidos. Inativada: agente morto, mais segura, geralmente exige adjuvante e mais doses (há opções sem adjuvante em gatos). Subunidade: só pedaços purificados do agente. Vetor Canarypox: vírus aviário entrega genes de CDV/FeLV (segura e sem adjuvante). DNA/RNA: instrução genética (ainda limitada em cães/gatos).',
+    src: { pdf: 'wsava', page: 7 }
   },
   {
     id: 'f35',
     mat: 'Vacinação',
     q: 'Como funciona a proteção pelos anticorpos maternos (MDA) do colostro e o que é a Janela de Suscetibilidade?',
-    a: 'O filhote absorve ~95% dos anticorpos maternos (MDA) pelo colostro nas primeiras 4–24 horas de vida, e eles têm meia-vida de ~9–10 dias. No começo, os MDA protegem contra doenças, mas também bloqueiam a vacina. A Janela de Suscetibilidade é o período perigoso em que os MDA já estão baixos demais para proteger contra o vírus da rua, mas ainda altos o bastante para neutralizar a vacina.'
+    a: 'O filhote absorve ~95% dos anticorpos maternos (MDA) pelo colostro nas primeiras 4–24 horas de vida, e eles têm meia-vida de ~9–10 dias. No começo, os MDA protegem contra doenças, mas também bloqueiam a vacina. A Janela de Suscetibilidade é o período perigoso em que os MDA já estão baixos demais para proteger contra o vírus da rua, mas ainda altos o bastante para neutralizar a vacina.',
+    src: { pdf: 'wsava', page: 8, ext: 'WSAVA 2024 Fig. 1 (p. 8) e p. 30' }
   },
   {
     id: 'f36',
     mat: 'Vacinação',
     q: 'Qual é o protocolo vacinal de filhotes recomendado pela WSAVA 2024 (série inicial, 26 semanas e sorologia)?',
-    a: 'Começar entre 6–8 semanas e aplicar doses a cada 2–4 semanas até pelo menos 16 semanas (ou 18–20 semanas em alto risco). Se só puder dar uma dose essencial, que seja >=16 semanas. Depois, recomenda-se uma revacinação às 26 semanas (6 meses) — para não esperar 1 ano caso houvesse MDA às 16 semanas — OU fazer sorologia >=20 semanas (>=4 sem após a última dose).'
+    a: 'Começar entre 6–8 semanas e aplicar doses a cada 3–4 semanas (ou 2–3 sem em alto risco) até >=16 semanas (ou 20 semanas em alto risco). Se só puder dar uma dose essencial, que seja >=16 semanas. Depois, recomenda-se revacinar às 26 semanas (~6 meses) — em vez de esperar 12–16 meses — OU testar sorologia >=4 semanas após a última dose (>=20 semanas de idade).',
+    src: { pdf: 'wsava', page: 12, ext: 'WSAVA 2024 p. 10, 12 e 17' }
   },
   {
     id: 'f37',
     mat: 'Vacinação',
     q: 'Por que as vacinas essenciais VVM são reforçadas a cada 3 anos (trienal) e a leptospirose é anual?',
-    a: 'Vacinas virais vivas modificadas (CDV, CAV, CPV e FPV) geram células de memória de longa duração (DOI >=3 anos), então adultos imunizados só precisam de reforço trienal. Já bacterinas como Leptospirose (e Bordetella, ou FHV/FCV em alto risco) induzem imunidade mais curta (~1 ano), exigindo reforço anual.'
+    a: 'Vacinas virais vivas modificadas essenciais (CDV, CAV, CPV e FPV) geram imunidade de longa duração (DOI >=3 anos), então adultos imunizados só precisam de reforço trienal (enquanto FHV-1 e FCV, também virais essenciais felinas, podem exigir reforço anual em alto risco). Já bacterinas como Leptospirose (e Bordetella) induzem proteção mais curta (~1 ano), exigindo reforço anual.',
+    src: { pdf: 'wsava', page: 16, ext: 'WSAVA 2024 p. 15–17 e 30' }
   },
   {
     id: 'f38',
     mat: 'Vacinação',
     q: 'Quais vacinas são NÃO recomendadas pela WSAVA 2024 e por que a CAV-2 substituiu a CAV-1?',
-    a: 'Não recomendadas por falta de evidência suficiente de proteção relevante: Coronavírus entérico canino (CCoV), Giardia spp., Microsporum canis e PIF (peritonite infecciosa felina). A CAV-2 substituiu a CAV-1 porque vacinas de CAV-1 causavam "olho azul" (uveíte/edema de córnea por imunocomplexos) e lesão renal; a CAV-2 protege de forma cruzada contra a hepatite (CAV-1) sem esses efeitos.'
+    a: 'Não recomendadas por falta de evidência suficiente de proteção relevante: Coronavírus entérico canino (CCoV), Giardia spp., Microsporum canis e PIF (peritonite infecciosa felina). A CAV-2 substituiu a CAV-1 porque vacinas de CAV-1 causavam "olho azul" (uveíte/edema de córnea por imunocomplexos) e lesão renal; a CAV-2 protege de forma cruzada contra a hepatite (CAV-1) sem esses efeitos.',
+    src: { pdf: 'wsava', page: 21, ext: 'WSAVA 2024 p. 16, 21 e 30' }
   },
   {
     id: 'f39',
     mat: 'Vacinação',
     q: 'Como funciona a vacinação em abrigos (WSAVA 2024) e qual cuidado fatal existe com a vacina de Bordetella?',
-    a: 'Em abrigos, deve-se vacinar imediatamente na admissão com VVM; filhotes começam já com 4 semanas (1 mês) e repetem a cada 2–3 semanas até 5 meses (20 semanas). Vacinas respiratórias são essenciais em abrigos caninos. Alerta crítico: a vacina intranasal de Bordetella bronchiseptica NUNCA pode ser injetada por via subcutânea, pois causa necrose hepática aguda grave e pode matar o cão.'
+    a: 'Em abrigos, deve-se vacinar imediatamente na admissão com VVM; filhotes começam já com 4 semanas (1 mês) e repetem a cada 2–3 semanas até 5 meses (20 semanas). Vacinas respiratórias são essenciais em abrigos caninos. Alerta crítico: a vacina intranasal de Bordetella bronchiseptica NUNCA pode ser injetada por via subcutânea, pois causa hepatopatia grave (necrose hepática aguda) e pode matar o cão.',
+    src: { pdf: 'wsava', page: 22, ext: 'WSAVA 2024 Tab. 3 (p. 22–23) e p. 29' }
   },
   {
     id: 'f40',
     mat: 'Vacinação',
     q: 'Quais são as regras de conservação/dose e como prevenir e investigar o Sarcoma de Sítio de Injeção Felino (SSIF)?',
-    a: 'Conservar entre 2–8 °C, NUNCA congelar e NUNCA aplicar meia dose em cães pequenos. Em gatos, para prevenir/manejar o SSIF: evitar região interescapular, aplicar em membros distais (patas traseiras) ou cauda e anotar o local exato. Qualquer caroço pós-vacinal segue a Regra 3-2-1: persistiu >3 meses, tem >2 cm ou cresceu após 1 mês → fazer biópsia incisional!'
+    a: 'Conservar entre 2–8 °C, NUNCA congelar e NUNCA aplicar meia dose em cães pequenos. Em gatos, para prevenir/manejar o SSIF: evitar região interescapular, aplicar via SC em membros distais (joelho ou abaixo; cauda distal é alternativa em estudo) e registrar o local exato. Qualquer nódulo segue a Regra 3-2-1: presente aos 3 meses, >2 cm ou crescendo após 1 mês → fazer biópsia incisional!',
+    src: { pdf: 'wsava', page: 25, ext: 'WSAVA 2024 p. 24–25, 27 e 32' }
   }
 ];
 
@@ -258,164 +298,176 @@ const RELAMPAGO = [
     q: 'Um cordeiro de 4 meses e um camundongo adulto estão amadurecendo seus linfócitos B. Em qual órgão primário isso está ocorrendo em cada um?',
     opts: [
       'Placas de Peyer do íleo no cordeiro; medula óssea no camundongo',
-      'Bursa de Fabricius no cordeiro; timo no camundongo',
-      'Medula óssea no cordeiro; baço no camundongo',
-      'Placas de Peyer do jejuno no cordeiro; linfonodo no camundongo'
+      'Bursa de Fabricius no cordeiro; placas de Peyer jejunais no camundongo',
+      'Medula óssea vermelha no cordeiro; timo cortical no camundongo',
+      'Placas de Peyer do jejuno no cordeiro; linfonodo mesentérico no camundongo'
     ],
     ok: 0,
-    dicaErro: 'Pense nas diferenças entre espécies: aves têm Bursa, primatas/roedores usam a medula, e ruminantes jovens usam uma estrutura no final do intestino delgado!',
-    exp: 'Acertou! Como em uma escola com endereços diferentes por espécie, roedores (e primatas) treinam seus linfócitos B na medula óssea, enquanto cordeiros (ruminantes jovens até ~1 ano) usam as Placas de Peyer do íleo!'
+    dicaErro: 'Compare a maturação B entre roedores e ruminantes jovens, diferenciando o segmento intestinal que atua como órgão primário até ~1 ano.',
+    exp: 'Acertou! Roedores (e primatas) maturam linfócitos B na medula óssea, enquanto cordeiros (ruminantes jovens até ~1 ano) usam as Placas de Peyer do íleo como órgão linfoide primário.',
+    src: { pdf: 'comp', page: 15, ext: 'Componentes p. 12 e 15' }
   },
   {
     mat: 'Componentes',
-    q: 'Um cão com trauma esplênico precisa retirar o baço (esplenectomia). Qual função principal de "reciclagem de hemácias velhas" ocorria na polpa vermelha desse órgão?',
+    q: 'Um cão com trauma esplênico precisa passar por esplenectomia. Qual função principal de remoção de hemácias velhas ocorria na polpa vermelha desse órgão?',
     opts: [
-      'Produção exclusiva de linfócitos T virgens',
-      'Hemocaterese realizada por macrófagos esplênicos',
-      'Maturação de células B a partir de células CD34+',
-      'Absorção de gorduras intestinais pela linfa'
+      'Diferenciação exclusiva de linfócitos T virgens em T reguladores',
+      'Hemocaterese realizada por macrófagos esplênicos residentes',
+      'Maturação inicial de células B a partir de precursores CD34+',
+      'Absorção de quilomícrons intestinais pelos capilares linfáticos'
     ],
     ok: 1,
-    dicaErro: 'Lembre-se de que o baço tem duas áreas: a polpa branca (defesa com linfócitos) e a polpa vermelha (limpeza de células sanguíneas envelhecidas). Qual é o nome dessa limpeza?',
-    exp: 'Exato! A polpa vermelha funciona como um "ferro-velho" cuidadoso do sangue: os macrófagos fazem a hemocaterese, retirando hemácias velhas ou defeituosas para reaproveitar o ferro.'
+    dicaErro: 'Diferencie as duas regiões esplênicas: uma realiza resposta adaptativa periarteriolar e a outra filtra eritrócitos senescentes.',
+    exp: 'Exato! Na polpa vermelha do baço, os macrófagos fazem a hemocaterese, fagocitando hemácias envelhecidas ou alteradas para reciclar ferro.',
+    src: { pdf: 'comp', page: 21 }
   },
   {
     mat: 'Componentes',
-    q: 'Ao analisar a amostra de líquido coletado de um vaso linfático eferente de um cão saudável, qual é o achado celular esperado?',
+    q: 'Ao analisar uma amostra de linfa coletada do vaso linfático eferente de um cão saudável, qual é o perfil celular esperado?',
     opts: [
-      'Ausência total de células e predomínio de plaquetas',
-      'Grande predomínio de hemácias (eritrócitos)',
-      'Grande predomínio de linfócitos circulantes',
-      'Predomínio exclusivo de osteoclastos e células de Kupffer'
+      'Predomínio de neutrófilos segmentados e fragmentos de plaquetas',
+      'Grande predomínio de eritrócitos anucleados e poucos monócitos',
+      'Grande predomínio de linfócitos recirculantes entre linfa e sangue',
+      'Predomínio de mastócitos teciduais e eosinófilos maduros'
     ],
     ok: 2,
-    dicaErro: 'A linfa não transporta oxigênio como o sangue; ela transporta principalmente os "patrulheiros" que acabaram de passar pelo linfonodo!',
-    exp: 'Isso aí! A linfa é como o corredor de saída da delegacia (linfonodo): quase não tem hemácias e é lotada de linfócitos fazendo patrulha de volta até o sangue.'
+    dicaErro: 'Pense em qual população leucocitária realiza patrulha contínua entre vênulas endoteliais altas, linfonodos e ducto torácico.',
+    exp: 'Isso aí! A linfa eferente apresenta grande predomínio de linfócitos recirculantes (praticamente sem hemácias, ao contrário do sangue).',
+    src: { pdf: 'comp', page: 7 }
   },
   {
     mat: 'Componentes',
-    q: 'Em uma biópsia de linfonodo de um cão com infecção bacteriana, observa-se intensa multiplicação de linfócitos B formando grandes centros germinativos. Em qual região do linfonodo isso ocorre?',
+    q: 'Em uma biópsia de linfonodo reativo de um cão com infecção bacteriana, observa-se intensa formação de centros germinativos ricos em linfócitos B. Em qual região anatômica do linfonodo típico isso ocorre?',
     opts: [
-      'No paracórtex',
-      'Nos seios sanguíneos da polpa vermelha',
-      'Na camada trabecular do timo',
-      'No córtex do linfonodo'
+      'Na camada do paracórtex junto às vênulas pós-capilares',
+      'Nos seios sanguíneos periféricos da polpa vermelha',
+      'Na porção medular central junto aos cordões de plasmócitos',
+      'Nos folículos localizados no córtex externo do linfonodo'
     ],
     ok: 3,
-    dicaErro: 'Lembre-se da ordem de fora para dentro do linfonodo: a camada mais externa guarda os folículos de células B; a do meio guarda células T.',
-    exp: 'Perfeito! Pense no linfonodo como uma cebola: a casca externa (Córtex) abriga os folículos de linfócitos B; a camada do meio (Paracórtex) abriga os linfócitos T; e o miolo (Medula) tem plasmócitos e macrófagos.'
+    dicaErro: 'No linfonodo típico (cães, gatos, humanos), lembre como as populações B, T e plasmócitos se distribuem de fora para dentro.',
+    exp: 'Perfeito! No linfonodo clássico, o córtex externo abriga os folículos de linfócitos B (centros germinativos), o paracórtex abriga os T e a medula abriga plasmócitos e macrófagos.',
+    src: { pdf: 'comp', page: 19, ext: 'Tizard, 9ª ed.' }
   },
   {
     mat: 'Componentes',
-    q: 'Um cão sofre uma hemorragia aguda grave e precisa fabricar rapidamente novas hemácias e leucócitos. O que acontece com a medula óssea amarela de seus ossos longos?',
+    q: 'Após uma hemorragia aguda severa, um cão adulto precisa expandir rapidamente a hematopoiese. O que pode ocorrer com a medula óssea amarela de seus ossos longos?',
     opts: [
-      'Ela pode se reconverter em medula vermelha ativa com células-tronco CD34+',
-      'Ela se transforma imediatamente em tecido linfático tipo Bursa de Fabricius',
-      'Ela se calcifica permanentemente para impedir a perda de sangue',
-      'Ela passa a produzir apenas anticorpos IgE contra helmintos'
+      'Pode se reconverter em medula vermelha hematopoiética ativa',
+      'Transforma-se imediatamente em tecido linfoide semelhante à Bursa',
+      'Passa a armazenar apenas plasmócitos sem produzir hemácias',
+      'Sofre fibrose definitiva para conter a perda sanguínea na diáfise'
     ],
     ok: 0,
-    dicaErro: 'A medula amarela em adultos é uma reserva de gordura, mas o organismo consegue "reativar a fábrica" em emergências!',
-    exp: 'Boa! A medula amarela funciona como uma "fábrica em modo de espera" cheia de gordura: diante de anemia ou grande demanda, ela pode voltar a ser medula vermelha para produzir novas células.'
+    dicaErro: 'Compare o papel de reserva adiposa da medula amarela adulta com a plasticidade medular frente à perda sanguínea aguda.',
+    exp: 'Boa! Em anemias severas ou grandes demandas hematopoiéticas, a medula amarela pode se reconverter em medula vermelha funcional (com precursores CD34+).',
+    src: { pdf: 'comp', page: 16 }
   },
 
   // Inata (5)
   {
     mat: 'Inata',
-    q: 'Um cão desenvolve sepse após infecção por Escherichia coli (bactéria Gram-negativa) rica em LPS na parede externa. Qual receptor TLR das células sentinelas reconhece esse LPS?',
+    q: 'Um cão desenvolve endotoxemia por Escherichia coli (bactéria Gram-negativa rica em LPS na membrana externa). Qual receptor TLR das células sentinelas reconhece esse LPS?',
     opts: [
-      'TLR3',
-      'TLR4',
-      'TLR5',
-      'TLR9'
+      'Receptor TLR3 endossomal',
+      'Receptor TLR4 de superfície',
+      'Receptor TLR5 flagelar',
+      'Receptor TLR9 de CpG'
     ],
     ok: 1,
-    dicaErro: 'Cada TLR tem um alvo clássico: TLR3 vê RNA duplo, TLR5 vê flagelo, TLR9 vê DNA bacteriano... qual número sobra para o famoso LPS das Gram-negativas?',
-    exp: 'Na mosca! O TLR4 funciona como um detector de fumaça calibrado exatamente para o LPS das bactérias Gram-negativas — quando dispara, solta citocinas inflamatórias potentes.'
+    dicaErro: 'Diferencie os TLRs de membrana plasmática que detectam componentes externos bacterianos daqueles internos especializados em ácidos nucleicos.',
+    exp: 'Na mosca! O complexo TLR4–MD-2 na membrana reconhece o lipopolissacarídeo (LPS) das bactérias Gram-negativas e dispara intensa liberação de citocinas pró-inflamatórias.',
+    src: { pdf: 'inata', page: 3, ext: 'Tizard / Abbas' }
   },
   {
     mat: 'Inata',
-    q: 'Um gato com ferida inflamada na pata apresenta calor, vermelhidão, edema, dor e dificuldade de apoiar o membro — além de estar apático, febril e sem apetite. Quais citocinas das células sentinelas explicam essa reação no cérebro?',
+    q: 'Um gato com abscesso na pata apresenta sinais cardinais da inflamação local, além de apatia, febre e anorexia. Qual trio de citocinas das células sentinelas induz essa resposta sistêmica?',
     opts: [
-      'IL-1, IL-6 e TNF-α',
-      'Apenas IgE e histamina no cérebro',
-      'Apenas IL-10 e TGF-β de células Treg',
-      'Somente perforinas e granzimas de T CD8+'
+      'IL-1, IL-6 e TNF-α pró-inflamatórias',
+      'IgE, histamina e leucotrienos mastocitários',
+      'IL-10, TGF-β e IL-4 imunorreguladoras',
+      'Perforina, granzima B e IFN-γ citotóxicos'
     ],
     ok: 0,
-    dicaErro: 'São as três principais citocinas "mensageiras de incêndio" liberadas por macrófagos no foco da ferida que viajam pelo sangue até o hipotálamo.',
-    exp: 'Isso mesmo! IL-1, IL-6 e TNF-α são como o "sinal de alerta nacional": avisam o hipotálamo para subir a febre (via COX-2 e prostaglandinas) e geram o comportamento doentio para economizar energia.'
+    dicaErro: 'Busque o trio clássico de citocinas produzidas por macrófagos ativados que sinalizam ao hipotálamo, ao músculo e ao fígado.',
+    exp: 'Isso mesmo! IL-1, IL-6 e TNF-α induzem COX-2 e PGE2 no hipotálamo (febre), apatia/anorexia e síntese hepática de proteínas de fase aguda.',
+    src: { pdf: 'inata', page: 6, ext: 'Imunidade Inata p. 6 e 17' }
   },
   {
     mat: 'Inata',
-    q: 'Durante a resposta inflamatória inicial, um neutrófilo circulante primeiro desacelera rolando sobre o endotélio e depois "trava" firmemente na parede do vaso antes de sair. Quais moléculas fazem o rolamento e a adesão firme, nessa ordem?',
+    q: 'Durante a saída do neutrófilo do vaso sanguíneo para o tecido inflamado (diapedese), quais moléculas medeiam o rolamento inicial e a adesão firme no endotélio, nessa ordem?',
     opts: [
-      'Integrinas primeiro, depois Selectinas',
-      'Anticorpos IgA primeiro, depois MAC C5b-C9',
-      'Selectinas primeiro (rolamento), depois Integrinas (adesão firme)',
-      'Complemento C1 primeiro, depois receptor CD3+'
+      'Integrinas no rolamento inicial e Selectinas na adesão firme',
+      'Receptores CD35 no rolamento e IgA na adesão firme',
+      'Selectinas no rolamento e Integrinas na adesão firme',
+      'Molécula C1q no rolamento e CD3+ na adesão firme'
     ],
     ok: 2,
-    dicaErro: 'Pense em "S" de deslizar/rolar suave antes de "I" de imobilizar firme no endotélio!',
-    exp: 'Mandou bem! É como um carro estacionando: primeiro as SELECTINAS funcionam como um freio leve que faz o neutrófilo rolar na parede do vaso; depois as INTEGRINAS funcionam como um velcro forte que o trava para atravessar.'
+    dicaErro: 'Primeiro ocorre uma interação fraca de desaceleração ("deslizar/rolar"), seguida pelo travamento firme antes da passagem entre células endoteliais.',
+    exp: 'Mandou bem! Primeiro as selectinas promovem o rolamento; depois quimiocinas ativam as integrinas, que garantem a adesão firme antes da transmigração.',
+    src: { pdf: 'inata', page: 10 }
   },
   {
     mat: 'Inata',
-    q: 'Um cão tem deficiência genética de proteína C3 do complemento, mas produz anticorpos normalmente. Qual dupla de funções fica gravemente prejudicada pela falta de C3b e de C3a/C5a?',
+    q: 'Um cão apresenta deficiência congênita de C3 do sistema complemento, mantendo produção normal de anticorpos. Qual par de funções efetoras na cascata canônica fica gravemente comprometido?',
     opts: [
-      'Apresentação de antígeno via MHC-I e maturação no timo',
-      'Opsonização por complemento (via CD35) e inflamação/quimiotaxia',
-      'Produção de IgA secretora nas glândulas salivares',
-      'Reconhecimento de dsRNA viral pelo TLR3'
+      'Apresentação via MHC-I e seleção positiva de timócitos',
+      'Opsonização por C3b e quimiotaxia/inflamação por C3a/C5a',
+      'Secreção de IgA dimérica com componente secretor mucoso',
+      'Reconhecimento de dsRNA viral pelo receptor TLR3 endossomal'
     ],
     ok: 1,
-    dicaErro: 'C3 é a peça central do complemento: quando quebra em C3a e C3b, um pedaço chama reforços inflamando o local e o outro "tempera" a bactéria para o fagócito engolir.',
-    exp: 'Perfeito! Sem C3, faltam as etiquetas C3b (opsonização que encaixa no receptor CD35 do fagócito) e faltam os alarmes C3a/C5a que inflamam e chamam neutrófilos (além de travar a formação do MAC C5b-C9).'
+    dicaErro: 'C3 é o ponto de convergência das três vias canônicas do complemento, originando tanto uma opsonina quanto os fragmentos quimiotáticos e a convertase de C5.',
+    exp: 'Perfeito! Na cascata canônica, sem C3 não há formação de C3b (opsonização via CD35/CR1), nem C3a/C5a (inflamação e forte quimiotaxia por C5a), nem MAC (C5b-C9).',
+    src: { pdf: 'inata', page: 21 }
   },
   {
     mat: 'Inata',
-    q: 'Um gato inala esporos fúngicos que chegam até os alvéolos pulmonares. Qual macrófago residente é o primeiro "vigia" local a tentar fagocitá-los, e qual o nome do seu primo residente no fígado?',
+    q: 'Um gato inala esporos fúngicos que alcançam os alvéolos pulmonares. Qual macrófago residente atua primeiro no pulmão e qual é o seu equivalente residente no fígado?',
     opts: [
-      'Micróglia no pulmão; Osteoclasto no fígado',
-      'Histiócito no pulmão; Micróglia no fígado',
-      'Osteoclasto no pulmão; Histiócito no fígado',
+      'Micróglia no pulmão; Osteoclasto nos sinusoides hepáticos',
+      'Histiócito no pulmão; Micróglia nos sinusoides hepáticos',
+      'Osteoclasto no pulmão; Histiócito nos sinusoides hepáticos',
       'Macrófago alveolar no pulmão; Célula de Kupffer no fígado'
     ],
     ok: 3,
-    dicaErro: 'O nome do macrófago do pulmão vem direto da estrutura respiratória onde ele mora; o do fígado leva o nome do cientista que o descobriu!',
-    exp: 'Correto! Macrófagos são os mesmos seguranças, só mudam de uniforme conforme o prédio: Macrófago alveolar no pulmão, Célula de Kupffer no fígado, Micróglia no cérebro, Histiócito no conjuntivo e Osteoclasto no osso.'
+    dicaErro: 'O macrófago pulmonar recebe o nome da estrutura respiratória onde reside; o hepático leva um epônimo anatômico clássico.',
+    exp: 'Correto! Os macrófagos teciduais incluem macrófago alveolar (pulmão), célula de Kupffer (fígado), micróglia (SNC), histiócito (conjuntivo) e osteoclasto (osso).',
+    src: { pdf: 'inata', page: 14, ext: 'Tizard, 9ª ed.' }
   },
 
   // Adaptativa (5)
   {
     mat: 'Adaptativa',
-    q: 'Um vírus se replica dentro de células epiteliais do nariz de um gato e tenta se esconder reduzindo a expressão de MHC-I na superfície celular. Qual célula percebe esse "desaparecimento do MHC-I" e destrói a célula infectada?',
+    q: 'Um vírus reduz drasticamente a expressão de MHC-I na célula epitelial infectada para escapar dos linfócitos T CD8+. Qual célula detecta a perda desse sinal inibitório e favorece a lise da célula infectada?',
     opts: [
       'Célula NK (Natural Killer)',
-      'Linfócito B de memória',
-      'Linfócito T CD4+ Treg',
-      'Plasmócito da medula óssea'
+      'Linfócito B de memória esplênico',
+      'Linfócito T CD4+ regulador (Treg)',
+      'Plasmócito residente na medula óssea'
     ],
     ok: 0,
-    dicaErro: 'Quando um ladrão desliga o crachá de identificação (MHC-I) para enganar o T CD8+, existe um guarda da imunidade inata que ataca justamente quem está SEM crachá!',
-    exp: 'Show! A Célula NK checa o "crachá" MHC-I de todas as células. Se o vírus manda a célula esconder o MHC-I para escapar do T CD8+, a NK solta o freio na hora e elimina a célula infectada!'
+    dicaErro: 'Existe um linfócito da imunidade inata cujo equilíbrio de ativação depende justamente da presença normal de MHC-I como freio inibitório.',
+    exp: 'Show! As células NK usam o MHC-I normal como sinal inibitório; quando o vírus reduz o MHC-I, a perda desse freio associada a ligantes ativadores favorece a citotoxicidade pela NK.',
+    src: { pdf: 'adapt', page: 8 }
   },
   {
     mat: 'Adaptativa',
-    q: 'Um cão está altamente infestado por vermes intestinais (helmintos) e desenvolve eosinofilia e aumento de IgE. Qual subtipo de linfócito T CD4+ e quais citocinas estão comandando essa resposta?',
+    q: 'Um cão com parasitismo intenso por helmintos intestinais desenvolve eosinofilia e elevação de IgE. Qual subpopulação de T CD4+ e quais citocinas coordenam essa resposta?',
     opts: [
-      'Th1 produzindo IFN-γ',
-      'Th2 produzindo IL-4, IL-5 e IL-13',
-      'Th17 produzindo IL-17 e IL-22',
-      'Treg produzindo IL-10'
+      'Th1 secretando IFN-γ e IL-2',
+      'Th2 secretando IL-4, IL-5 e IL-13',
+      'Th17 secretando IL-17 e IL-22',
+      'Treg secretando IL-10 e TGF-β'
     ],
     ok: 1,
-    dicaErro: 'Lembre-se dos 4 times do CD4+: um combate vírus intracelulares (Th1), outro combate fungos com neutrófilos (Th17), outro acalma tudo (Treg) e outro é especialista em vermes e alergias!',
-    exp: 'Isso! Contra vermes grandes demais para serem engolidos por fagócitos, o CD4+ vira Th2 e solta IL-4, IL-5 e IL-13, recrutando eosinófilos e mandando produzir IgE.'
+    dicaErro: 'Diferencie os quatro perfis auxiliares: intracelulares/macrófagos, helmintos/alergias, neutrófilos/fungos e imunorregulação.',
+    exp: 'Isso! O perfil Th2 secreta IL-4, IL-5 e IL-13, promovendo troca para IgE e recrutamento/ativação de eosinófilos e mastócitos contra helmintos.',
+    src: { pdf: 'adapt', page: 19, ext: 'Abbas / Tizard' }
   },
   {
     mat: 'Adaptativa',
-    q: 'Um pesquisador quer fazer tipagem de MHC de cães e de bovinos para um estudo de transplante e resistência a doenças. Quais siglas ele deve procurar nos laudos?',
+    q: 'Um laboratório veterinário realiza tipagem genética de histocompatibilidade (MHC) em amostras de cães e de bovinos. Quais siglas identificam o MHC dessas duas espécies?',
     opts: [
       'BoLA em cães e DLA em bovinos',
       'SLA em cães e ELA em bovinos',
@@ -423,540 +475,984 @@ const RELAMPAGO = [
       'RLA em cães e SLA em bovinos'
     ],
     ok: 2,
-    dicaErro: 'Use o nome da espécie em inglês: Dog para cães e Bovine para bovinos!',
-    exp: 'Acertou! DLA vem de Dog Leukocyte Antigen (cães) e BoLA vem de Bovine Leukocyte Antigen (bovinos) — assim como ELA (equinos), SLA (suínos) e RLA (coelhos).'
+    dicaErro: 'Relacione a abreviação de cada espécie doméstica em inglês ao sufixo "LA" (Leukocyte Antigen).',
+    exp: 'Acertou! DLA significa Dog Leukocyte Antigen (cães) e BoLA significa Bovine Leukocyte Antigen (bovinos).',
+    src: { pdf: 'adapt', page: 3 }
   },
   {
     mat: 'Adaptativa',
-    q: 'Em um exame de sangue (imunofenotipagem), o laboratório usa um anticorpo contra a proteína CD3+ para contar todos os linfócitos T. Por que o CD3+ está ligado ao TCR?',
+    q: 'Na citometria de fluxo de um cão, utiliza-se o marcador de superfície CD3+ para quantificar todos os linfócitos T circulantes. Qual é a função do complexo CD3+?',
     opts: [
-      'Porque o CD3+ produz anticorpos IgM solúveis no plasma',
-      'Porque o CD3+ faz a apresentação de peptídeos de fora da célula',
-      'Porque o CD3+ substitui o receptor Fc nas células NK',
-      'Porque o CD3+ transmite para dentro do linfócito T o sinal de que o TCR encontrou seu antígeno'
+      'Secretar imunoglobulina IgM pentamérica diretamente no plasma',
+      'Apresentar peptídeos exógenos extracelulares às células NK',
+      'Mediar adesão de neutrófilos ao endotélio via integrinas',
+      'Transduzir para o interior do linfócito T o sinal do TCR'
     ],
     ok: 3,
-    dicaErro: 'O TCR é ótimo para "pegar" o antígeno no MHC, mas sua cauda dentro da célula é curtinha demais para avisar o núcleo sozinho!',
-    exp: 'Exato! O TCR é como o botão da campainha do lado de fora, e o CD3+ é o fio elétrico que leva o sinal até dentro do linfócito T — por isso TODO linfócito T é CD3+.'
+    dicaErro: 'O receptor TCR liga-se ao complexo peptídeo-MHC externamente, mas precisa de uma proteína associada para enviar o sinal intracelular.',
+    exp: 'Exato! O complexo CD3+ acopla-se ao TCR e transmite para o citoplasma o sinal de ativação após o reconhecimento antigênico; todo linfócito T é CD3+.',
+    src: { pdf: 'adapt', page: 10 }
   },
   {
     mat: 'Adaptativa',
-    q: 'Um cão tem uma infecção fúngica extracelular na pele com grande chegada de neutrófilos. Qual população de linfócitos T CD4+ coordena esse recrutamento de neutrófilos?',
+    q: 'Um cão apresenta infecção cutânea por fungos e bactérias extracelulares com intenso recrutamento de neutrófilos. Qual subpopulação de T CD4+ comanda essa resposta?',
     opts: [
       'Th17 (via IL-17 e IL-22)',
       'T CD8+ citotóxico (via MHC-I)',
       'Th2 (via IL-4 e IgE)',
-      'Treg (via IL-10)'
+      'Treg (via IL-10 e FoxP3)'
     ],
     ok: 0,
-    dicaErro: 'Esse subtipo tem um número no nome e é o grande aliado dos neutrófilos contra bactérias extracelulares e fungos!',
-    exp: 'Boa! O time Th17 (IL-17 e IL-22) chama reforços de neutrófilos para barrar bactérias extracelulares e fungos principalmente em pele e mucosas.'
+    dicaErro: 'Esse subtipo auxiliar promove inflamação rica em neutrófilos nas barreiras mucosas e cutâneas contra fungos e bactérias extracelulares.',
+    exp: 'Boa! As células Th17 liberam IL-17 e IL-22 para recrutar neutrófilos e reforçar a defesa contra bactérias extracelulares e fungos.',
+    src: { pdf: 'adapt', page: 20, ext: 'Abbas / Tizard' }
   },
 
   // Anticorpos (5)
   {
     mat: 'Anticorpos',
-    q: 'Um cão chega com febre, apatia e queda brusca de plaquetas após picada de carrapato há 10 dias. A PCR para Ehrlichia canis dá positiva, enquanto a sorologia IgG ainda está bem baixa ou iniciando subida. Qual fase da doença é essa?',
+    q: 'Um cão apresenta febre, prostração e trombocitopenia acentuada 10 dias após parasitismo por carrapatos, com PCR positiva para Ehrlichia canis e IgG ainda inicial/baixa. Qual é o estágio mais compatível?',
     opts: [
-      'Fase crônica com falência medular',
-      'Fase aguda inicial da Erliquiose',
-      'Fase subclínica de portador assintomático',
-      'Cicatriz imunológica sem presença da bactéria'
+      'Estágio crônico com aplasia medular e pancitopenia',
+      'Estágio agudo inicial da erliquiose canina',
+      'Estágio subclínico de portador assintomático',
+      'Memória sorológica pós-cura sem agente ativo'
     ],
     ok: 1,
-    dicaErro: 'O PCR positivo mostra a bactéria ativa no sangue, e a IgG ainda está começando a aparecer porque faz poucos dias desde a infecção!',
-    exp: 'Acertou! Na fase aguda da erliquiose, a bactéria está circulando (PCR+), as plaquetas despencam e a IgG ainda está no comecinho da subida — diferente da fase subclínica (plaquetas normais, IgG altíssima) e da crônica (plaquetas caem de novo com IgG alta).'
+    dicaErro: 'Correlacione o curto intervalo pós-infecção (10 dias), a detecção molecular direta do agente e os títulos ainda baixos/iniciais de IgG.',
+    exp: 'Acertou! Na fase aguda (semanas 1–3), os sinais surgem, as plaquetas tendem a cair e a IgG inicia sua ascensão enquanto a PCR já detecta a bactéria.',
+    src: { pdf: 'antic', page: 19 }
   },
   {
     mat: 'Anticorpos',
-    q: 'Um filhote mama o colostro rico em anticorpos e, ao longo da vida adulta, protege seu intestino contra vírus sem causar inflamação destrutiva na parede intestinal. Qual imunoglobulina em formato de dímero (com cadeia J e componente secretor) faz essa proteção das mucosas?',
+    q: 'Qual classe de imunoglobulina atua nas secreções intestinais e respiratórias em formato dimérico (com cadeia J e componente secretor) realizando neutralização não inflamatória?',
     opts: [
-      'IgM pentamérica',
-      'IgE monomérica',
-      'IgA secretora',
-      'IgD de membrana'
+      'IgM pentamérica sérica',
+      'IgE monomérica tecidual',
+      'IgA dimérica secretora',
+      'IgD de membrana B'
     ],
     ok: 2,
-    dicaErro: 'Pense em "A" de áreas úmidas/mucosas (saliva, intestino, lágrima, leite) — ela ganha um "escudo" protetor para não ser digerida no intestino!',
-    exp: 'Exato! A IgA é o "segurança educado" das mucosas: em par (dímero) e protegida pelo componente secretor contra enzimas digestivas, ela neutraliza invasores na porta de entrada sem causar inflamação.'
+    dicaErro: 'Ela recebe um "escudo" epitelial chamado componente secretor que a protege da degradação enzimática nas superfícies mucosas.',
+    exp: 'Exato! A IgA dimérica ganha o componente secretor ao atravessar o epitélio e realiza exclusão imune nas mucosas sem causar inflamação.',
+    src: { pdf: 'antic', page: 8, ext: 'Anticorpos p. 5 e 8' }
   },
   {
     mat: 'Anticorpos',
-    q: 'Na leitura de dois exames: o Animal 1 tem IgM alta e IgG baixa contra um vírus; o Animal 2 tem IgM negativa e IgG altíssima após contato antigo. Qual característica estrutural explica por que a IgM do Animal 1 é tão boa para ativar o complemento logo na fase aguda?',
+    q: 'Por que a IgM produzida precocemente na infecção aguda consegue ativar a via clássica do sistema complemento com eficiência tão elevada?',
     opts: [
-      'A IgM é um pentâmero com 10 sítios de ligação e cadeia J',
-      'A IgM é a menor imunoglobulina e atravessa a placenta livremente',
-      'A IgM fica presa apenas na membrana de mastócitos e basófilos',
-      'A IgM é a mais abundante no sangue crônico, superando a IgG'
+      'Forma pentâmero (10 sítios Fab) e expõe regiões Fc para C1q',
+      'É monômero pequeno que atravessa barreiras epiteliais livremente',
+      'Fixa-se em mastócitos via Fcε liberando histamina quimiotática',
+      'É o isótipo mais abundante do soro crônico superando a IgG'
     ],
     ok: 0,
-    dicaErro: 'A IgM parece 5 anticorpos em Y de mãos dadas em estrela! Quantos braços ela tem para agarrar o inimigo e ativar C1?',
-    exp: 'Perfeito! A IgM é um pentâmero ("estrela de 5 pontas" unida pela cadeia J): mesmo antes de ter afinidade refinada na fase aguda, seus 10 braços agarram o micróbio e disparam a via clássica do complemento com muita eficiência.'
+    dicaErro: 'Lembre-se de que Fab liga o antígeno em múltiplos pontos, enquanto a região Fc recruta a subunidade C1q para iniciar a via clássica.',
+    exp: 'Perfeito! Sendo um pentâmero unido pela cadeia J (10 sítios Fab de ligação ao antígeno), a IgM ligada expõe regiões Fc que recrutam C1q e ativam a via clássica com máxima eficiência.',
+    src: { pdf: 'antic', page: 5, ext: 'Anticorpos p. 5–6' }
   },
   {
     mat: 'Anticorpos',
-    q: 'Uma célula infectada por vírus exibe proteínas virais na superfície, que são cobertas por anticorpos IgG. Em seguida, uma célula NK encosta na cauda Fc desses anticorpos e mata a célula-alvo. Como se chama esse mecanismo?',
+    q: 'Uma célula infectada por vírus é recoberta por anticorpos IgG específicos e destruída por uma célula NK que reconhece a porção Fc desses anticorpos. Como se denomina esse mecanismo?',
     opts: [
       'Exclusão imune em mucosas',
       'Neutralização simples de toxina',
       'Ativação da via das lectinas',
-      'ADCC (Citotoxicidade Celular Dependente de Anticorpo)'
+      'Citotoxicidade dependente de anticorpo (ADCC)'
     ],
     ok: 3,
-    dicaErro: 'A sigla vem do inglês para morte celular executada por uma célula (NK) que depende de um anticorpo ligado ao alvo!',
-    exp: 'Isso mesmo! Na ADCC, a IgG funciona como uma "tinta fluorescente" na célula infectada, e a célula NK usa seu receptor Fc para enxergar essa tinta e executar a célula-alvo.'
+    dicaErro: 'Trata-se de uma morte celular executada por célula efetora (NK) guiada pelo anticorpo ligado à célula-alvo.',
+    exp: 'Isso mesmo! Na ADCC, a célula NK utiliza receptores Fc para reconhecer células-alvo opsonizadas por IgG e induzir sua apoptose.',
+    src: { pdf: 'antic', page: 12 }
   },
   {
     mat: 'Anticorpos',
-    q: 'Um cão apresenta urticária intensa e inchaço facial minutos após picada de inseto. Esse quadro alérgico imediato envolve degranulação de mastócitos sensibilizados por qual classe de anticorpo?',
+    q: 'Um cão desenvolve urticária generalizada e edema facial 15 minutos após picada de inseto. Qual isótipo de anticorpo sensibiliza mastócitos e basófilos nessa reação alérgica imediata?',
     opts: [
-      'IgG',
-      'IgE',
-      'IgD',
-      'IgA'
+      'IgG1 monomérica sérica',
+      'IgE ligada a receptores Fcε',
+      'IgD de linfócitos B',
+      'IgA dimérica secretora'
     ],
     ok: 1,
-    dicaErro: 'É o mesmo anticorpo ligado à resposta Th2 contra helmintos, que circula pouco no sangue porque fica ancorado na pele e mucosas esperando o alérgeno!',
-    exp: 'Acertou! A IgE fica grudada como um "gatilho armado" nos mastócitos e basófilos. Quando o alérgeno (como veneno de inseto) encosta em duas IgEs vizinhas, o mastócito estoura soltando histamina na hora!'
+    dicaErro: 'É o isótipo de menor concentração sérica, induzido por IL-4/Th2, que permanece ancorado em mastócitos e basófilos.',
+    exp: 'Acertou! A IgE liga-se a mastócitos e basófilos e, ao cruzar com o alérgeno, dispara degranulação rápida de histamina (hipersensibilidade Tipo I).',
+    src: { pdf: 'antic', page: 9 }
   },
 
   // Vacinação WSAVA 2024 (5)
   {
     mat: 'Vacinação',
-    q: 'Um tutor leva um filhote de cão que tomou vacinas múltiplas com 6, 9 e 12 semanas e acha que ele já está protegido para o resto do ano. Segundo a WSAVA 2024, por que ainda há risco e o que falta fazer?',
+    q: 'Um filhote recebeu vacinas essenciais às 6, 9 e 12 semanas de idade, mas o tutor pergunta se o protocolo primário já está completo. Segundo a WSAVA 2024, o que ainda é necessário?',
     opts: [
-      'Falta apenas meia dose de reforço para evitar reação pelo porte pequeno',
-      'Falta uma dose essencial a partir das 16 semanas (e reforço às 26 semanas ou sorologia >=20 sem), pois os MDA podem ter bloqueado as doses precoces',
-      'Não falta nada; três doses antes de 12 semanas garantem 100% de imunidade',
-      'Deve-se aplicar agora a vacina não recomendada de Giardia para completar o protocolo'
+      'Aplicar meia dose imediata por causa do baixo peso corporal',
+      'Dose >=16 semanas e reforço às 26 sem (ou sorologia >=4 sem pós-dose)',
+      'Encerrar o esquema, pois três doses até 12 semanas fecham a janela',
+      'Substituir as próximas doses por vacina contra Giardia spp.'
     ],
     ok: 1,
-    dicaErro: 'Não basta contar o número de doses! Lembre-se de que os anticorpos da mãe (MDA) podem neutralizar vacinas aplicadas cedo demais antes de uma certa idade-chave.',
-    exp: 'Mandou muito bem! Contar 3 doses antes das 16 semanas não garante proteção se os MDA do colostro ainda estavam bloqueando a vacina. Pela WSAVA 2024, a última dose da série precisa ser >=16 semanas, seguida de reforço às 26 semanas (ou sorologia >=20 sem).'
+    dicaErro: 'Anticorpos maternos (MDA) podem persistir além de 12 semanas em alguns filhotes; verifique a idade mínima final da série primária e o intervalo até a sorologia ou revacinação.',
+    exp: 'Mandou bem! Pela WSAVA 2024, a série inicial deve ir até >=16 semanas, com revacinação recomendada às 26 semanas (6 meses) ou sorologia >=4 semanas após a última dose (>=20 sem).',
+    src: { pdf: 'wsava', page: 12, ext: 'WSAVA 2024 p. 10, 12 e 17' }
   },
   {
     mat: 'Vacinação',
-    q: 'Por um erro grave de manejo, um estagiário quase aplica uma vacina intranasal de Bordetella bronchiseptica por via subcutânea em um cão. Qual é a consequência desse erro?',
+    q: 'Qual é o risco clínico imediato caso uma vacina viva atenuada intranasal contra Bordetella bronchiseptica seja inadvertidamente injetada por via subcutânea em um cão?',
     opts: [
-      'Nenhuma; a via subcutânea funciona igualmente bem para vacina intranasal',
-      'Apenas formação de proteção mais rápida contra parvovirose',
-      'Risco de necrose hepática aguda grave, choque e morte do animal',
-      'Proteção cruzada imediata contra hepatite infecciosa canina (CAV-1)'
+      'Imunidade de mucosa mais rápida sem qualquer reação local',
+      'Proteção cruzada imediata contra adenovírus canino tipo 1',
+      'Reação local grave, hepatopatia aguda (necrose) e risco de morte',
+      'Soroconversão discreta equivalente à formulação oral'
     ],
     ok: 2,
-    dicaErro: 'A vacina intranasal é viva modificada pensada só para a mucosa nasal — injetá-la debaixo da pele é uma emergência gravíssima para o fígado!',
-    exp: 'Atenção salva-vidas! A vacina intranasal de Bordetella NUNCA deve ser injetada por via subcutânea: ela pode causar necrose hepática aguda grave e óbito. Sempre confira o rótulo e a via!'
+    dicaErro: 'Vacinas vivas de mucosa são formuladas exclusivamente para administração intranasal ou oral; aplicá-las por via parenteral pode desencadear evento adverso grave.',
+    exp: 'Atenção salva-vidas! A injeção subcutânea da vacina intranasal viva de Bordetella pode causar reação local grave, hepatopatia grave (necrose hepática) e morte.',
+    src: { pdf: 'wsava', page: 29, ext: 'WSAVA 2024 p. 13 e 29' }
   },
   {
     mat: 'Vacinação',
-    q: 'Três meses após receber uma vacina, uma gata apresenta um nódulo firme de 2,5 cm no local da aplicação (região interescapular). Pela Regra 3-2-1 da WSAVA 2024 para SSIF, qual deve ser a conduta?',
+    q: 'Três meses após receber vacina antirrábica na região interescapular, uma gata apresenta nódulo firme de 2,5 cm no local. Pela Regra 3-2-1 da WSAVA 2024, qual é a conduta imediata?',
     opts: [
-      'Aguardar mais 1 ano observando sem fazer exames',
-      'Espremer o nódulo e aplicar corticoide local',
-      'Aplicar nova vacina no mesmo ponto para estimular absorção',
-      'Realizar biópsia incisional imediatamente para investigar sarcoma de sítio de injeção'
+      'Acompanhar mensalmente por 6 meses com mensuração seriada por paquímetro',
+      'Puncionar para citologia aspirativa repetida e infiltrar corticoide local',
+      'Aplicar compressa morna e observar regressão espontânea após 4 semanas',
+      'Realizar biópsia incisional imediata para investigar possível SSIF'
     ],
     ok: 3,
-    dicaErro: 'O caroço já bateu dois critérios da Regra 3-2-1: tem mais de 2 cm e persistiu por 3 meses! Qual exame define se é reação benigna ou tumor antes de operar?',
-    exp: 'Correto! Pela Regra 3-2-1 (persistiu >3 meses, diâmetro >2 cm, ou cresceu após 1 mês), basta UM critério para indicar biópsia incisional. Além disso, evita-se a região interescapular em gatos porque lá é muito difícil operar um SSIF com margem segura.'
+    dicaErro: 'Pela Regra 3-2-1, massa ainda presente aos 3 meses ou maior que 2 cm indica investigação histopatológica sem comprometer margem cirúrgica radical futura.',
+    exp: 'Correto! Pela Regra 3-2-1 (presente aos 3 meses, >2 cm ou crescendo após 1 mês), indica-se biópsia incisional (não excisional) para diagnosticar SSIF antes de cirurgia radical.',
+    src: { pdf: 'wsava', page: 25 }
   },
   {
     mat: 'Vacinação',
-    q: 'Um abrigo recebe um filhote de cão de 5 semanas de idade sem histórico vacinal, junto com outros cães chegando diariamente. Qual é a conduta correta pelas diretrizes WSAVA 2024?',
+    q: 'Um abrigo recebe um filhote de cão de 5 semanas sem histórico vacinal, em ambiente de alta rotatividade. Qual conduta segue a Tabela 3 da WSAVA 2024?',
     opts: [
-      'Vacinar imediatamente na admissão com VVM e repetir a cada 2–3 semanas até os 5 meses (20 semanas), incluindo proteção respiratória',
-      'Esperar até 12 semanas sem vacinar para não desperdiçar dose por causa dos MDA',
-      'Aplicar apenas vacina de coronavírus canino (CCoV) e Giardia',
-      'Congelar o frasco reconstituído para usar metade da dose agora e metade depois'
+      'Vacinar na admissão com VVM (4 sem a 5 meses) + intranasal respiratória',
+      'Manter quarentena de 2 semanas sem vacinas até completar 12 semanas',
+      'Administrar apenas vacinas inativadas combinadas após 8 semanas de idade',
+      'Aplicar vacina VVM semanalmente até que o filhote complete 16 semanas'
     ],
     ok: 0,
-    dicaErro: 'Em abrigo o risco de contágio é altíssimo! Por isso as regras de entrada e idade mínima mudam em relação a um filhote protegido em casa.',
-    exp: 'Isso aí! Em abrigo, tempo é proteção: vacina VVM essencial já na admissão (a partir de 4 semanas), repetindo a cada 2–3 semanas até 5 meses, além das vacinas respiratórias essenciais em ambiente coletivo.'
+    dicaErro: 'Em abrigos o risco de exposição é imediato, mas revacinações semanais não são recomendadas; lembre os intervalos corretos para VVM parenteral e mucosa.',
+    exp: 'Isso aí! Em abrigos, inicia-se VVM na admissão a partir de 1 mês (4 semanas) a cada 2–3 semanas até 5 meses, além de Bordetella + CPiV intranasal na admissão (p. 22–23 e 29).',
+    src: { pdf: 'wsava', page: 22, ext: 'WSAVA 2024 Tab. 3 (p. 22–23)' }
   },
   {
     mat: 'Vacinação',
-    q: 'Um tutor pergunta se precisa dar apenas meia dose da vacina V10 para seu Pinscher de 1,8 kg para evitar alergia, e se pode guardar a outra metade congelada. O que você responde?',
+    q: 'Um tutor pede para aplicar apenas meia dose da vacina polivalente em seu Pinscher de 1,8 kg e congelar a metade restante para o reforço. Qual orientação está correta pela WSAVA 2024?',
     opts: [
-      'Sim, cães pequenos devem receber 1/4 da dose e o resto deve ser congelado',
-      'Não: nunca se reduz a dose pelo porte (pode falhar na proteção) e nunca se congela a vacina (conservar entre 2–8 °C)',
-      'Sim para a meia dose, desde que use vacina de CAV-1 em vez de CAV-2',
-      'Não precisa dar dose completa apenas na vacina de raiva; nas outras pode dividir'
+      'Reduzir a dose para 0,5 mL apenas em raças toy com histórico alérgico',
+      'Manter dose completa da bula e conservar entre 2 e 8 °C sem congelar',
+      'Fracionar a dose somente em vacinas VVM que contenham cepa CAV-2',
+      'Manter dose cheia apenas na antirrábica, dividindo a polivalente'
     ],
     ok: 1,
-    dicaErro: 'Diferente de um antibiótico calculado por kg, a vacina precisa de uma quantidade mínima de antígeno para despertar o linfonodo, e gelo destrói o produto!',
-    exp: 'Perfeito! Vacina não é remédio por peso: Pinscher e São Bernardo recebem a dose completa da bula (dividir falha em imunizar e não evita reações ligadas à raça/adjuvante). E nada de freezer: vacina fica entre 2–8 °C!'
+    dicaErro: 'Considere tanto a recomendação da WSAVA sobre dose padrão em cães pequenos quanto a temperatura segura da cadeia fria.',
+    exp: 'Perfeito! A WSAVA 2024 não recomenda dar menos que a dose completa em cães pequenos/muito pequenos e exige armazenamento entre 2 e 8 °C sem congelamento.',
+    src: { pdf: 'wsava', page: 24, ext: 'WSAVA 2024 p. 24, 27 e 32' }
   }
 ];
 
 const OBJETIVAS = [
-  // ==================== COMPONENTES (6: 3 sim1, 2 sim2, 1 sim0) ====================
+  // =========================================================================
+  // SIMULADO 1 (12 questões: 4 mc, 3 vf, 3 caso, 2 topografia)
+  // =========================================================================
   {
-    id: 'o1', sim: 1, mat: 'Componentes',
-    q: 'Sobre os órgãos linfoides primários e secundários nas diferentes espécies veterinárias (Tizard / Profª Paula Irusta), assinale a alternativa CORRETA:',
+    id: 'o1', sim: 1, mat: 'Componentes', tipo: 'mc', especie: 'Comparada (Aves e Mamíferos)',
+    q: 'Sobre a localização dos órgãos linfoides primários de maturação dos linfócitos B e T nas espécies domésticas, assinale a alternativa CORRETA:',
     opts: [
-      'Em todas as espécies de mamíferos domésticos, os linfócitos B amadurecem exclusivamente na Bursa de Fabricius.',
-      'Em ruminantes (como cordeiros), suínos, equinos e caninos, as Placas de Peyer do íleo atuam como órgão linfoide primário para linfócitos B até cerca de 1 ano de idade, enquanto as do jejuno permanecem como órgão secundário por toda a vida.',
-      'Em primatas e roedores, os linfócitos T amadurecem na medula óssea vermelha e os linfócitos B amadurecem no timo.',
-      'O baço é um órgão linfoide primário responsável pela filtração da linfa que chega por vasos linfáticos aferentes.'
+      'Em aves, os linfócitos B amadurecem na medula óssea e os linfócitos T na Bursa de Fabricius.',
+      'Em primatas e roedores, os linfócitos T amadurecem na medula óssea e os B no timo.',
+      'Em todas as espécies mamíferas, as Placas de Peyer do jejuno regridem até ~1 ano de vida.',
+      'Em cordeiros (ruminantes jovens), as Placas de Peyer ileais maturam células B até ~1 ano.'
     ],
-    ok: 1,
-    exp: 'A alternativa B está correta: em ruminantes (cordeiros são o modelo clássico), suínos, equinos e caninos, as Placas de Peyer ileais amadurecem células B até ~1 ano de vida e depois involuem, enquanto as jejunais ficam como órgãos secundários a vida toda. Erro das outras: A) Bursa de Fabricius é exclusiva de aves; C) é o inverso (T no timo sempre; B na medula óssea em primatas/roedores); D) baço é órgão secundário e filtra SANGUE (não tem vasos linfáticos aferentes).'
+    ok: 3,
+    dicaErro: 'Diferencie o órgão primário universal dos linfócitos T daqueles locais espécie-específicos onde ocorre a maturação dos linfócitos B.',
+    explicacaoOpcoes: [
+      'Nas aves ocorre o inverso: linfócitos B maturam na Bursa de Fabricius e linfócitos T maturam no timo.',
+      'Inverteu os órgãos: T sempre matura no timo; em primatas e roedores, B matura na medula óssea.',
+      'As Placas de Peyer do jejuno permanecem por toda a vida adulta atuando como órgão linfoide secundário; quem regride até ~1 ano são as do íleo.',
+      'Em ruminantes jovens (modelo clássico em cordeiros), até ~90% das Placas de Peyer ficam no íleo atuando como órgão primário B até ~1 ano de idade (também descritas em suínos, equinos e cães, com variações experimentais).'
+    ],
+    exp: 'Enquanto o timo matura linfócitos T em todas as espécies, a maturação B ocorre na Bursa (aves), medula óssea (primatas/roedores) e Placas de Peyer do íleo até ~1 ano (modelo clássico em cordeiros).',
+    src: { pdf: 'comp', page: 15, ext: 'Componentes p. 12–15' }
   },
   {
-    id: 'o2', sim: 1, mat: 'Componentes',
-    q: 'Em relação à arquitetura funcional do linfonodo e do baço, qual associação está CORRETA?',
+    id: 'o2', sim: 1, mat: 'Componentes', tipo: 'topografia', especie: 'Mamíferos Domésticos',
+    contexto: 'Durante uma aula prática de histologia comparada, você observa uma lâmina de órgão linfoide secundário encapsulado conectado a vasos linfáticos aferentes e eferentes. Na zona periférica externa aparecem folículos ricos em linfócitos B; na zona intermediária, linfócitos T e células dendríticas; e na porção central, cordões com plasmócitos e macrófagos.',
+    q: 'Qual estrutura anatômica e respectiva característica funcional correspondem exatamente à peça analisada?',
     opts: [
-      'Córtex do linfonodo: rico em linfócitos B organizados em folículos; Paracórtex: rico em linfócitos T e células dendríticas.',
-      'Polpa vermelha do baço: rica em folículos de linfócitos B e bainha periarteriolar (PALS) de linfócitos T.',
-      'Medula do linfonodo: região exclusiva de células-tronco CD34+ e hemocaterese de hemácias velhas.',
-      'Polpa branca do baço: responsável apenas pela destruição mecânica de hemácias envelhecidas e reserva de plaquetas.'
+      'Linfonodo clássico — intercepta e filtra antígenos transportados pela linfa regional.',
+      'Baço típico — filtra o sangue circulante na polpa vermelha e realiza hemocaterese.',
+      'Timo juvenil — realiza seleção positiva dos timócitos na zona medular externa.',
+      'Linfonodo suíno invertido — apresenta folículos de células B na zona periférica.'
     ],
     ok: 0,
-    exp: 'A alternativa A está correta: no linfonodo típico (cão, gato, humano), o córtex externo abriga os folículos B, o paracórtex abriga os linfócitos T e a medula abriga plasmócitos e macrófagos. Erro das outras: B e D inverteram as polpas do baço (polpa vermelha faz hemocaterese de hemácias velhas; polpa branca tem PALS de T e folículos B); C) células-tronco CD34+ ficam na medula ÓSSEA vermelha, e hemocaterese ocorre na polpa vermelha esplênica.'
-  },
-  {
-    id: 'o3', sim: 1, mat: 'Componentes',
-    q: 'Sobre o experimento histórico de Louis Pasteur com Pasteurella multocida (cólera aviária) e as três linhas de defesa do organismo, é CORRETO afirmar:',
-    opts: [
-      'Pasteur demonstrou que barreiras físicas como pele e mucosas impedem o crescimento de culturas bacterianas em laboratório.',
-      'Pasteur injetou cultura envelhecida (atenuada) de P. multocida em galinhas, que desenvolveram proteção específica e resistiram posteriormente à dose letal de cultura fresca.',
-      'As três linhas de defesa atuam sempre na mesma velocidade, pois tanto a imunidade inata quanto a adaptativa geram memória imediata na primeira hora.',
-      'A linfa transportada pelo sistema linfático é composta quase exclusivamente por hemácias e neutrófilos, sem participação de linfócitos.'
+    dicaErro: 'Observe a via de chegada dos antígenos (vasos linfáticos) e a distribuição anatômica de fora para dentro das populações B e T.',
+    explicacaoOpcoes: [
+      'O linfonodo clássico (cão, gato, bovino, equino) filtra a linfa e dispõe folículos B no córtex externo, linfócitos T no paracórtex e plasmócitos/macrófagos na medula.',
+      'O baço não possui vasos linfáticos aferentes nem se organiza em córtex/paracórtex/medula; ele filtra sangue por polpa branca e polpa vermelha.',
+      'O timo é um órgão linfoide primário sem vasos linfáticos aferentes e sem folículos B corticais.',
+      'No suíno o linfonodo é invertido (folículos corticais no interior e medula na periferia), exatamente o oposto da disposição externa descrita.'
     ],
-    ok: 1,
-    exp: 'A alternativa B descreve fielmente a descoberta da atenuação vacinal por Pasteur com a cólera aviária. Erro das outras: A) não se tratava de barreira física em tubo; C) a inata é rápida e sem memória clássica, enquanto a adaptativa demora dias no 1º contato e cria memória duradoura; D) a linfa tem grande predomínio de linfócitos e quase nenhuma hemácia.'
+    exp: 'A presença de vasos linfáticos aferentes associada a córtex externo (B), paracórtex (T) e medula central (plasmócitos/macrófagos) identifica o linfonodo clássico.',
+    src: { pdf: 'comp', page: 19, ext: 'Tizard, 9ª ed. (linfonodo clássico vs suíno)' }
   },
   {
-    id: 'o4', sim: 2, mat: 'Componentes',
-    q: 'Sobre a medula óssea vermelha e amarela e a circulação linfocitária, assinale a alternativa CORRETA:',
-    opts: [
-      'A medula óssea amarela é a única responsável pela produção de plasmócitos de longa vida produtores de IgG em adultos.',
-      'As células-tronco hematopoiéticas expressam marcadores como CD34+ e Sca-1+ na medula vermelha, onde também se alojam plasmócitos de longa vida.',
-      'Linfócitos virgens saem do timo e permanecem fixos em um único linfonodo sem nunca retornar à corrente sanguínea.',
-      'Na medula óssea vermelha não há diferenciação de células imunes, apenas armazenamento de gordura.'
+    id: 'o3', sim: 1, mat: 'Componentes', tipo: 'vf',
+    q: 'Julgue as afirmativas sobre história da imunologia, linhas de defesa e sistema linfático:',
+    afirmacoes: [
+      'No experimento de Louis Pasteur com Pasteurella multocida, galinhas inoculadas com cultura envelhecida desenvolveram proteção ativa contra desafio letal posterior.',
+      'As três linhas de defesa operam em sequência: barreiras físicas/químicas/biológicas, imunidade inata rápida sem memória clássica e imunidade adaptativa específica.',
+      'A linfa transporta lipídios absorvidos no intestino e drena líquido intersticial em excesso, apresentando grande predomínio celular de linfócitos.',
+      'A medula óssea amarela concentra tecido hematopoiético ativo (CD34+ em cães; Sca-1+ no modelo murino), sendo o único local com plasmócitos de longa vida.'
     ],
-    ok: 1,
-    exp: 'A alternativa B está correta: a medula vermelha é o berço das células-tronco hematopoiéticas (CD34+, Sca-1+) e também abriga plasmócitos de longa duração. Erro das outras: A e D inverteram medula vermelha (ativa/hematopoiética) com medula amarela (rica em adipócitos/gordura); C) os linfócitos recirculam continuamente sangue → linfonodos (HEVs) → linfa eferente → ducto torácico → sangue.'
-  },
-  {
-    id: 'o5', sim: 2, mat: 'Componentes',
-    q: 'Qual alternativa descreve CORRETAMENTE uma função do sistema linfático e a organização dos linfonodos suínos em comparação aos demais mamíferos?',
     opts: [
-      'O sistema linfático drena o líquido intersticial, transporta lipídios e conduz antígenos aos linfonodos; nos suínos, o linfonodo possui arquitetura invertida (córtex interno e medula periférica).',
-      'O sistema linfático bombeia sangue arterial oxigenado para a polpa vermelha do baço; nos suínos não existem linfonodos.',
-      'A linfa circula apenas em direção ao coração sem passar por nenhum órgão linfoide secundário.',
-      'Nos suínos, a medula óssea amarela substitui completamente a função dos linfonodos e do timo desde o nascimento.'
+      'Apenas I, II e III estão corretas.',
+      'Apenas I, III e IV estão corretas.',
+      'Apenas II e IV estão corretas.',
+      'Todas as afirmativas estão corretas.'
     ],
     ok: 0,
-    exp: 'A alternativa A está correta: o sistema linfático drena edema, absorve gorduras (quilo) e leva antígenos aos linfonodos; e os suínos têm o clássico "linfonodo invertido" citado por Tizard. Erro das outras: B) o linfático não bombeia sangue arterial e suínos têm linfonodos; C) a linfa é filtrada nos linfonodos; D) suínos têm timo, linfonodos e Placas de Peyer funcionais.'
+    dicaErro: 'Revise a diferença funcional entre medula óssea vermelha e medula óssea amarela nos ossos longos de animais adultos.',
+    explicacaoOpcoes: [
+      'As afirmativas I, II e III reproduzem fielmente os slides de Pasteur (p. 3), linhas de defesa (p. 4) e linfa/sistema linfático (p. 6–7), enquanto a IV inverte medula vermelha e amarela.',
+      'A afirmativa IV é falsa porque quem possui tecido hematopoiético ativo (CD34+ em mamíferos e Sca-1+ em modelo murino) e aloja plasmócitos é a medula vermelha, não a amarela (adiposa).',
+      'A afirmativa I é verdadeira (base da atenuação vacinal) e a IV é falsa por trocar medula vermelha por amarela.',
+      'A afirmativa IV invalida o conjunto ao atribuir atividade hematopoiética primária à medula amarela.'
+    ],
+    exp: 'I, II e III estão corretas; na IV, a medula amarela é tecido adiposo de reserva, enquanto a hematopoiese (CD34+ / Sca-1+ murino) e o abrigo de plasmócitos ocorrem na medula vermelha.',
+    src: { pdf: 'comp', page: 16, ext: 'Componentes p. 3–7 e 16' }
   },
   {
-    id: 'o6', sim: 0, mat: 'Componentes',
-    q: 'Um cão apresenta edema severo em um membro após obstrução de vasos linfáticos locais por fibrose. Qual conjunto de funções do sistema linfático explica esse quadro e o papel imunológico prejudicado?',
+    id: 'o7', sim: 1, mat: 'Inata', tipo: 'topografia',
+    contexto: 'Na triagem celular da imunidade inata, macrófagos e células dendríticas expressam diferentes receptores de reconhecimento de padrões (TLRs) na membrana plasmática e em endossomos internos para identificar ameaças distintas.',
+    q: 'Qual associação identifica CORRETAMENTE todos os cinco pares receptor TLR ↔ ligante microbiano (PAMP)?',
     opts: [
-      'Drenagem do excesso de líquido intersticial e transporte de antígenos/células sentinelas até os linfonodos regionais.',
-      'Produção direta de hemácias e secreção de bile pelo fígado.',
-      'Maturação de linfócitos T dentro da polpa vermelha esplênica.',
-      'Digestão de proteínas alimentares na Bursa de Fabricius.'
+      'TLR3 → flagelina; TLR4 → DNA CpG; TLR5 → dsRNA; TLR7/8 → LPS; TLR9 → ssRNA viral.',
+      'TLR3 → dsRNA; TLR4 → LPS; TLR5 → flagelina; TLR7/8 → ssRNA; TLR9 → DNA CpG.',
+      'TLR3 → lipoproteína; TLR4 → manose; TLR5 → ssRNA; TLR7/8 → flagelina; TLR9 → LPS.',
+      'TLR3 → LPS; TLR4 → ssRNA; TLR5 → DNA CpG; TLR7/8 → dsRNA; TLR9 → flagelina.'
+    ],
+    ok: 1,
+    dicaErro: 'Separe os receptores que ficam em endossomos internos (ligando ácidos nucleicos) daqueles de superfície voltados a estruturas da parede ou locomoção bacteriana.',
+    explicacaoOpcoes: [
+      'Trocou os alvos: TLR3 vê dsRNA viral, TLR4 vê LPS, TLR5 vê flagelina, TLR7/8 vê ssRNA e TLR9 vê DNA CpG.',
+      'Todos os cinco pares clássicos estão corretos: TLR3 (dsRNA), TLR4 (LPS), TLR5 (flagelina), TLR7/8 (ssRNA) e TLR9 (DNA CpG).',
+      'Lipoproteínas/lipopeptídeos bacterianos são ligantes clássicos de TLR2, manose liga lectinas (MBL) e os demais alvos foram trocados.',
+      'Inverteu completamente ligantes de superfície (LPS/flagelina) e ácidos nucleicos endossomais.'
+    ],
+    exp: 'Os receptores TLRs de superfície reconhecem LPS (TLR4) e flagelina (TLR5), enquanto os endossomais reconhecem dsRNA (TLR3), ssRNA (TLR7/8) e DNA CpG (TLR9).',
+    src: { pdf: 'inata', page: 3, ext: 'Tizard / Abbas (TLRs)' }
+  },
+  {
+    id: 'o8', sim: 1, mat: 'Inata', tipo: 'vf',
+    q: 'Sobre a resposta inflamatória aguda, o mecanismo da febre e o comportamento doentio (sickness behavior), analise as afirmativas:',
+    afirmacoes: [
+      'Os cinco sinais cardinais da inflamação local são calor, rubor, tumor (edema), dor e perda da função.',
+      'IL-1, IL-6 e TNF-α estimulam a expressão de COX-2 no hipotálamo e a produção de prostaglandinas, elevando o ponto de ajuste térmico.',
+      'No comportamento doentio, o músculo aumenta a síntese proteica anabólica e o fígado interrompe a produção de proteínas de fase aguda.',
+      'A febre moderada favorece o amadurecimento de células dendríticas e dificulta a replicação de diversos patógenos sensíveis ao calor.'
+    ],
+    opts: [
+      'Apenas I e III estão corretas.',
+      'Apenas I, II e IV estão corretas.',
+      'Apenas II e III estão corretas.',
+      'Todas as afirmativas estão corretas.'
+    ],
+    ok: 1,
+    dicaErro: 'Avalie cuidadosamente o comportamento metabólico do músculo e do fígado sob ação sistêmica de IL-1, IL-6 e TNF-α.',
+    explicacaoOpcoes: [
+      'A afirmativa III inverte os efeitos no músculo e no fígado, enquanto II e IV também são verdadeiras.',
+      'Correta: I (5 sinais cardinais), II (via IL-1/IL-6/TNF-α → COX-2 → PGE2) e IV (benefícios imunológicos da febre) estão exatas.',
+      'A afirmativa III é falsa porque no comportamento doentio o músculo sofre catabolismo proteico (fadiga) e o fígado PRODUZ proteínas de fase aguda (PCR, fibrinogênio).',
+      'A afirmativa III invalida o conjunto ao inverter o metabolismo muscular e hepático na inflamação sistêmica.'
+    ],
+    exp: 'As afirmativas I, II e IV estão corretas; a III erra porque o comportamento doentio provoca catabolismo proteico muscular e estímulo hepático à síntese de proteínas de fase aguda.',
+    src: { pdf: 'inata', page: 17, ext: 'Imunidade Inata p. 6, 8 e 17' }
+  },
+  {
+    id: 'o9', sim: 1, mat: 'Inata', tipo: 'caso', especie: 'Canina',
+    contexto: 'Um cão sofre uma mordedura contaminada no membro pélvico. Em poucas horas, ocorre intenso extravasamento de neutrófilos da corrente sanguínea para a derme lesionada, seguido pela captura e digestão das bactérias opsonizadas no foco infeccioso.',
+    q: 'Qual alternativa descreve corretamente a sequência da diapedese e os receptores envolvidos na fagocitose opsonizada?',
+    opts: [
+      'Integrinas no rolamento e selectinas na adesão firme; IgG liga CR1 (CD35) e C3b liga FcγR.',
+      'Quimiotaxia por C5a antes do rolamento endotelial; C3b opsoniza exclusivamente via CD32.',
+      'Selectinas (rolamento), integrinas (adesão), transmigração e C5a; IgG via CD32 e C3b via CD35.',
+      'Selectinas travam a transmigração até que plasmócitos locais secretem IgD opsonizante.'
+    ],
+    ok: 2,
+    dicaErro: 'Ordene cronologicamente as etapas vasculares/teciduais da saída do neutrófilo e relacione cada opsonina (anticorpo vs complemento) ao seu receptor no fagócito.',
+    explicacaoOpcoes: [
+      'Inverteu selectinas/integrinas e trocou CR1/CD35 (receptor de C3b) por receptores Fcγ (como FcγRI e FcγRII/CD32 para IgG).',
+      'A quimiotaxia direciona o neutrófilo após a transmigração vascular; além disso, C3b liga-se ao receptor CR1 (CD35).',
+      'Correta: rolamento (selectinas) → adesão firme (integrinas) → transmigração → quimiotaxia (C5a), com opsonização por IgG (FcγRI / CD32) e C3b (CR1 / CD35).',
+      'Selectinas facilitam (não bloqueiam) a saída dos neutrófilos, e IgD não atua como opsonina.'
+    ],
+    exp: 'Na diapedese, o neutrófilo rola via selectinas, adere via integrinas, realiza transmigração e segue quimiotaxia (C5a); na fagocitose, IgG liga receptores Fcγ (FcγRI/CD32) e C3b liga CR1 (CD35).',
+    src: { pdf: 'inata', page: 12, ext: 'Imunidade Inata p. 10, 12 + Tizard' }
+  },
+  {
+    id: 'o13', sim: 1, mat: 'Adaptativa', tipo: 'mc',
+    q: 'Sobre o reconhecimento de antígenos por linfócitos T e B e as funções das três classes do MHC, assinale a alternativa CORRETA:',
+    opts: [
+      'Linfócitos B reconhecem apenas peptídeos no MHC-I, enquanto linfócitos T ligam antígenos solúveis.',
+      'MHC-II é expresso em hemácias anucleadas de mamíferos para apresentar vírus às células NK.',
+      'O marcador CD3+ identifica exclusivamente linfócitos B produtores de anticorpos e macrófagos.',
+      'MHC-I apresenta a T CD8+, MHC-II (APCs) apresenta a T CD4+ e MHC-III codifica C4, C2, Fator B e TNF-α.'
+    ],
+    ok: 3,
+    dicaErro: 'Diferencie quem exige apresentação por APC (linfócito T) de quem reconhece o antígeno nativo diretamente (linfócito B), e lembre que MHC-III não apresenta antígenos.',
+    explicacaoOpcoes: [
+      'Inverteu T e B: o BCR do linfócito B reconhece o antígeno diretamente, enquanto o TCR do linfócito T exige apresentação no MHC por uma APC.',
+      'Hemácias de mamíferos são anucleadas e não expressam MHC-II; ademais, antígenos intracelulares vão pelo MHC-I.',
+      'CD3+ é a proteína sinalizadora acoplada ao TCR, presente em todos os linfócitos T (nunca em linfócitos B ou macrófagos).',
+      'Correta: MHC-I fica em quase todas as células nucleadas (apresenta endógenos a T CD8+), MHC-II predomina nas APCs profissionais (apresenta exógenos a T CD4+) e MHC-III codifica C4, C2, Fator B e TNF-α.'
+    ],
+    exp: 'O MHC-I (células nucleadas) apresenta peptídeos intracelulares a T CD8+, o MHC-II (APCs) apresenta peptídeos fagocitados a T CD4+ e o MHC-III codifica moléculas solúveis (C4, C2, Fator B e TNF-α).',
+    src: { pdf: 'adapt', page: 4, ext: 'Adaptativa p. 2, 4 e 10' }
+  },
+  {
+    id: 'o14', sim: 1, mat: 'Adaptativa', tipo: 'vf',
+    q: 'Considere as subpopulações efetoras de linfócitos T CD4+ auxiliares e suas funções:',
+    afirmacoes: [
+      'Linfócitos Th1 produzem IFN-γ e ativam macrófagos para eliminar patógenos intracelulares.',
+      'Linfócitos Th2 liberam IL-4, IL-5 e IL-13, estimulando resposta contra helmintos, IgE e eosinófilos.',
+      'Linfócitos Th17 secretam IL-17 e IL-22 para recrutar neutrófilos contra bactérias extracelulares e fungos.',
+      'Linfócitos Treg produzem grande quantidade de perforinas para destruir células tumorais sem MHC-I.'
+    ],
+    opts: [
+      'Apenas I e IV estão corretas.',
+      'Apenas II, III e IV estão corretas.',
+      'Apenas I, II e III estão corretas.',
+      'Todas as afirmativas estão corretas.'
+    ],
+    ok: 2,
+    dicaErro: 'Verifique qual célula realmente usa perforinas na ausência de MHC-I e qual é a verdadeira função imunorreguladora (IL-10/TGF-β) das células Treg.',
+    explicacaoOpcoes: [
+      'A afirmativa IV é incorreta (descreve células NK), enquanto II e III também estão corretas.',
+      'A afirmativa IV é falsa e a I é verdadeira.',
+      'Estão corretas I (Th1/IFN-γ), II (Th2/IL-4,5,13) e III (Th17/IL-17,22); a IV erra ao atribuir função citotóxica de NK às células Treg.',
+      'A afirmativa IV é falsa porque Treg secretam IL-10 e TGF-β para supressão imune e autotolerância.'
+    ],
+    exp: 'Th1 (IFN-γ), Th2 (IL-4/5/13) e Th17 (IL-17/22) estão corretos; já as Treg atuam na imunorregulação e autotolerância (IL-10/TGF-β), sem ação citotóxica via perforinas contra ausência de MHC-I.',
+    src: { pdf: 'adapt', page: 18, ext: 'Adaptativa p. 18–20 + Abbas' }
+  },
+  {
+    id: 'o19', sim: 1, mat: 'Anticorpos', tipo: 'mc',
+    q: 'Sobre a natureza bioquímica das imunoglobulinas, seus locais de síntese e a ordem decrescente de concentração no soro sanguíneo, assinale a alternativa CORRETA:',
+    opts: [
+      'São glicoproteínas de plasmócitos; ordem sérica: IgM > IgG > IgA > IgE > IgD.',
+      'São glicoproteínas de plasmócitos; ordem sérica: IgG > IgM > IgA > IgD / IgE.',
+      'São proteínas hepáticas de fase aguda; ordem sérica: IgG > IgA > IgM > IgD / IgE.',
+      'São glicoproteínas secretadas por células T; ordem sérica: IgA > IgG > IgM > IgE > IgD.'
+    ],
+    ok: 1,
+    dicaErro: 'Confirme tanto a célula efetora produtora de anticorpos solúveis quanto qual isótipo predomina em maior concentração no soro.',
+    explicacaoOpcoes: [
+      'Embora sejam glicoproteínas secretadas por plasmócitos, a IgG (não a IgM) tem a maior concentração sérica.',
+      'Correta: imunoglobulinas são glicoproteínas (BCRs solúveis) secretadas por plasmócitos, com ordem decrescente no soro IgG > IgM > IgA > IgD / IgE.',
+      'O fígado produz proteínas do complemento e de fase aguda (PCR, fibrinogênio), não imunoglobulinas.',
+      'Linfócitos T expressam TCR (não secretam imunoglobulinas), e a ordem no soro começa por IgG.'
+    ],
+    exp: 'Anticorpos são glicoproteínas secretadas por plasmócitos (forma solúvel do BCR), cuja concentração sérica obedece à ordem IgG > IgM > IgA > IgD / IgE.',
+    src: { pdf: 'antic', page: 3, ext: 'Anticorpos p. 2–3' }
+  },
+  {
+    id: 'o20', sim: 1, mat: 'Anticorpos', tipo: 'mc',
+    q: 'Assinale a alternativa que associa CORRETAMENTE os cinco isótipos de imunoglobulinas às suas respectivas conformações estruturais e papéis biológicos:',
+    opts: [
+      'IgM monômero crônico; IgG pentâmero mucoso; IgA dímero sérico; IgE de BCR; IgD alérgica.',
+      'IgM dímero secretor; IgG monômero alérgico; IgA pentâmero agudo; IgE sérica alta; IgD hepática.',
+      'IgM pentâmero agudo; IgG monômero sérico; IgA dímero mucoso; IgE alérgica; IgD receptor BCR.',
+      'IgM monômero sérico; IgG dímero mucoso; IgA pentâmero agudo; IgE receptor BCR; IgD opsonizante.'
+    ],
+    ok: 2,
+    dicaErro: 'Confira cada par: quem tem formato pentamérico (5 Ys) na fase aguda, quem é dímero com componente secretor nas mucosas e quem atua como BCR.',
+    explicacaoOpcoes: [
+      'Inverteu completamente IgM (pentâmero de fase aguda) e IgG (monômero sistêmico), além de trocar IgE e IgD.',
+      'IgA não é pentâmero, IgE circula em traços ligada a mastócitos/basófilos e IgD não é produzida pelo fígado.',
+      'Correta: resume com precisão IgM (pentâmero + cadeia J), IgG (monômero sistêmico/crônico), IgA (dímero + componente secretor), IgE (alergia/helmintos) e IgD (BCR).',
+      'Embaralhou todas as estruturas e funções entre IgM, IgG, IgA, IgE e IgD.'
+    ],
+    exp: 'IgM (pentâmero, cadeia J) lidera a fase aguda; IgG (monômero) domina o soro e a memória; IgA (dímero + componente secretor) protege mucosas; IgE atua em alergias/helmintos e IgD atua como BCR.',
+    src: { pdf: 'antic', page: 5, ext: 'Anticorpos p. 5–10' }
+  },
+  {
+    id: 'o25', sim: 1, mat: 'Vacinação', tipo: 'caso', especie: 'Cães e Gatos',
+    contexto: 'Em uma clínica no Brasil (região endêmica para raiva, leptospirose e FeLV, com vacinas comerciais adequadas aos sorogrupos locais), chegam dois pacientes para atualização vacinal: um cão jovem adulto domiciliado e uma gata de 9 meses com acesso supervisionado ao quintal e contato ocasional com gatos da vizinhança.',
+    q: 'De acordo com as diretrizes WSAVA 2024, quais vacinas são consideradas ESSENCIAIS para esses dois pacientes, respectivamente?',
+    opts: [
+      'Cão: CDV, CAV-2, CPV, Raiva e Leptospirose; Gata: FPV, FCV, FHV-1, Raiva e FeLV.',
+      'Cão: apenas Raiva e CCoV parenteral; Gata: apenas FPV inativada e vacina contra PIF intranasal.',
+      'Cão: CAV-1 vivo modificado e bacterina contra Giardia; Gata: apenas FCV intranasal após 1 ano.',
+      'Cão: apenas Bordetella intranasal e CPV; Gata: FPV, Microsporum canis e FIV com adjuvante.'
     ],
     ok: 0,
-    exp: 'A alternativa A está correta: quando os vasos linfáticos entopem, o líquido intersticial acumula (linfedema) e o transporte de antígenos/células dendríticas até os linfonodos cai. Erro das outras: B) hemácias vêm da medula vermelha e bile do fígado; C) linfócito T matura no timo; D) aves têm Bursa de Fabricius para linfócitos B, não digestão.'
+    dicaErro: 'Considere quais doenças são classificadas como essenciais em áreas endêmicas segundo as Tabelas 1 e 2 da WSAVA 2024, incluindo as particularidades etárias felinas.',
+    explicacaoOpcoes: [
+      'Correta: na WSAVA 2024, em áreas endêmicas com vacinas adequadas aos sorogrupos locais, cães recebem CDV, CAV-2, CPV, Raiva e Leptospirose; gatos <1 ano em áreas endêmicas recebem FPV, FCV, FHV-1, Raiva e FeLV (somente FeLV negativos).',
+      'CCoV e PIF são vacinas NÃO recomendadas pela WSAVA 2024 por ausência de evidência clínica suficiente.',
+      'CAV-1 foi substituído por CAV-2, e a vacina contra Giardia não é recomendada.',
+      'Microsporum canis não é recomendada e FIV não é essencial (nem licenciada na maior parte do mundo).'
+    ],
+    exp: 'A WSAVA 2024 define como essenciais em regiões endêmicas: CDV, CAV-2, CPV, Raiva e Leptospirose (com sorogrupos adequados) para cães; e FPV, FCV, FHV-1, Raiva e FeLV (<1 ano ou risco em áreas prevalentes) para gatos.',
+    src: { pdf: 'wsava', page: 12, ext: 'WSAVA 2024 Tab. 1 (p. 12) e Tab. 2 (p. 17–20)' }
+  },
+  {
+    id: 'o26', sim: 1, mat: 'Vacinação', tipo: 'caso', especie: 'Canina',
+    contexto: 'Um filhote de cão que mamou colostro normalmente nas primeiras horas de vida inicia sua série vacinal essencial com 8 semanas, recebendo doses às 8, 12 e 16 semanas de idade. O tutor pergunta se só precisa retornar daqui a 12 meses.',
+    q: 'Pelas diretrizes WSAVA 2024 sobre anticorpos maternos (MDA) e janela de suscetibilidade, qual é a orientação CORRETA?',
+    opts: [
+      'Dispensar retorno até 12 meses, pois 95% dos MDA decaem com meia-vida de apenas 12 horas.',
+      'Manter retorno só aos 16 meses, já que na janela de suscetibilidade os MDA permitem vacinação plena.',
+      'Reiniciar doses anuais de VVM por toda a vida adulta para compensar a baixa duração da memória B.',
+      'Revacinar às 26 semanas (~6 meses) ou realizar sorologia >=4 sem após a última dose.'
+    ],
+    ok: 3,
+    dicaErro: 'Pense na duração real da meia-vida dos MDA colostrais e na idade recomendada pela WSAVA 2024 para estreitar a janela de suscetibilidade pós-16 semanas.',
+    explicacaoOpcoes: [
+      'Os MDA (~95% absorvidos nas primeiras 4–24h do colostro) têm meia-vida de ~9 a 10 dias (não 12 horas) e podem bloquear vacinas até >12–16 semanas.',
+      'Na janela de suscetibilidade ocorre o oposto: os MDA já estão baixos para proteger contra o vírus da rua, mas ainda altos para neutralizar a vacina.',
+      'Vacinas VVM essenciais induzem memória de longa duração, sendo revacinadas em adultos a cada >=3 anos (trienal).',
+      'Correta: a WSAVA 2024 recomenda revacinar às 26 semanas (~6 meses) em vez de esperar 12–16 meses — ou testar sorologia >=4 semanas após a última dose (>=20 semanas).'
+    ],
+    exp: 'Os MDA (meia-vida de 9–10 dias) podem persistir até >=16 semanas; por isso a WSAVA 2024 recomenda reforço às 26 semanas (~6 meses) ou sorologia >=4 semanas pós-dose >=16 semanas.',
+    src: { pdf: 'wsava', page: 8, ext: 'WSAVA 2024 p. 8, 10, 12 e 30' }
   },
 
-  // ==================== INATA (6: 3 sim1, 2 sim2, 1 sim0) ====================
+  // =========================================================================
+  // SIMULADO 2 (12 questões: 4 mc, 3 vf, 3 caso, 2 topografia)
+  // =========================================================================
   {
-    id: 'o7', sim: 1, mat: 'Inata',
-    q: 'Os receptores Toll-like (TLRs) das células sentinelas reconhecem PAMPs específicos para disparar rapidamente a imunidade inata. Assinale a associação EXATA entre TLR e ligante:',
+    id: 'o4', sim: 2, mat: 'Componentes', tipo: 'mc',
+    q: 'Sobre a medula óssea vermelha e amarela e o processo contínuo de recirculação dos linfócitos, assinale a alternativa CORRETA:',
     opts: [
-      'TLR3 → flagelina bacteriana; TLR4 → DNA CpG; TLR5 → dsRNA viral.',
-      'TLR3 → dsRNA viral; TLR4 → LPS de Gram-negativas; TLR5 → flagelina; TLR7/8 → ssRNA viral; TLR9 → DNA CpG.',
-      'TLR4 → manose de fungos; TLR7/8 → peptidoglicano; TLR9 → LPS de Gram-negativas.',
-      'TLR3 → LPS; TLR4 → ssRNA; TLR9 → flagelina.'
+      'A medula óssea amarela é a principal sede de células-tronco hematopoiéticas CD34+ e plasmócitos.',
+      'Linfócitos T virgens que entram no linfonodo permanecem retidos ali sem nunca retornar ao sangue.',
+      'Na medula óssea vermelha ocorre apenas reserva lipídica, sem diferenciação celular imune.',
+      'Medula vermelha abriga CD34+ e plasmócitos; linfócitos recirculam por HEVs e ducto torácico.'
     ],
-    ok: 1,
-    exp: 'A alternativa B traz todos os pares clássicos corretos: TLR3 (dsRNA), TLR4 (LPS), TLR5 (flagelina), TLR7/8 (ssRNA) e TLR9 (DNA CpG não metilado). As outras alternativas misturaram os pares propositalmente.'
+    ok: 3,
+    dicaErro: 'Associe a medula vermelha à função hematopoiética/imune e lembre que os linfócitos patrulham continuamente do sangue para os linfonodos e de volta pela linfa.',
+    explicacaoOpcoes: [
+      'Inverteu medula amarela (adiposa/reserva) com medula vermelha (hematopoiética ativa e depósito de plasmócitos).',
+      'Linfócitos que não encontram seu antígeno específico saem pela linfa eferente e retornam à circulação sanguínea pelo ducto torácico.',
+      'Quem armazena gordura é a medula amarela; a vermelha produz células sanguíneas e imunes.',
+      'Correta: a medula vermelha abriga precursores hematopoiéticos (CD34+ em mamíferos; Sca-1+ murino) e plasmócitos de longa vida, enquanto linfócitos recirculam sangue → HEVs → linfonodo → linfa eferente → ducto torácico → sangue.'
+    ],
+    exp: 'A medula óssea vermelha origina linhagens hematopoiéticas (CD34+ / Sca-1+ murino) e aloja plasmócitos de longa duração, enquanto os linfócitos recirculam entre sangue, HEVs, linfonodos e ducto torácico.',
+    src: { pdf: 'comp', page: 16, ext: 'Componentes p. 16 e 22' }
   },
   {
-    id: 'o8', sim: 1, mat: 'Inata',
-    q: 'Sobre a febre, os 5 sinais da inflamação e o comportamento doentio (sickness behavior), assinale a alternativa CORRETA:',
+    id: 'o5', sim: 2, mat: 'Componentes', tipo: 'topografia', especie: 'Suína',
+    contexto: 'Na necropsia de um suíno jovem, o patologista secciona um linfonodo mesentérico e observa que o tecido nodular denso (folículos de linfócitos B) está concentrado na porção mais interna do órgão, enquanto o tecido semelhante à medula e os seios drenantes localizam-se na periferia.',
+    q: 'Qual particularidade anatômica explica esse achado e qual função geral do sistema linfático esse órgão mantém?',
     opts: [
-      'A febre ocorre quando IL-10 e TGF-β inibem a COX-2 no hipotálamo, reduzindo prostaglandinas e retardando o metabolismo dos leucócitos.',
-      'Os 5 sinais cardinais da inflamação são calor, rubor, inchaço/edema, dor e perda da função; na febre, IL-1, IL-6 e TNF-α estimulam COX-2 e prostaglandinas no hipotálamo.',
-      'No comportamento doentio, o músculo aumenta a síntese de gordura e o fígado para de produzir proteínas de fase aguda.',
-      'A febre nunca traz benefício fisiológico ao hospedeiro, pois sempre acelera a replicação viral e bloqueia a fagocitose.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B está correta: os 5 sinais clássicos estão exatos, e a cascata IL-1/IL-6/TNF-α → COX-2 → prostaglandinas (PGE2) no hipotálamo explica a febre. Erro das outras: A) IL-10/TGF-β são anti-inflamatórias (Treg) e não causam febre; C) no comportamento doentio o músculo faz catabolismo proteico e o fígado PRODUZ proteínas de fase aguda (PCR, fibrinogênio); D) a febre moderada inibe patógenos e acelera células de defesa.'
-  },
-  {
-    id: 'o9', sim: 1, mat: 'Inata',
-    q: 'Sobre a diapedese, a fagocitose e as opsoninas, qual sequência e associação de receptores está CORRETA?',
-    opts: [
-      'Na diapedese, integrinas fazem o rolamento inicial e selectinas fazem a adesão firme; na fagocitose, IgG liga-se ao CD35.',
-      'Na diapedese: rolamento (selectinas) → adesão firme (integrinas) → transmigração → quimiotaxia; na fagocitose, anticorpos opsonizam via CD32 (Fc) e C3b via CD35 (CR1).',
-      'A quimiotaxia ocorre antes do rolamento, dentro da medula óssea, sem participação do endotélio vascular.',
-      'Opsoninas impedem que macrófagos e neutrófilos englobem bactérias, protegendo o patógeno da digestão.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B acerta a sequência completa da saída do neutrófilo do vaso (selectinas → integrinas → migração → quimiotaxia) e os receptores de opsoninas (CD32/Fc para anticorpos e CD35/CR1 para C3b). Erro das outras: A) inverteu selectinas/integrinas e CD32/CD35; C) quimiotaxia no tecido vem depois da saída do vaso; D) opsoninas FACILITAM a fagocitose.'
-  },
-  {
-    id: 'o10', sim: 2, mat: 'Inata',
-    q: 'Sobre as 3 vias de ativação do sistema complemento e seus fragmentos efetores, assinale a alternativa CORRETA:',
-    opts: [
-      'A via Clássica inicia-se por hidrólise espontânea de C3 na ausência de anticorpos, enquanto a via Alternativa exige IgM ou IgG.',
-      'A via Alternativa ativa-se diretamente na superfície microbiana (hidrólise de C3), a Clássica via IgG/IgM + C1 e a das Lectinas via ligação à manose; C3a/C5a promovem inflamação, C3b opsoniza e o MAC (C5b-C9) causa lise.',
-      'O Complexo de Ataque à Membrana (MAC) é formado por C1, C2 e C4 para bloquear vírus dentro de linfócitos B.',
-      'C3b é uma anafilatoxina que provoca constrição brônquica, enquanto C5a bloqueia a quimiotaxia de neutrófilos.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B descreve perfeitamente as 3 vias do complemento e as 3 grandes funções dos produtos (C3a/C5a = inflamação/quimiotaxia; C3b = opsonização; C5b-C9 = MAC/lise). Erro das outras: A) inverteu Alternativa com Clássica; C) o MAC é C5b-C9 e abre poros na membrana de alvos; D) C3b é opsonina e C5a ATRAI neutrófilos (quimiotaxia).'
-  },
-  {
-    id: 'o11', sim: 2, mat: 'Inata',
-    q: 'Qual alternativa associa CORRETAMENTE todos os macrófagos teciduais residentes aos seus respectivos órgãos?',
-    opts: [
-      'Fígado: Células de Kupffer; Pulmão: Macrófago alveolar; Cérebro: Micróglia; Tecido conjuntivo: Histiócito; Osso: Osteoclasto.',
-      'Fígado: Histiócito; Pulmão: Célula de Kupffer; Cérebro: Osteoclasto; Osso: Micróglia.',
-      'Fígado: Micróglia; Pulmão: Osteoclasto; Cérebro: Célula de Kupffer; Tecido conjuntivo: Plasmócito.',
-      'Fígado: Macrófago alveolar; Pulmão: Histiócito; Cérebro: Célula de Kupffer; Osso: Neutrófilo.'
+      'Linfonodo suíno de arquitetura invertida — mantém drenagem da linfa e apresentação antigênica.',
+      'Inversão patológica por linfoma — ocorre porque suínos não possuem linfonodos encapsulados.',
+      'Polpa branca do baço suíno — bombeia linfa arterializada realizando hemocaterese cortical.',
+      'Atrofia da medula amarela suína — substitui completamente o timo e as Placas de Peyer locais.'
     ],
     ok: 0,
-    exp: 'A alternativa A acerta os 5 nomes dos macrófagos residentes: Kupffer (fígado), alveolar (pulmão), micróglia (cérebro/SNC), histiócito (conjuntivo) e osteoclasto (osso). As demais embaralharam os órgãos ou citaram plasmócito/neutrófilo.'
+    dicaErro: 'Tizard destaca uma espécie doméstica clássica cujo linfonodo possui córtex interno e medula periférica como variação anatômica fisiológica.',
+    explicacaoOpcoes: [
+      'Correta: os suínos apresentam linfonodos de arquitetura invertida fisiologicamente (córtex interno e medula periférica), preservando filtração linfática e ativação imune.',
+      'Suínos possuem linfonodos normalmente; essa disposição interna-externa é anatômica normal da espécie, não neoplasia.',
+      'O baço filtra sangue (polpa branca e vermelha) e não possui córtex/medula linfonodais.',
+      'Suínos mantêm timo juvenil, Placas de Peyer e linfonodos funcionais; medula amarela é apenas reserva adiposa.'
+    ],
+    exp: 'Em suínos (e poucos outros mamíferos), o linfonodo apresenta arquitetura invertida normal, com folículos/córtex no interior e tecido medular na periferia, mantendo sua função de filtração da linfa.',
+    src: { pdf: 'comp', page: 19, ext: 'Tizard, 9ª ed. (linfonodo invertido suíno)' }
   },
   {
-    id: 'o12', sim: 0, mat: 'Inata',
-    q: 'Um cão sofre uma queimadura estéril (sem bactérias) e ainda assim apresenta inchaço local intenso, chegada de neutrófilos e aumento de proteína C reativa. Qual mecanismo explica o disparo dessa inflamação sem infecção?',
+    id: 'o10', sim: 2, mat: 'Inata', tipo: 'mc',
+    q: 'Sobre as três vias de ativação do sistema complemento e seus principais produtos efetores, assinale a alternativa CORRETA:',
     opts: [
-      'Liberação de DAMPs (alarminas) pelas células próprias lesionadas, reconhecidos por PRRs das células sentinelas, que liberam IL-1, IL-6, TNF-α e moléculas vasoativas.',
-      'Ativação exclusiva da via das lectinas pela manose presente nas hemácias.',
-      'Reconhecimento direto de LPS bacteriano pelo receptor BCR de plasmócitos.',
-      'Produção de anticorpos IgE contra queimaduras térmicas dentro do timo.'
+      'Via Clássica por hidrólise de C3; Alternativa por IgG/IgM + C1; Lectinas por receptores TLR4.',
+      'Via Alternativa (hidrólise de C3), Clássica (IgG/IgM + C1) e Lectinas (ex.: MBL + manose).',
+      'Complexo MAC (C1, C2 e C4) abre poros nucleares, enquanto C3b atua como citocina anti-inflamatória.',
+      'Fragmento C3b promove broncoconstrição anafilática, enquanto C5a bloqueia a diapedese neutrofílica.'
+    ],
+    ok: 1,
+    dicaErro: 'Diferencie o gatilho de cada uma das três vias do complemento (hidrólise espontânea, imunocomplexo ou carboidrato microbiano) e as funções de C3b versus C5a.',
+    explicacaoOpcoes: [
+      'Inverteu as vias: hidrólise espontânea de C3 pertence à via Alternativa, enquanto a Clássica depende tipicamente de complexos IgG/IgM ligados a C1 (e TLR4 não inicia o complemento).',
+      'Correta: identifica os gatilhos típicos das três vias (Alternativa = hidrólise de C3; Clássica = IgG/IgM + C1; Lectinas = lectinas como MBL ligando manose), gerando C3b, C3a/C5a e MAC.',
+      'O MAC é formado pelos componentes terminais C5b-C9 na membrana do patógeno, causando lise osmótica.',
+      'C3b é a principal opsonina (liga-se a CD35), e C5a é uma anafilatoxina quimiotática que ATRAI neutrófilos.'
+    ],
+    exp: 'As vias Alternativa (C3), Clássica (IgG/IgM + C1) e das Lectinas (MBL/ficolinas + açúcares) convergem para gerar C3b (opsonização), C3a/C5a (inflamação/quimiotaxia) e MAC C5b-C9 (lise osmótica).',
+    src: { pdf: 'inata', page: 21, ext: 'Imunidade Inata p. 21 e 23–26' }
+  },
+  {
+    id: 'o11', sim: 2, mat: 'Inata', tipo: 'vf',
+    q: 'Avalie as afirmativas sobre macrófagos residentes teciduais e cinética celular na inflamação aguda:',
+    afirmacoes: [
+      'Monócitos circulantes migram por diapedese para os tecidos e diferenciam-se em macrófagos recrutados, chegando horas após os neutrófilos.',
+      'Macrófagos morrem obrigatoriamente após uma única fagocitose sem jamais englobar neutrófilos apoptóticos.',
+      'Macrófagos residentes nos tecidos (muitos de origem embrionária) incluem células de Kupffer no fígado e macrófagos alveolares nos pulmões.',
+      'No sistema nervoso central, os macrófagos residentes são chamados de micróglia; no tecido conjuntivo, histiócitos; e no osso, osteoclastos.'
+    ],
+    opts: [
+      'Apenas I e II estão corretas.',
+      'Apenas II e III estão corretas.',
+      'Apenas I, III e IV estão corretas.',
+      'Todas as afirmativas estão corretas.'
+    ],
+    ok: 2,
+    dicaErro: 'Compare a capacidade de sobrevivência e limpeza tecidual do macrófago em relação ao neutrófilo após a chegada ao foco inflamatório.',
+    explicacaoOpcoes: [
+      'A afirmativa II é falsa, enquanto III e IV descrevem corretamente os macrófagos teciduais residentes.',
+      'A afirmativa II é incorreta e I e IV são verdadeiras.',
+      'Correta: I (monócitos recrutados após neutrófilos), III (Kupffer/alveolar, incluindo origem embrionária dos residentes) e IV (micróglia/histiócito/osteoclasto) estão exatas.',
+      'A afirmativa II invalida o conjunto porque macrófagos realizam fagocitose repetidamente e fagocitam neutrófilos apoptóticos.'
+    ],
+    exp: 'I, III e IV estão corretas (monócitos recrutados chegam após neutrófilos e residentes têm nomes específicos por órgão); a II erra porque macrófagos fagocitam repetidamente e removem neutrófilos apoptóticos.',
+    src: { pdf: 'inata', page: 15, ext: 'Imunidade Inata p. 14–15 + Tizard' }
+  },
+  {
+    id: 'o15', sim: 2, mat: 'Adaptativa', tipo: 'vf',
+    q: 'Analise as proposições sobre células Natural Killer (NK), linfócitos T CD8+ e nomenclatura do MHC veterinário:',
+    afirmacoes: [
+      'As células NK pertencem à imunidade adaptativa e expressam receptores TCR clonais e imunoglobulinas de superfície.',
+      'Quando um vírus reduz o MHC-I da célula infectada, a perda desse sinal inibitório junto a ligantes ativadores favorece a citotoxicidade pela NK.',
+      'O linfócito T CD8+ citotóxico libera perforinas e granzimas após reconhecer peptídeos intracelulares exibidos no MHC-I.',
+      'As siglas espécie-específicas do MHC são: DLA (bovinos), BoLA (cães), ELA (suínos), SLA (equinos) e RLA (aves).'
+    ],
+    opts: [
+      'Apenas I e IV estão corretas.',
+      'Apenas II e III estão corretas.',
+      'Apenas I, II e III estão corretas.',
+      'Apenas II, III e IV estão corretas.'
+    ],
+    ok: 1,
+    dicaErro: 'Avalie a origem inata versus adaptativa das células NK e traduza as iniciais em inglês das siglas do MHC veterinário.',
+    explicacaoOpcoes: [
+      'Tanto I (NK é inata, sem TCR/BCR) quanto IV (embaralhou as siglas das espécies) são falsas.',
+      'Correta: II (perda de MHC-I + ligantes ativadores favorecem ação da NK) e III (T CD8+ com perforinas/granzimas via MHC-I) são verdadeiras.',
+      'A afirmativa I é falsa porque células NK pertencem à imunidade inata e não possuem TCR nem BCR.',
+      'A afirmativa IV é falsa porque o correto é DLA (cães), RLA (coelhos), BoLA (bovinos), ELA (equinos) e SLA (suínos).'
+    ],
+    exp: 'II e III estão corretas; I erra ao classificar NK como adaptativa (sem TCR/BCR, NK é inata), e IV embaralha DLA (cães), RLA (coelhos), BoLA (bovinos), ELA (equinos) e SLA (suínos).',
+    src: { pdf: 'adapt', page: 8, ext: 'Adaptativa p. 3, 7–8 e 21' }
+  },
+  {
+    id: 'o16', sim: 2, mat: 'Adaptativa', tipo: 'mc',
+    q: 'Sobre a ativação coestimulada do linfócito B e as diferenças cinéticas entre resposta humoral primária e secundária, assinale a alternativa CORRETA:',
+    opts: [
+      'Na resposta primária, o pico sérico de anticorpos é mais alto e mais rápido que na secundária, predominando IgG desde o dia 1.',
+      'APC usa B7 para coestimular T auxiliar, que ativa B (plasmócito/memória); a resposta secundária é mais rápida e rica em IgG.',
+      'Linfócitos B ativados diferenciam-se apenas em neutrófilos de vida curta, sem gerar células B de memória.',
+      'A resposta secundária é mais lenta que a primária porque todas as células de memória retornam ao timo para nova seleção.'
+    ],
+    ok: 1,
+    dicaErro: 'Compare a primeira exposição (fase de latência maior, pico menor, IgM inicial) com a reexposição mediada por células de memória.',
+    explicacaoOpcoes: [
+      'Inverteu as duas curvas: a resposta primária é mais lenta, menor e inicialmente dominada por IgM; a secundária é rápida, alta e dominada por IgG.',
+      'Correta: descreve a coestimulação (B7 na APC + citocinas do T auxiliar → plasmócitos e memória) e o perfil rápido/elevado de IgG na secundária.',
+      'Linfócitos B diferenciam-se em plasmócitos secretores e células B de memória, nunca em neutrófilos.',
+      'A resposta secundária é muito mais rápida justamente porque células B de memória já existem nos órgãos secundários.'
+    ],
+    exp: 'A ativação ótima do B requer coestimulação T-dependente (B7 + citocinas), gerando plasmócitos e memória; na reexposição, a resposta secundária é rápida, intensa e dominada por IgG de alta afinidade.',
+    src: { pdf: 'adapt', page: 23 }
+  },
+  {
+    id: 'o21', sim: 2, mat: 'Anticorpos', tipo: 'mc',
+    q: 'Sobre os mecanismos efetores desencadeados pelos anticorpos, qual associação dupla está CORRETA?',
+    opts: [
+      'Neutralização: abre poros MAC no vírus; ADCC: plasmócito fagocita bactéria ligada à IgD.',
+      'Opsonização: IgA ativa via das lectinas; Neutralização: célula NK lisa enterócitos via IgE alérgica.',
+      'Opsonização: IgG liga FcγRI (CD64) e FcγRII (CD32); ADCC: NK lisa alvos com IgG.',
+      'ADCC: complemento C1q perfura o patógeno; Opsonização: IgM liga TCR de neutrófilos.'
+    ],
+    ok: 2,
+    dicaErro: 'Diferencie quem facilita a fagocitose via receptores Fcγ nos fagócitos de quem recruta células NK para lisar células infectadas.',
+    explicacaoOpcoes: [
+      'Neutralização apenas impede adesão/entrada viral ou ação de toxina (quem forma poros é o MAC); plasmócitos não fagocitam.',
+      'Via das lectinas depende de MBL/ficolinas (não IgA), e neutralização não envolve lise por células NK.',
+      'Correta: na opsonização, a porção Fc da IgG liga-se a receptores Fcγ (como FcγRI/CD64 e FcγRII/CD32) dos fagócitos; na ADCC, células NK lisam alvos cobertos por anticorpo.',
+      'C1q inicia a via clássica do complemento (não ADCC), e neutrófilos não possuem TCR.'
+    ],
+    exp: 'Anticorpos atuam por neutralização (bloqueio), opsonização (via receptores FcγRI/CD64 e FcγRII/CD32 em fagócitos), ADCC (lise por célula NK) e ativação da via clássica do complemento.',
+    src: { pdf: 'antic', page: 12, ext: 'Anticorpos p. 12–14' }
+  },
+  {
+    id: 'o22', sim: 2, mat: 'Anticorpos', tipo: 'caso', especie: 'Canina',
+    contexto: 'Um cão tratado parcialmente meses atrás retorna para reavaliação sorológica e hematológica de Ehrlichia canis. No momento, está clinicamente ativo, sem febre ou hemorragias, com plaquetas dentro da referência, porém apresenta título elevado de IgG anti-Ehrlichia.',
+    q: 'Com base nos perfis dos três estágios da Erliquiose Canina, qual é a interpretação clínica CORRETA?',
+    opts: [
+      'Estágio agudo inicial, que tipicamente cursa com plaquetopenia acentuada e IgG ainda ausente.',
+      'Estágio crônico terminal, caracterizado por aplasia medular grave e pancitopenia persistente.',
+      'Cicatriz vacinal de rotina contra cinomose, sem relação sorológica com Ehrlichia canis.',
+      'Quadro compatível com estágio subclínico (ou IgG residual pós-tratamento), exigindo PCR se suspeita.'
+    ],
+    ok: 3,
+    dicaErro: 'Considere tanto a aparência clínica saudável com plaquetas normais e IgG alta quanto o limite de uma sorologia IgG isolada após terapia prévia.',
+    explicacaoOpcoes: [
+      'No estágio agudo (semanas 1–3) há tendência à queda acentuada de plaquetas, sinais clínicos evidentes e IgG em ascensão inicial.',
+      'No estágio crônico ocorre nova queda grave das plaquetas (pancitopenia) e risco de morte, diferente do hemograma atual.',
+      'A IgG dosada é específica para Ehrlichia canis e não reflete imunidade contra cinomose.',
+      'Correta: o perfil (ausência de sinais + plaquetas recuperadas + IgG alta) é típico do estágio subclínico, embora IgG elevada isolada também possa persistir após depuração recente, exigindo PCR/acompanhamento.'
+    ],
+    exp: 'Na erliquiose canina, normalização plaquetária sem sinais e IgG alta são compatíveis com a fase subclínica (podendo também refletir anticorpos residuais pós-tratamento; PCR ajuda a confirmar persistência).',
+    src: { pdf: 'antic', page: 19 }
+  },
+  {
+    id: 'o23', sim: 2, mat: 'Anticorpos', tipo: 'topografia',
+    contexto: 'Ao interpretar a curva temporal diagnóstica clássica de uma infecção viral (comparando viremia detectável por PCR, curva de IgM e curva de IgG na primeira exposição e em uma reexposição posterior), o clínico precisa escolher o exame adequado a cada janela.',
+    q: 'Qual leitura descreve CORRETAMENTE a cinética dos marcadores ao longo da infecção primária e da reexposição?',
+    opts: [
+      'PCR positivo inicial; IgM dá pico agudo (~7–14 d); IgG sobe depois e explode na reexposição.',
+      'Na infecção aguda inicial, a IgG atinge pico máximo antes mesmo de o PCR detectar o agente viral.',
+      'A IgM permanece em títulos máximos pela vida toda após a cura, enquanto a IgG cai em 48 horas.',
+      'Uma dosagem única de IgG positiva confirma obrigatoriamente infecção viral aguda ativa no dia da coleta.'
     ],
     ok: 0,
-    exp: 'A alternativa A está correta: mesmo sem micróbios (PAMPs), células mortas ou lesionadas soltam DAMPs/alarminas que ativam as sentinelas e disparam inflamação + proteínas de fase aguda. Erro das outras: B) manose das lectinas vem de micróbios; C) BCR é de linfócito B (não plasmócito) e não há LPS; D) timo não produz IgE.'
+    dicaErro: 'Considere a ordem cronológica entre detecção molecular do agente (conforme amostra/coleta) e surgimento sequencial dos dois isótipos sorológicos.',
+    explicacaoOpcoes: [
+      'Correta: reproduz a cinética clássica (p. 17): PCR precoce (dependendo do agente/amostra) → pico transitório de IgM (~7–14 d) → elevação/persistência de IgG → resposta rápida e alta de IgG na reexposição.',
+      'A soroconversão demora dias; na fase aguda precoce o PCR detecta o patógeno antes da subida de IgG.',
+      'Inverteu o comportamento de IgM (transitória na fase aguda) e IgG (persistente como memória).',
+      'IgG isolada pode representar cicatriz sorológica de infecção antiga ou vacinação, exigindo correlação com clínica/PCR/pareamento.'
+    ],
+    exp: 'A cinética diagnóstica mostra PCR positivo na viremia inicial (conforme agente e momento da coleta), pico transitório de IgM na fase aguda e subida posterior e persistente de IgG (mais rápida/alta na reexposição).',
+    src: { pdf: 'antic', page: 17 }
+  },
+  {
+    id: 'o27', sim: 2, mat: 'Vacinação', tipo: 'vf',
+    q: 'Julgue as afirmativas sobre tecnologias vacinais na WSAVA 2024 e a substituição de CAV-1 por CAV-2:',
+    afirmacoes: [
+      'Vacinas vivas modificadas (VVM) são altamente imunogênicas, dispensam adjuvante e costumam induzir imunidade celular e humoral duradoura.',
+      'Vacinas inativadas são geralmente mais seguras em gestantes, porém costumam exigir adjuvantes e múltiplas doses para imunizar.',
+      'Vacinas com vetor Canarypox entregam genes de patógenos (como CDV ou FeLV) sem se replicar plenamente em mamíferos, dispensando adjuvante em gatos.',
+      'Vacinas modernas usam CAV-2 em vez de CAV-1 porque a CAV-1 causava edema corneano ("olho azul"), enquanto CAV-2 dá proteção cruzada segura.'
+    ],
+    opts: [
+      'Apenas I e III estão corretas.',
+      'Apenas II e IV estão corretas.',
+      'Apenas I, II e III estão corretas.',
+      'Todas as afirmativas estão corretas.'
+    ],
+    ok: 3,
+    dicaErro: 'Verifique com cuidado cada tecnologia vacinal (inclusive se existem exceções quanto a adjuvantes) e o motivo histórico da troca de CAV-1 para CAV-2.',
+    explicacaoOpcoes: [
+      'Tanto II (inativadas geralmente exigem adjuvantes/múltiplas doses) quanto IV (CAV-2 vs CAV-1) também estão corretas.',
+      'I (VVM) e III (Canarypox) também estão corretas conforme a página 7 e Tabela 2 (p. 18 e 20).',
+      'A afirmativa IV também é verdadeira: na p. 30 a WSAVA explica exatamente que CAV-2 protege de forma cruzada contra CAV-1 sem causar "olhos azuis".',
+      'Todas as quatro afirmações estão corretas (p. 7, 17, 20 e 30), inclusive preservando que inativadas geralmente (nem todas, há opções felinas sem adjuvante) usam adjuvante.'
+    ],
+    exp: 'Todas estão corretas: VVM são potentes sem adjuvante; inativadas geralmente exigem adjuvante/doses múltiplas; Canarypox é vetor seguro sem adjuvante; e CAV-2 protege contra CAV-1 evitando "olho azul".',
+    src: { pdf: 'wsava', page: 7, ext: 'WSAVA 2024 p. 7, 17, 20 e 30' }
+  },
+  {
+    id: 'o28', sim: 2, mat: 'Vacinação', tipo: 'caso', especie: 'Canina (Abrigo)',
+    contexto: 'Você assume a responsabilidade técnica de um abrigo municipal com alta rotatividade de cães de rua e ninhadas de filhotes a partir de 4 semanas de idade. Um auxiliar sugere esperar 14 dias de quarentena antes de vacinar e diluir a vacina intranasal para injetá-la por via subcutânea nos cães agitados.',
+    q: 'Segundo as diretrizes de abrigo da WSAVA 2024, qual é a conduta CORRETA?',
+    opts: [
+      'Aguardar 14 dias de quarentena sem vacinação para evitar interferência de estresse ambiental.',
+      'Vacinar na admissão com VVM (4 sem a 5 meses) + intranasal respiratória, proibindo via SC.',
+      'Aplicar metade da dose em cada filhote e administrar Bordetella intranasal por via subcutânea.',
+      'Utilizar exclusivamente vacinas inativadas na entrada do abrigo por gerarem proteção em 24 horas.'
+    ],
+    ok: 1,
+    dicaErro: 'Avalie o risco imediato de surto na admissão em abrigos e a segurança de via das vacinas vivas de mucosa respiratória.',
+    explicacaoOpcoes: [
+      'Aguardar 14 dias em abrigo expõe animais suscetíveis a surtos graves de cinomose, parvovirose e complexo respiratório.',
+      'Correta: WSAVA Tab. 3 (p. 22–23) recomenda VVM imediata na admissão (a partir de 1 mês/4 sem a cada 2–3 sem até 5 meses) + Bordetella/CPiV intranasal (nunca parenteral, p. 29).',
+      'Nunca se reduz a dose vacinal e injetar Bordetella viva intranasal SC causa reação local grave, hepatopatia e óbito.',
+      'Vacinas inativadas demoram mais e exigem duas doses para induzir proteção, sendo inferiores às VVM/intranasais em abrigos.'
+    ],
+    exp: 'Em abrigos (WSAVA 2024), aplica-se VVM imediatamente na admissão (filhotes desde 4 sem a cada 2–3 sem até 5 meses) e vacina respiratória intranasal (desde 3 sem), jamais injetando a intranasal por via SC.',
+    src: { pdf: 'wsava', page: 22, ext: 'WSAVA 2024 Tab. 3 (p. 22–23) e p. 29' }
+  },
+  {
+    id: 'o29', sim: 2, mat: 'Vacinação', tipo: 'caso', especie: 'Felina',
+    contexto: 'Na rotina felina de uma clínica, um refrigerador antigo congelou na prateleira superior a -2 °C os frascos ali guardados. Além disso, uma gata vacinada há 4 meses no espaço interescapular retornou com massa firme de 1,8 cm que persistiu desde a aplicação.',
+    q: 'Qual conjunto de decisões técnicas atende rigorosamente às diretrizes WSAVA 2024?',
+    opts: [
+      'Usar as vacinas descongeladas lentamente e aguardar a massa atingir 3 cm antes de biopsiar.',
+      'Conservar entre -2 °C e 2 °C e realizar excisão simples imediata sem biópsia prévia.',
+      'Descartar lotes congelados (manter 2–8 °C), evitar escápula e fazer biópsia incisional.',
+      'Reconstituir as vacinas do dia pela manhã e aplicar sempre na escápula indolor.'
+    ],
+    ok: 2,
+    dicaErro: 'Considere os limites térmicos da cadeia fria (sem congelamento) e os critérios de persistência e modalidade diagnóstica da Regra 3-2-1.',
+    explicacaoOpcoes: [
+      'Vacinas que congelaram perdem potência e segurança (devem ser descartadas), e a massa que persistiu aos 4 meses já atende ao critério de 3 meses da Regra 3-2-1.',
+      'Congelar (-2 °C) inutiliza vacinas e a biópsia deve ser incisional (pois excisão curativa de SSIF precisa ser radical após diagnóstico).',
+      'Correta: cadeia fria deve ficar entre 2–8 °C sem congelar; nunca aplicar SC interescapular em gatos; e massa persistente aos 4 meses (>=3 meses) exige biópsia incisional (não excisional) para investigar SSIF.',
+      'Reconstituir vacinas em lote faz perder potência (especialmente CDV) e a região interescapular é contraindicada em gatos.'
+    ],
+    exp: 'Lotes que congelaram devem ser descartados (manter 2–8 °C, p. 24 e 27); em gatos, evita-se a região interescapular e aplica-se a Regra 3-2-1 (presente aos 3 meses, >2 cm ou crescendo após 1 mês → biópsia incisional, p. 25).',
+    src: { pdf: 'wsava', page: 25, ext: 'WSAVA 2024 p. 24–25 e 27' }
   },
 
-  // ==================== ADAPTATIVA (6: 2 sim1, 2 sim2, 2 sim0) ====================
+  // =========================================================================
+  // SIMULADO 3 (12 questões: 4 mc, 3 vf, 3 caso, 2 topografia)
+  // =========================================================================
   {
-    id: 'o13', sim: 1, mat: 'Adaptativa',
-    q: 'Sobre o reconhecimento antigênico e as classes do Complexo Principal de Histocompatibilidade (MHC), assinale a alternativa CORRETA:',
+    id: 'o6', sim: 3, mat: 'Componentes', tipo: 'caso', especie: 'Canina',
+    contexto: 'Um cão submetido a cirurgia extensa na região inguinal desenvolve fibrose cicatricial que obstrui os vasos linfáticos aferentes do membro pélvico direito, evoluindo com edema acentuado do membro e menor drenagem de células dendríticas daquela região.',
+    q: 'Qual par de funções fisiológicas do sistema linfático explica diretamente esse quadro clínico-imunológico?',
     opts: [
-      'Linfócitos B precisam que o antígeno seja quebrado e apresentado no MHC-I, enquanto linfócitos T reconhecem antígenos inteiros diretamente.',
-      'MHC-I é expresso em todas as células nucleadas e apresenta antígenos intracelulares para T CD8+; MHC-II é expresso em APCs e apresenta antígenos extracelulares para T CD4+; MHC-III codifica moléculas como C4, C2, Fator B e TNF-α.',
-      'MHC-II fica presente em todas as hemácias anucleadas de mamíferos para ativar células NK.',
-      'O marcador CD3+ está presente exclusivamente nos linfócitos B produtores de anticorpos e nos macrófagos.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B está certíssima sobre MHC-I (nucleadas/intracelular → CD8+), MHC-II (APCs/extracelular → CD4+) e MHC-III (C4, C2, Fator B, TNF-α). Erro das outras: A) inverteu T e B (B reconhece direto; T precisa de APC+MHC); C) hemácias de mamíferos não têm núcleo nem MHC-II; D) CD3+ é o marcador universal dos linfócitos T.'
-  },
-  {
-    id: 'o14', sim: 1, mat: 'Adaptativa',
-    q: 'Quanto à diferenciação dos linfócitos T CD4+ auxiliares e suas citocinas características, qual associação está CORRETA?',
-    opts: [
-      'Th1 (IFN-γ): defesa contra patógenos intracelulares e ativação de macrófagos; Th2 (IL-4/5/13): helmintos, IgE e alergia; Th17 (IL-17/22): recruta neutrófilos contra bactérias extracelulares e fungos; Treg (IL-10): autotolerância.',
-      'Th1 (IL-4/5/13): alergias; Th2 (IFN-γ): fungos e neutrófilos; Th17 (IL-10): imunossupressão; Treg (IL-17): lise viral.',
-      'Th1 e Th2 atuam exclusivamente matando células tumorais sem MHC-I por meio de perforinas.',
-      'Treg produz IFN-γ em grande quantidade para estimular mastócitos contra vermes intestinais.'
+      'Drenagem de líquido intersticial excedente e condução de antígenos aos linfonodos regionais.',
+      'Reabsorção venosa de proteínas plasmáticas e filtração de hemácias velhas nos capilares linfáticos.',
+      'Recirculação arterial de linfócitos virgens e produção medular direta de anticorpos IgG.',
+      'Transporte exclusivo de plaquetas esplênicas e absorção gástrica de aminoácidos essenciais.'
     ],
     ok: 0,
-    exp: 'A alternativa A resume perfeitamente os 4 perfis de T CD4+ (Th1, Th2, Th17 e Treg). Erro das outras: B) trocou todas as citocinas e funções; C) quem mata células sem MHC-I é a célula NK (e com MHC-I viral é o T CD8+); D) Treg produz IL-10 para frear a resposta (autotolerância), não IFN-γ para mastócitos.'
+    dicaErro: 'Relacione o acúmulo de fluido intersticial (linfedema) ao papel anatômico dos vasos aferentes até o órgão secundário regional.',
+    explicacaoOpcoes: [
+      'Correta: vasos linfáticos drenam o excesso de fluido intersticial (prevenindo edema) e transportam antígenos/células dendríticas até os linfonodos regionais.',
+      'Hemácias senescentes são removidas pelo baço (hemocaterese na polpa vermelha), não por capilares linfáticos periféricos.',
+      'Anticorpos IgG sistêmicos são secretados por plasmócitos na medula/órgãos secundários, não pelos vasos linfáticos.',
+      'A linfa drena líquido intersticial, transporta lipídios intestinais e células imunes, sem transportar plaquetas esplênicas.'
+    ],
+    exp: 'A obstrução linfática impede a drenagem do líquido intersticial (gerando linfedema) e reduz o transporte de antígenos e células sentinelas até os linfonodos regionais.',
+    src: { pdf: 'comp', page: 6, ext: 'Componentes p. 6 e 19' }
   },
   {
-    id: 'o15', sim: 2, mat: 'Adaptativa',
-    q: 'Sobre as células NK (Natural Killer), o linfócito T CD8+ citotóxico e as siglas de MHC por espécie, assinale a alternativa CORRETA:',
+    id: 'o31', sim: 3, mat: 'Componentes', tipo: 'vf',
+    q: 'Avalie as afirmativas sobre seleção tímica dos linfócitos T e evolução etária dos órgãos linfoides primários:',
+    afirmacoes: [
+      'No córtex do timo ocorre a seleção positiva, na qual sobrevivem timócitos capazes de reconhecer o MHC próprio sem afinidade excessiva.',
+      'Na junção corticomedular e na medula (ou mesmo no córtex para antígenos ubíquos) ocorre seleção negativa contra peptídeo próprio–MHC, gerando deleção clonal ou Treg.',
+      'Em mamíferos adultos, após a involução do timo, a Bursa de Fabricius assume a maturação contínua de linfócitos B na pelve.',
+      'Com o envelhecimento, o timo e a Bursa de Fabricius (nas aves) diminuem de tamanho e são parcialmente substituídos por tecido adiposo.'
+    ],
     opts: [
-      'As células NK correspondem a 5–10% dos linfócitos circulantes, checam a presença normal de MHC-I e destroem células que perderam o MHC-I; as siglas do MHC são DLA (cães), RLA (coelhos), BoLA (bovinos), ELA (equinos) e SLA (suínos).',
-      'As células NK correspondem a 70% dos linfócitos e só matam células que expressam altíssimo MHC-II.',
-      'O linfócito T CD8+ citotóxico atua exclusivamente secretando IgM no plasma após reconhecer MHC-II.',
-      'A sigla do MHC de cães é BoLA e a de equinos é RLA.'
+      'Apenas I, II e IV estão corretas.',
+      'Apenas II e III estão corretas.',
+      'Apenas I e III estão corretas.',
+      'Todas as afirmativas estão corretas.'
     ],
     ok: 0,
-    exp: 'A alternativa A acerta a proporção e o mecanismo de "ausência do próprio" (missing-self / perda de MHC-I) das NKs, além das 5 siglas de MHC por espécie. Erro das outras: B) NKs são 5–10% e monitoram MHC-I (inibem com MHC-I normal); C) T CD8+ lisa células infectadas/cancerosas via MHC-I, nunca secreta anticorpos; D) trocou DLA (cães), BoLA (bovinos), ELA (equinos) e RLA (coelhos).'
-  },
-  {
-    id: 'o16', sim: 2, mat: 'Adaptativa',
-    q: 'Compare a ativação do Linfócito B (papel de B7/citocinas) e a dinâmica entre resposta humoral primária e secundária:',
-    opts: [
-      'Na resposta primária, o pico de anticorpos é mais alto que na secundária e predomina IgG desde o primeiro dia.',
-      'A APC usa B7 para coestimular o T auxiliar, que fornece sinais e citocinas ao B (virando plasmócito ou B de memória); na resposta primária IgM supera IgG inicialmente, e na secundária há pico maior, mais rápido e de IgG de maior afinidade.',
-      'Células B ativadas não formam células de memória, apenas neutrófilos de vida curta.',
-      'A resposta secundária é mais lenta que a primária porque as células de memória precisam passar novamente pelo timo.'
+    dicaErro: 'Avalie qual classe animal realmente possui Bursa de Fabricius e confira o destino fisiológico dos órgãos primários no envelhecimento.',
+    explicacaoOpcoes: [
+      'Correta: I (seleção positiva cortical), II (seleção negativa contra peptídeo próprio–MHC com apoptose/Treg) e IV (involução etária de timo e Bursa aviária) estão exatas.',
+      'A afirmativa III é incorreta e I e IV são verdadeiras.',
+      'A afirmativa III é falsa porque mamíferos não possuem Bursa de Fabricius (exclusiva de aves); além disso, II e IV são verdadeiras.',
+      'A afirmativa III invalida o conjunto ao atribuir Bursa de Fabricius a mamíferos.'
     ],
-    ok: 1,
-    exp: 'A alternativa B está correta: descreve a coestimulação (B7 na APC para ativar T auxiliar → ajuda ao B → plasmócito + memória) e a curva clássica (primária lenta com IgM > IgG no início vs secundária rápida, alta e com IgG de alta afinidade). Erro das outras: A e D inverteram primária e secundária; C) B forma plasmócito e B de memória, não neutrófilo.'
+    exp: 'I, II e IV estão corretas (seleção positiva/negativa no timo contra peptídeo próprio–MHC, com geração de Treg e involução etária); III erra porque a Bursa de Fabricius é exclusiva das aves.',
+    src: { pdf: 'comp', page: 13, ext: 'Componentes p. 13–14 + Tizard/Abbas' }
   },
   {
-    id: 'o17', sim: 0, mat: 'Adaptativa',
-    q: 'Um cão desenvolve uma doença autoimune em que seus linfócitos passam a atacar células próprias da tireoide. A falha de qual subtipo de linfócito T CD4+ e de qual citocina reguladora está diretamente ligada à perda de autotolerância?',
+    id: 'o12', sim: 3, mat: 'Inata', tipo: 'caso', especie: 'Canina',
+    contexto: 'Um cão sofre uma queimadura térmica estéril (sem contaminação bacteriana) no dorso. Após algumas horas, desenvolve edema e rubor intensos, infiltrado neutrofílico local e elevação hepática de proteína C reativa (PCR) no soro.',
+    q: 'Qual mecanismo da imunidade inata explica o disparo da inflamação mesmo na ausência de microrganismos?',
     opts: [
-      'Linfócito Treg e citocina IL-10.',
-      'Linfócito Th17 e citocina IL-17.',
-      'Linfócito Th2 e citocina IL-5.',
-      'Linfócito T CD8+ e perforinas.'
+      'Ativação da via das lectinas pela manose normalmente exposta na superfície de queratinócitos intactos.',
+      'Reconhecimento de peptídeos próprios por TCR de linfócitos T CD8+ citotóxicos na epiderme superficial.',
+      'Ativação imediata da via clássica por complexos de IgE e complemento na derme reticular.',
+      'Liberação de DAMPs (alarminas) por células lesionadas, ativando PRRs e IL-1, IL-6 e TNF-α.'
     ],
-    ok: 0,
-    exp: 'A alternativa A está correta: as células T reguladoras (Treg) liberam IL-10 (e TGF-β) para frear linfócitos autorreativos e manter a autotolerância. Erro das outras: Th17 promove inflamação neutrofílica; Th2 promove alergia/anti-helmintos; T CD8+ é citotóxico e não regulador.'
-  },
-  {
-    id: 'o18', sim: 0, mat: 'Adaptativa',
-    q: 'Em uma infecção viral intracelular em um equino, qual combinação de molécula apresentadora e célula efetora adaptativa destrói diretamente as células respiratórias infectadas?',
-    opts: [
-      'ELA Classe I (MHC-I de equino) apresentando peptídeo viral ao linfócito T CD8+ citotóxico.',
-      'ELA Classe II apresentando LPS bacteriano ao linfócito B.',
-      'MHC Classe III apresentando dsRNA diretamente à célula NK.',
-      'SLA Classe I ativando exclusivamente linfócitos Th2 produtores de IgE.'
+    ok: 3,
+    dicaErro: 'Diferencie moléculas endógenas liberadas por necrose/estresse tecidual das vias adaptativas mediadas por anticorpos ou TCR.',
+    explicacaoOpcoes: [
+      'A via das lectinas reconhece resíduos de manose característicos de microrganismos, não de células saudáveis intactas.',
+      'A resposta inflamatória hiperaguda de uma queimadura estéril é iniciada pela imunidade inata, não por ativação clonal de T CD8+.',
+      'A IgE não ativa eficazmente a via clássica do complemento e participa de hipersensibilidade Tipo I alérgica.',
+      'Correta: células danificadas liberam DAMPs/alarminas que ativam PRRs das sentinelas, liberando IL-1, IL-6 e TNF-α (inflamação + PCR hepática).'
     ],
-    ok: 0,
-    exp: 'A alternativa A está correta: vírus intracelular é processado e exibido no MHC Classe I do cavalo (ELA-I) na superfície da célula respiratória para ser destruída pelo T CD8+. Erro das outras: B) LPS não é viral e MHC-II é para CD4+; C) MHC-III não apresenta antígenos; D) SLA é de suíno e MHC-I não ativa Th2.'
-  },
-
-  // ==================== ANTICORPOS (6: 2 sim1, 3 sim2, 1 sim0) ====================
-  {
-    id: 'o19', sim: 1, mat: 'Anticorpos',
-    q: 'Sobre a definição de anticorpos e a ordem correta de concentração sérica dos 5 isótipos, assinale a alternativa CORRETA:',
-    opts: [
-      'Anticorpos são carboidratos produzidos por macrófagos; ordem no soro: IgE > IgA > IgM > IgG > IgD.',
-      'Anticorpos são glicoproteínas (formas solúveis do BCR) secretadas por plasmócitos; ordem decrescente no soro: IgG > IgM > IgA > IgD / IgE.',
-      'Anticorpos são receptores exclusivos do linfócito T; ordem no soro: IgM > IgA > IgG > IgE > IgD.',
-      'Anticorpos são proteínas do sistema complemento produzidas pelo fígado; ordem no soro: IgA > IgG > IgD > IgM > IgE.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B está correta: anticorpos são glicoproteínas derivadas do BCR secretadas por plasmócitos, e no sangue a ordem é IgG > IgM > IgA > IgD / IgE. Erro das outras: A) não são carboidratos nem feitos por macrófagos; C) T usa TCR; D) fígado faz proteínas do complemento e fase aguda, não imunoglobulinas.'
+    exp: 'Mesmo sem infecção, o dano tecidual libera DAMPs (alarminas), ativando células sentinelas via PRRs para produzir citocinas inflamatórias (IL-1, IL-6, TNF-α) e proteínas de fase aguda.',
+    src: { pdf: 'inata', page: 3, ext: 'Imunidade Inata p. 3, 6 e 18' }
   },
   {
-    id: 'o20', sim: 1, mat: 'Anticorpos',
-    q: 'Compare as características estruturais e funcionais de IgM, IgG, IgA, IgE e IgD e assinale a alternativa CORRETA:',
+    id: 'o32', sim: 3, mat: 'Inata', tipo: 'mc',
+    q: 'Sobre os componentes enzimáticos e funções homeostáticas do sistema complemento nos mamíferos, assinale a alternativa CORRETA:',
     opts: [
-      'IgM é um monômero de fase crônica; IgG é um pentâmero exclusivo de mucosas.',
-      'IgA é um dímero (com cadeia J e componente secretor) predominante nas mucosas/saliva/leite/intestino; IgM é um pentâmero (com cadeia J) típico de fase aguda e forte ativador do complemento; IgG é um monômero de fase crônica/memória e opsonização; IgE atua em alergias/helmintos; IgD é BCR de B maduros.',
-      'IgE é o anticorpo mais abundante do soro e atravessa a placenta para proteger fetos contra bactérias.',
-      'IgD possui componente secretor para resistir às enzimas digestivas do intestino.'
-    ],
-    ok: 1,
-    exp: 'A alternativa B acerta todos os 5 isótipos com precisão (IgA dímero + componente secretor, IgM pentâmero + cadeia J, IgG monômero, IgE Th2/mastócitos/helmintos, IgD BCR). Erro das outras: A) inverteu IgM com IgG e mucosas; C) IgE circula em traços e não é o mais abundante; D) quem tem componente secretor é a IgA.'
-  },
-  {
-    id: 'o21', sim: 2, mat: 'Anticorpos',
-    q: 'Sobre as funções efetoras dos anticorpos, qual associação entre mecanismo e molécula/célula está CORRETA?',
-    opts: [
-      'Opsonização: anticorpos ligam-se ao alvo e sua porção Fc encaixa em receptores como FcγRI nos fagócitos; ADCC: célula NK reconhece células cobertas por anticorpos e as lisa.',
-      'Neutralização: o macrófago forma poros MAC na membrana do vírus sem precisar de proteínas do complemento.',
-      'ADCC: plasmócitos fagocitam bactérias opsonizadas por IgD usando receptores CD35.',
-      'Ativação do complemento: a IgA secretora dispara sempre a via clássica nas mucosas causando intensa destruição tecidual.'
+      'Na via Alternativa, C3(H2O)Bb inicia em fase fluida e C3bBb atua como convertase na superfície.',
+      'Na via das Lectinas, anticorpos IgM ativam o complexo C1qrs independentemente de açúcares da parede fúngica.',
+      'Em animais saudáveis sem infecção, todas as 30 proteínas do complemento circulam continuamente na forma lítica ativa.',
+      'O sistema complemento limita-se à lise de bactérias, sem participar da remoção de imunocomplexos nem do reparo tecidual.'
     ],
     ok: 0,
-    exp: 'A alternativa A descreve corretamente a opsonização (via FcγRI em macrófagos/neutrófilos) e a ADCC (morte pela célula NK mediada por anticorpo). Erro das outras: B) neutralização apenas bloqueia ligação/toxina, e quem faz MAC é o complemento; C) plasmócitos não fagocitam; D) IgA age de modo não inflamatório (exclusão imune), quem ativa bem a via clássica são IgM e IgG.'
+    dicaErro: 'Distinga a convertase inicial solúvel da via alternativa daquela ancorada na membrana microbiana, e considere o estado basal em animais saudáveis.',
+    explicacaoOpcoes: [
+      'Correta: na via Alternativa, a hidrólise espontânea de C3 forma a convertase inicial em fase fluida C3(H2O)Bb; na superfície microbiana, C3b + Fator B (clivado por D) forma C3bBb.',
+      'A via das Lectinas é ativada pela ligação de lectinas (como MBL) a açúcares microbianos; quem depende de IgM/IgG + C1 é a via Clássica.',
+      'As cerca de 30 proteínas do complemento circulam de forma inativa em animais saudáveis (p. 20 e 22).',
+      'Além da defesa, o complemento remove imunocomplexos, remove células danificadas e auxilia a regeneração tecidual (p. 22).'
+    ],
+    exp: 'Na via Alternativa, C3 hidrolisada forma C3(H2O)Bb em fase fluida e C3bBb na superfície microbiana; além de lise/opsonização, o complemento remove imunocomplexos e auxilia o reparo.',
+    src: { pdf: 'inata', page: 23, ext: 'Imunidade Inata p. 20, 22 e 23' }
   },
   {
-    id: 'o22', sim: 2, mat: 'Anticorpos',
-    q: 'Um cão é avaliado para Erliquiose Canina (Ehrlichia canis). No exame atual ele está clinicamente normal, com contagem de plaquetas recuperada/normal, porém apresenta título de IgG bem alto. Em qual estágio ele provavelmente se encontra?',
+    id: 'o17', sim: 3, mat: 'Adaptativa', tipo: 'mc',
+    q: 'Um cão desenvolve doença autoimune com destruição de folículos tireoidianos por linfócitos autorreativos. A falha de qual população de T CD4+ e de qual citocina está diretamente associada à perda da autotolerância periférica?',
     opts: [
-      'Estágio agudo, caracterizado por queda acentuada de plaquetas e IgG ainda ausente.',
-      'Estágio subclínico, no qual as plaquetas sobem/normalizam, mas o agente persiste e a IgG está elevada.',
-      'Estágio crônico terminal, sempre acompanhado de aplasia medular e plaquetopenia severa.',
-      'Animal totalmente livre de exposição prévia, pois IgG alta indica apenas vacinação contra cinomose.'
+      'Linfócitos Th17 e citocina pró-inflamatória IL-17.',
+      'Linfócitos Treg e citocina supressora IL-10.',
+      'Linfócitos Th2 e citocina eosinofílica IL-5.',
+      'Linfócitos T CD8+ e enzima lítica granzima B.'
     ],
     ok: 1,
-    exp: 'A alternativa B está correta: na Erliquiose Canina, o estágio agudo tem queda de plaquetas + início de IgG; o subclínico tem plaquetas subindo/normais + IgG alta (parece saudável, mas segue infectado); e o crônico traz nova queda grave de plaquetas + IgG alta. Erro das outras: A e C descrevem agudo e crônico; D) IgG específica contra Ehrlichia indica contato com Ehrlichia, não cinomose.'
+    dicaErro: 'Entre os quatro subtipos de T CD4+, apenas um atua freando respostas exageradas e mantendo a autotolerância imunológica.',
+    explicacaoOpcoes: [
+      'Th17 (IL-17/IL-22) promove recrutamento neutrofílico e inflamação, agravando processos inflamatórios em vez de contê-los.',
+      'Correta: células T reguladoras (Treg, FoxP3+) secretam IL-10 e TGF-β para suprimir linfócitos autorreativos e preservar a autotolerância.',
+      'Th2 (IL-5) recruta eosinófilos contra helmintos e participa de reações alérgicas.',
+      'T CD8+ atua na citotoxicidade celular via granzimas/perforinas, não na supressão regulatória.'
+    ],
+    exp: 'As células Treg (CD4+ reguladoras) produzem IL-10 e TGF-β para suprimir respostas inflamatórias e manter a autotolerância, prevenindo autoimunidade.',
+    src: { pdf: 'adapt', page: 20, ext: 'Adaptativa p. 15–20 + Tizard' }
   },
   {
-    id: 'o23', sim: 2, mat: 'Anticorpos',
-    q: 'Como devem ser interpretados os resultados de PCR, IgM e IgG durante a evolução temporal de uma infecção viral aguda seguida de recuperação?',
+    id: 'o18', sim: 3, mat: 'Adaptativa', tipo: 'topografia', especie: 'Equina',
+    contexto: 'Um equino adulto apresenta infecção viral aguda nas células epiteliais da mucosa traqueal. O vírus replica-se no citoplasma dessas células epiteliais (células somáticas nucleadas), gerando peptídeos endógenos que são processados e exibidos na membrana plasmática para reconhecimento específico.',
+    q: 'Qual combinação de molécula apresentadora espécie-específica e mecanismo efetor elimina diretamente a célula epitelial infectada?',
     opts: [
-      'Na fase aguda inicial a IgG já está no pico máximo antes mesmo de o PCR detectar o vírus.',
-      'No início há alta carga viral (PCR positivo), seguida pela elevação de IgM (fase aguda); posteriormente a IgM cai e a IgG sobe e permanece como marcador de fase crônica ou memória.',
-      'A IgM permanece em títulos máximos por toda a vida após a cura, enquanto a IgG desaparece em 48 horas.',
-      'Um resultado isolado de IgG positiva confirma obrigatoriamente que o vírus está replicando em fase aguda no dia da coleta.'
+      'ELA Classe II exibindo LPS bacteriano ao linfócito B para produção imediata de IgD solúvel na mucosa.',
+      'MHC Classe III exibindo dsRNA viral diretamente à célula NK para desencadear fagocitose epitelial.',
+      'SLA Classe I exibindo peptídeo viral ao linfócito Th2 para indução rápida de histamina e eosinófilos.',
+      'ELA Classe I exibindo peptídeo viral ao T CD8+ citotóxico (via perforinas e granzimas).'
+    ],
+    ok: 3,
+    dicaErro: 'Verifique a sigla do MHC para equinos (Equine), lembre qual classe de MHC existe em células epiteliais nucleadas e qual linfócito T lê essa classe.',
+    explicacaoOpcoes: [
+      'Epitélio respiratório não é APC profissional (não usa MHC-II normalmente), vírus não possui LPS e IgD não é secretada para lise.',
+      'MHC-III codifica proteínas solúveis (C4, C2, Fator B, TNF-α), não apresenta antígenos, e NK não realiza fagocitose.',
+      'SLA é a sigla do MHC de suínos (Swine), não de equinos, e MHC-I não ativa Th2.',
+      'Correta: equinos possuem MHC denominado ELA; células epiteliais nucleadas usam ELA Classe I para apresentar antígenos virais intracelulares ao T CD8+ (perforinas/granzimas).'
+    ],
+    exp: 'Nas células epiteliais nucleadas do equino, peptídeos virais intracelulares são apresentados via ELA Classe I aos linfócitos T CD8+ citotóxicos, que induzem apoptose por perforinas e granzimas.',
+    src: { pdf: 'adapt', page: 3, ext: 'Adaptativa p. 3–5 e 21' }
+  },
+  {
+    id: 'o33', sim: 3, mat: 'Adaptativa', tipo: 'vf',
+    q: 'Sobre as reações de hipersensibilidade (Gell & Coombs) e suas manifestações clássicas na Medicina Veterinária, julgue as afirmativas:',
+    afirmacoes: [
+      'Na hipersensibilidade Tipo I (mediada por IgE), o principal órgão de choque no cão envolve fígado/TGI, e no gato envolve pulmão e TGI.',
+      'Na hipersensibilidade Tipo IV (tardia), como no teste da tuberculina (PPD) em bovinos, a reação ocorre em 15 minutos via mastócitos.',
+      'Na hipersensibilidade Tipo II (citotóxica, IgG/IgM), incluem-se a Isoeritrólise Neonatal em potros/gatinhos e a AHIM.',
+      'Na hipersensibilidade Tipo III (imunocomplexos), ocorre o "olho azul" da Hepatite Infecciosa Canina (CAV-1), além de glomerulonefrite.'
+    ],
+    opts: [
+      'Apenas I e II estão corretas.',
+      'Apenas II e IV estão corretas.',
+      'Apenas I, III e IV estão corretas.',
+      'Todas as afirmativas estão corretas.'
+    ],
+    ok: 2,
+    dicaErro: 'Compare o tempo de manifestação e os mediadores celulares da hipersensibilidade tardia em relação às reações anafiláticas imediatas.',
+    explicacaoOpcoes: [
+      'A afirmativa II descreve Tipo I (imediata em minutos por IgE/mastócitos), não Tipo IV.',
+      'A afirmativa II é falsa e I e III são verdadeiras.',
+      'Correta: I (órgãos de choque na Tipo I), III (Isoeritrólise Neonatal e AHIM na Tipo II) e IV ("olho azul"/glomerulonefrite na Tipo III) estão exatas.',
+      'A afirmativa II erra ao atribuir o teste da tuberculina (Tipo IV, celular, 24–72 h, sem anticorpos) à degranulação mastocitária em 15 minutos.'
+    ],
+    exp: 'Tipos I (IgE; fígado/TGI no cão e pulmão/TGI no gato), II (IgG/IgM; IN e AHIM) e III (imunocomplexos; olho azul/glomerulonefrite) estão corretos; Tipo IV (PPD) é celular (24–72 h).',
+    src: { pdf: 'wsava', page: 32, ext: 'Tizard, 9ª ed. (Hipersensibilidades I–IV)' }
+  },
+  {
+    id: 'o24', sim: 3, mat: 'Anticorpos', tipo: 'mc',
+    q: 'Após se recuperar de uma enterite viral aguda, um cão passa a produzir localmente anticorpos que impedem nova adesão do vírus às células epiteliais do intestino sem desencadear inflamação local. Qual mecanismo e estrutura correspondem a essa proteção?',
+    opts: [
+      'IgG1 monomérica transudada do soro para o lúmen intestinal ativando fortemente o MAC C5b-C9.',
+      'IgA dimérica da lâmina própria (via TGF-β/BAFF), ligada a cadeia J e componente secretor.',
+      'IgM pentamérica ligada a receptor Fcε de eosinófilos subepiteliais promovendo degranulação.',
+      'IgD de membrana secretada na bile para opsonizar o capsídeo viral via receptor CR1.'
     ],
     ok: 1,
-    exp: 'A alternativa B retrata exatamente a curva diagnóstica: PCR detecta o agente precocemente → IgM marca a resposta aguda e depois declina → IgG sobe depois e permanece na fase crônica ou memória. Erro das outras: A e C inverteram as curvas de PCR/IgM/IgG; D) IgG isolada pode ser apenas memória ou vacina.'
-  },
-  {
-    id: 'o24', sim: 0, mat: 'Anticorpos',
-    q: 'Um cão infectado por parvovírus desenvolve diarreia severa e desidratação, mas sobrevive. Meses depois, qual classe de imunoglobulina secretada pelas células da lâmina própria intestinal ajuda a barrar uma nova reinfecção logo na mucosa do intestino?',
-    opts: [
-      'IgA secretora dimérica (com cadeia J e componente secretor), por neutralização sem inflamar a mucosa.',
-      'IgD pentamérica secretada pelo baço diretamente na luz intestinal.',
-      'IgE ligada a osteoclastos na submucosa.',
-      'Apenas proteínas do MHC Classe III secretadas na bile.'
+    dicaErro: 'Identifique o isótipo especializado em mucosas, seu formato estrutural polimérico e sua peça protetora contra proteases digestivas.',
+    explicacaoOpcoes: [
+      'IgG1 sistêmica e ativação do MAC promovem inflamação; na mucosa intestinal predomina exclusão imune não inflamatória.',
+      'Correta: nas mucosas, TGF-β/BAFF/APRIL induzem troca para IgA, que é secretada como dímero (com cadeia J e componente secretor) realizando exclusão imune sem inflamar.',
+      'IgM ativa complemento (inflamatório), e o receptor Fcε liga IgE (não IgM).',
+      'IgD é BCR de membrana e não é secretada na bile para opsonizar via CR1.'
     ],
-    ok: 0,
-    exp: 'A alternativa A está correta: a IgA dimérica recebe o componente secretor ao cruzar o epitélio intestinal e neutraliza o vírus antes que ele invada os enterócitos. Erro das outras: B) IgD é monômero de membrana (BCR); C) IgE liga-se a mastócitos/basófilos, não osteoclastos; D) MHC-III não protege a luz intestinal como anticorpo.'
+    exp: 'A IgA secretora dimérica (cadeia J + componente secretor) protege as mucosas por neutralização não inflamatória, após troca de isótipo estimulada por TGF-β/BAFF/APRIL.',
+    src: { pdf: 'antic', page: 11, ext: 'Anticorpos p. 8 e 11' }
   },
-
-  // ==================== VACINAÇÃO (6: 2 sim1, 3 sim2, 1 sim0) ====================
   {
-    id: 'o25', sim: 1, mat: 'Vacinação',
-    q: 'De acordo com as diretrizes WSAVA 2024, quais vacinas são classificadas como ESSENCIAIS para cães e para gatos (considerando o cenário endêmico brasileiro)?',
+    id: 'o34', sim: 3, mat: 'Anticorpos', tipo: 'mc',
+    q: 'Sobre a troca de isótipo mediada por linfócitos T CD4+ (CD40L-CD40) e o papel da neutralização na infecção viral tecidual, assinale a alternativa CORRETA:',
     opts: [
-      'Cães: Coronavírus canino (CCoV), Giardia e Microsporum canis; Gatos: PIF e Bordetella.',
-      'Cães: CDV, CAV (via CAV-2), CPV + Raiva e Leptospirose (onde endêmicas); Gatos: FPV, FCV, FHV-1 + Raiva + FeLV (essencial em <1 ano ou adultos com acesso à rua/risco em áreas endêmicas).',
-      'Cães: apenas Raiva; Gatos: apenas FPV após 1 ano de vida.',
-      'Cães: CAV-1 vivo modificado e Bordetella intranasal injetada por via subcutânea.'
+      'IL-4 induz troca para IgA mucosa, enquanto TGF-β induz troca exclusiva para IgE em mastócitos.',
+      'IFN-γ favorece IgG opsonizante (ex.: IgG2a murina), IL-4 induz IgE e anticorpos bloqueiam disseminação.',
+      'A troca de isótipo ocorre no timo sem participação de citocinas nem contato CD40L-CD40.',
+      'A neutralização exige montagem do MAC (C5b-C9) para impedir a saída do vírus da célula.'
     ],
     ok: 1,
-    exp: 'A alternativa B resume com precisão as vacinas essenciais da WSAVA 2024 para cães e gatos (incluindo o destaque para Leptospirose em áreas endêmicas e FeLV para <1 ano ou acesso à rua). Erro das outras: A) listou vacinas NÃO recomendadas; C) incompleto e errado na idade; D) CAV-1 foi substituído por CAV-2 e Bordetella intranasal NUNCA deve ser injetada SC.'
+    dicaErro: 'Relacione cada citocina do linfócito T auxiliar ao isótipo induzido (dependendo da subclasse por espécie) e lembre que neutralização independe de complemento.',
+    explicacaoOpcoes: [
+      'Inverteu IL-4 (que induz IgE contra helmintos/alergia) e TGF-β/BAFF (que induz IgA nas mucosas).',
+      'Correta: reproduz os slides ilustrados p. 11 e p. 13–14 — IFN-γ direciona subclasses de IgG (ex.: IgG2a em camundongos), IL-4 induz IgE e neutralização bloqueia infecção célula-a-célula.',
+      'A troca de isótipo ocorre nos órgãos linfoides secundários pela interação B–T auxiliar (CD40-CD40L + citocinas).',
+      'A neutralização bloqueia fisicamente espículas/ligantes virais sem precisar de complemento ou MAC.'
+    ],
+    exp: 'Na interação CD40-CD40L, IFN-γ favorece subclasses de IgG (ex.: IgG2a murina), IL-4 induz IgE e TGF-β/BAFF induzem IgA; anticorpos neutralizantes também bloqueiam disseminação entre células.',
+    src: { pdf: 'antic', page: 14, ext: 'Anticorpos p. 11, 13 e 14' }
   },
   {
-    id: 'o26', sim: 1, mat: 'Vacinação',
-    q: 'Sobre os anticorpos derivados da mãe (MDA), a Janela de Suscetibilidade e o protocolo de filhotes na WSAVA 2024, assinale a alternativa CORRETA:',
+    id: 'o30', sim: 3, mat: 'Vacinação', tipo: 'caso', especie: 'Cães e Gatos',
+    contexto: 'Um filhote de cão vacinado com VVM às 9 semanas desenvolve enterite hemorrágica por parvovírus (CPV-2) às 10 semanas de idade. Na mesma consulta, o tutor traz um cão adulto (4 anos) e uma gata adulta (3 anos), ambos saudáveis e nunca vacinados anteriormente.',
+    q: 'Qual interpretação sobre o filhote e qual esquema inicial adulto estão CORRETOS segundo a WSAVA 2024?',
     opts: [
-      'Filhotes absorvem ~95% dos MDA do colostro nas primeiras 4–24 horas (meia-vida de 9–10 dias); a série inicia com 6–8 sem a cada 2–4 sem até >=16 sem, com revacinação às 26 sem (ou sorologia >=20 sem).',
-      'Na janela de suscetibilidade, os MDA estão altos o suficiente para proteger contra o vírus da rua e também deixam a vacina funcionar perfeitamente.',
-      'Se o filhote receber vacinas com 6 e 10 semanas, já pode encerrar o protocolo porque a meia-vida dos MDA é de apenas 12 horas.',
-      'A vacina de VVM deve ser reforçada anualmente em todos os cães adultos, enquanto a de leptospirose dura 3 anos.'
+      'Falha por reversão viral da VVM; cão adulto e gata adulta exigem série completa de 4 doses VVM.',
+      'Falha por dose cheia em cão jovem; cão adulto dispensa Leptospira mesmo em área endêmica.',
+      'Erro de via subcutânea; gata adulta não vacinada recebe apenas dose única inativada de FPV.',
+      'Incubação prévia ou janela de suscetibilidade; cão adulto toma 1 dose VVM e gata 2 doses VVM.'
     ],
-    ok: 0,
-    exp: 'A alternativa A está 100% alinhada à WSAVA 2024: ~95% dos MDA vêm do colostro nas primeiras 4–24h (meia-vida 9–10 dias), série de 6–8 sem até >=16 sem a cada 2–4 sem, mais dose às 26 sem ou sorologia >=20 sem. Erro das outras: B) na janela de suscetibilidade o MDA NÃO protege contra a rua, mas AINDA bloqueia a vacina; C) meia-vida é 9–10 dias e precisa chegar >=16 sem; D) é o oposto (VVM essencial = trienal; leptospirose = anual).'
+    ok: 3,
+    dicaErro: 'Avalie os dois motivos mais comuns de doença dias após vacinar um filhote e compare o número de doses VVM recomendado para cães vs gatos adultos sem histórico.',
+    explicacaoOpcoes: [
+      'A doença dias após vacinar decorre tipicamente de incubação prévia ou janela de suscetibilidade (não reversão universal), e adultos sem MDA não fazem 4 doses.',
+      'Nunca se reduz a dose vacinal em cães, e em áreas endêmicas o cão adulto não vacinado recebe 2 doses de Leptospira.',
+      'VVM essenciais são aplicadas por via parenteral (SC), e a gata adulta não vacinada tem recomendação de 2 doses VVM (intervalo 2–4 sem, p. 30).',
+      'Correta: p. 32 explica incubação prévia ou infecção na janela de suscetibilidade; p. 12, 17 e 30 indicam 1 dose VVM essencial no cão adulto (mais raiva e 2 de Leptospira se endêmica) e 2 doses VVM (2–4 sem) na gata adulta.'
+    ],
+    exp: 'Doença dias após vacinar indica incubação prévia ou infecção na janela de suscetibilidade (p. 32). Em adultos sem histórico, a WSAVA 2024 indica 1 dose VVM no cão (mais 2 de Leptospira se endêmica) e 2 doses VVM no gato (p. 30).',
+    src: { pdf: 'wsava', page: 32, ext: 'WSAVA 2024 p. 12, 17, 30 e 32' }
   },
   {
-    id: 'o27', sim: 2, mat: 'Vacinação',
-    q: 'Sobre os tipos de vacinas e a substituição de CAV-1 por CAV-2, assinale a alternativa CORRETA:',
+    id: 'o35', sim: 3, mat: 'Vacinação', tipo: 'topografia', especie: 'Felina',
+    contexto: 'Você precisa estabelecer o protocolo anatômico de aplicação de vacinas subcutâneas em felinos para prevenir e diagnosticar precocemente o Sarcoma de Sítio de Injeção Felino (SSIF) conforme a WSAVA 2024.',
+    q: 'Qual combinação de sítio anatômico estabelecido, registro e critério diagnóstico da Regra 3-2-1 está CORRETA?',
     opts: [
-      'Vacinas inativadas dispensam adjuvantes e geram proteção permanente em dose única mesmo em filhotes com MDA.',
-      'Vacinas com vetor Canarypox usam um vírus aviário recombinante incapaz de se replicar completamente em mamíferos (seguras e sem adjuvante em gatos); e a CAV-2 substituiu a CAV-1 porque a CAV-1 causava "olho azul" (uveíte/edema corneano) e lesão renal.',
-      'Vacinas VVM são as mais indicadas para gatas gestantes porque não atravessam nem replicam no organismo.',
-      'Vacinas de DNA/RNA já substituíram todas as vacinas VVM de cães e gatos na rotina clínica desde 2020.'
+      'Aplicar na região interescapular alternando lados e fazer biópsia excisional após 6 meses.',
+      'Aplicar por via intramuscular no dorso lombar e acompanhar nódulos de até 4 cm sem biopsiar.',
+      'Usar membros distais (cauda distal em estudo), alternar/registrar e biopsiar incisionalmente (3-2-1).',
+      'Aplicar na região cervical dorsal com adjuvante e biopsiar somente após ulceração cutânea.'
     ],
-    ok: 1,
-    exp: 'A alternativa B explica corretamente a tecnologia do vetor Canarypox e o motivo histórico/imunológico de usarmos CAV-2 (proteção cruzada segura contra CAV-1 sem "olho azul"/lesão renal). Erro das outras: A) inativadas costumam precisar de adjuvante e mais doses; C) VVM é contraindicada em gestantes; D) vacinas de ácidos nucleicos ainda têm uso limitado em cães/gatos.'
+    ok: 2,
+    dicaErro: 'Distinga a abordagem anatômica padrão-ouro estabelecida (incluindo documentação no prontuário) da alternativa ainda em estudo e da técnica de biópsia indicada.',
+    explicacaoOpcoes: [
+      'A região interescapular é formalmente contraindicada (cirurgia radical raramente tem sucesso), e a biópsia indicada é incisional.',
+      'A via IM dificulta a detecção precoce de massas em comparação à via SC, e nódulos >2 cm já preenchem critério de biópsia.',
+      'Correta: WSAVA p. 25 endossa membros distais (joelho ou abaixo) como padrão-ouro (citando cauda distal como alternativa promissora em estudo), com alternância e registro em prontuário e biópsia incisional se presente aos 3 meses, >2 cm ou crescendo após 1 mês.',
+      'WSAVA recomenda favorecer vacinas sem adjuvante quando disponíveis e investigar nódulos antes da ulceração pela Regra 3-2-1.'
+    ],
+    exp: 'Para manejo do SSIF, evita-se a região interescapular e prefere-se via SC em membros distais (cauda distal ainda em estudo), alternando/registrando locais e fazendo biópsia incisional pela Regra 3-2-1 (aos 3 meses, >2 cm ou crescendo após 1 mês).',
+    src: { pdf: 'wsava', page: 25 }
   },
   {
-    id: 'o28', sim: 2, mat: 'Vacinação',
-    q: 'Sobre o manejo vacinal em abrigos segundo a WSAVA 2024, qual conduta está CORRETA?',
-    opts: [
-      'Aguardar 14 dias de quarentena antes de aplicar qualquer vacina nos animais recém-chegados.',
-      'Vacinar imediatamente na admissão com VVM; filhotes podem iniciar a partir de 1 mês (4 semanas) com doses a cada 2–3 semanas até 5 meses, e vacinas respiratórias são essenciais (nunca injetar Bordetella intranasal por via SC).',
-      'Aplicar metade da dose em filhotes de abrigo para que o estoque renda para mais animais.',
-      'Usar exclusivamente vacinas inativadas na entrada do abrigo, pois protegem em 24 horas após dose única.'
+    id: 'o36', sim: 3, mat: 'Vacinação', tipo: 'vf',
+    q: 'Julgue as recomendações práticas específicas presentes nas diretrizes WSAVA 2024 para cães e gatos:',
+    afirmacoes: [
+      'Não se deve interromper a revacinação trienal de vacinas essenciais VVM em cães idosos apenas pela idade avançada.',
+      'Vacinas contra coronavírus entérico canino (CCoV), Giardia spp., Microsporum canis e PIF não são recomendadas pela WSAVA 2024.',
+      'Se um animal receber apenas a 1ª dose de vacina de 2 doses (ex.: Leptospira ou FeLV) e atrasar >6 semanas para a 2ª dose, deve-se reiniciar o esquema de duas doses.',
+      'Se um cão adulto atrasar além de 3 anos uma vacina essencial VVM, é obrigatório reiniciar duas doses; além disso, recomenda-se aerossolizar VVM de FHV/FCV.'
     ],
-    ok: 1,
-    exp: 'A alternativa B traz o protocolo completo de abrigo da WSAVA 2024 (admissão imediata, VVM a partir de 4 sem a cada 2–3 sem até 5 meses, respiratórias essenciais e alerta contra injeção SC de Bordetella intranasal). Erro das outras: A) esperar 14 dias gera surto; C) nunca usar meia dose; D) inativadas demoram mais e precisam de reforço para iniciar proteção.'
-  },
-  {
-    id: 'o29', sim: 2, mat: 'Vacinação',
-    q: 'Sobre eventos adversos pós-vacinação (EAPVs), conservação e prevenção/diagnóstico do Sarcoma de Sítio de Injeção Felino (SSIF), assinale a alternativa CORRETA:',
     opts: [
-      'Vacinas devem ser mantidas entre 2–8 °C (nunca congelar); em gatos, evitar a região interescapular, preferir membros distais/cauda e aplicar a Regra 3-2-1 (massa >3 meses, >2 cm ou crescendo após 1 mês → biópsia incisional).',
-      'Vacinas podem ser congeladas a -20 °C após abertas para manter a potência da VVM por mais semanas.',
-      'A região interescapular é o melhor local de aplicação em gatos porque facilita a remoção cirúrgica caso surja um SSIF.',
-      'Só se deve biopsiar um nódulo pós-vacinal em gatos se todos os três critérios (3 meses, >2 cm e crescimento após 1 mês) aparecerem juntos após 1 ano.'
+      'Apenas I e IV estão corretas.',
+      'Apenas II e IV estão corretas.',
+      'Todas as afirmativas estão corretas.',
+      'Apenas I, II e III estão corretas.'
     ],
-    ok: 0,
-    exp: 'A alternativa A acerta todas as regras de boas práticas: cadeia fria 2–8 °C sem congelar, escolha anatômica fora da escápula (membros distais/cauda) e Regra 3-2-1 com biópsia incisional. Erro das outras: B) congelar destrói a vacina; C) interescapular é o PIOR local para cirurgia de sarcoma; D) basta UM dos critérios da regra 3-2-1 para indicar biópsia.'
-  },
-  {
-    id: 'o30', sim: 0, mat: 'Vacinação',
-    q: 'Um tutor relata que aplicou vacina V10 em seu filhote há 5 dias e hoje o filhote começou a vomitar com suspeita de parvovirose. Ele acusa a vacina de ter "falhado" ou "causado a doença". Qual é a explicação imunológica mais provável?',
-    opts: [
-      'Ou o filhote já estava incubando o vírus de campo antes da aplicação (a vacina não trata infecção prévia), ou foi infectado na janela de suscetibilidade quando os MDA impediam a resposta vacinal mas não protegiam mais contra o vírus da rua.',
-      'Vacinas VVM sempre causam parvovirose clínica grave após 5 dias em 50% dos cães.',
-      'O cão desenvolveu Sarcoma de Sítio de Injeção no estômago em 5 dias.',
-      'A temperatura de 2–8 °C da geladeira transformou o CPV-2 em Giardia spp.'
+    ok: 3,
+    dicaErro: 'Verifique como o protocolo de atraso difere entre vacinas de duas doses (bacterinas/FeLV) e vacinas VVM essenciais em adultos previamente imunizados.',
+    explicacaoOpcoes: [
+      'A afirmativa IV tem dois erros graves (p. 29), enquanto II e III estão corretas.',
+      'A afirmativa I é verdadeira e a IV está incorreta.',
+      'A afirmativa IV erra ao exigir 2 doses em atraso de VVM adulto (basta 1 dose, p. 29) e ao estimular aerossolização de FHV/FCV (risco de doença ocular/respiratória, p. 29).',
+      'Correta: I (idosos mantêm trienal vitalícia, p. 30), II (vacinas não recomendadas, p. 16 e 21) e III (reiniciar Leptospira/FeLV se atraso >6 sem, p. 29) são exatas.'
     ],
-    ok: 0,
-    exp: 'A alternativa A traz as duas explicações clássicas da WSAVA para doença logo após vacinar: período de incubação prévio ou infecção na janela de suscetibilidade (MDA bloqueando a vacina). Erro das outras: B, C e D são absurdos biológicos.'
+    exp: 'I, II e III refletem fielmente as diretrizes WSAVA 2024 (p. 16, 21, 29–30); na IV, atraso de VVM essencial em adulto exige apenas 1 dose e deve-se EVITAR aerossolizar vacinas vivas de FHV/FCV.',
+    src: { pdf: 'wsava', page: 29, ext: 'WSAVA 2024 p. 16, 21 e 29–30' }
   }
 ];
 
@@ -966,6 +1462,7 @@ const DISSERTATIVAS = [
     id: 'd1', sim: 1, mat: 'Componentes',
     titulo: 'Questão Dissertativa 1 — Órgãos Linfoides, Células Sentinelas e Cascata Inflamatória',
     enunciado: 'Um cão sofre uma perfuração contaminada por bactérias Gram-negativas na pata e rapidamente desenvolve calor, rubor, edema, dor, febre e aumento do linfonodo regional.',
+    src: { pdf: 'comp', page: 15, ext: 'Componentes p. 15–19 e Imunidade Inata p. 3–17' },
     itens: [
       {
         letra: 'A',
@@ -996,11 +1493,11 @@ const DISSERTATIVAS = [
       },
       {
         letra: 'D',
-        pergunta: 'Explique por que o linfonodo regional aumenta de tamanho e identifique o que é encontrado no seu córtex, paracórtex e medula — comparando com o papel da medula óssea vermelha e do íleo de cães jovens (<1 ano).',
-        espelho: 'O linfonodo drena a linfa (rica em linfócitos, antígenos e células dendríticas vindas da pata) e inicia a proliferação de linfócitos. Nele: o córtex abriga folículos de linfócitos B; o paracórtex abriga linfócitos T e células dendríticas; a medula abriga plasmócitos e macrófagos. Já a medula óssea vermelha (com células-tronco CD34+/Sca-1+ e plasmócitos de longa vida) produz todas as células imunes, enquanto em cães jovens (<1 ano) as Placas de Peyer do íleo funcionam como órgão linfoide primário para linfócitos B (e as do jejuno como secundário por toda a vida).',
+        pergunta: 'Explique por que o linfonodo regional aumenta de tamanho e identifique o que é encontrado no seu córtex, paracórtex e medula — comparando com o papel da medula óssea vermelha e das Placas de Peyer do íleo vs jejuno (modelo clássico em ruminantes jovens).',
+        espelho: 'O linfonodo drena a linfa (rica em linfócitos, antígenos e células dendríticas vindas da pata) e inicia a proliferação de linfócitos. Nele: o córtex abriga folículos de linfócitos B; o paracórtex abriga linfócitos T e células dendríticas; a medula abriga plasmócitos e macrófagos. Já a medula óssea vermelha (com precursores CD34+ em mamíferos e Sca-1+ no modelo murino, além de plasmócitos de longa vida) produz todas as células imunes, enquanto em ruminantes jovens (modelo clássico em cordeiros) as Placas de Peyer do íleo funcionam como órgão linfoide primário B até ~1 ano (e as do jejuno como secundário por toda a vida; descritas também em suínos, equinos e cães com variações experimentais).',
         criterios: [
           'Identificou corretamente córtex (B), paracórtex (T) e medula (plasmócitos/macrófagos) no linfonodo',
-          'Relacionou medula óssea vermelha (CD34+/Sca-1+, plasmócitos) e Placas de Peyer do íleo (<1 ano em caninos)'
+          'Relacionou medula óssea vermelha (CD34+, plasmócitos; Sca-1+ murino) e Placas de Peyer do íleo (<1 ano, cordeiros) vs jejuno (secundário por toda a vida)'
         ]
       }
     ]
@@ -1009,22 +1506,23 @@ const DISSERTATIVAS = [
     id: 'd3', sim: 1, mat: 'Adaptativa',
     titulo: 'Questão Dissertativa 3 — Apresentação por MHC, Células NK, Linfócitos T e Ativação B',
     enunciado: 'A imunidade adaptativa coordena respostas específicas contra ameaças intracelulares e extracelulares, trabalhando em parceria com células NK da imunidade inata.',
+    src: { pdf: 'adapt', page: 4, ext: 'Adaptativa p. 2–10 e 18–23' },
     itens: [
       {
         letra: 'A',
         pergunta: 'Diferencie a forma como o Linfócito T e o Linfócito B reconhecem antígenos e compare MHC Classe I, MHC Classe II e MHC Classe III.',
-        espelho: 'O Linfócito B reconhece antígenos diretamente na forma nativa usando seu BCR (imunoglobulina de membrana); o Linfócito T só reconhece peptídeos processados apresentados no MHC por uma APC (TCR associado ao complexo CD3+, marcador de todos os T). MHC Classe I (todas as células nucleadas) apresenta antígenos intracelulares para T CD8+; MHC Classe II (APCs: dendríticas, macrófagos, B) apresenta antígenos extracelulares para T CD4+; MHC Classe III codifica moléculas solúveis (C4, C2, Fator B do complemento e TNF-α).',
+        espelho: 'O Linfócito B reconhece antígenos diretamente na forma nativa usando seu BCR (imunoglobulina de membrana); o Linfócito T só reconhece peptídeos processados apresentados no MHC por uma APC (TCR associado ao complexo CD3+, marcador de todos os T, exigindo coestimulação para ativação plena). MHC Classe I (quase todas as células nucleadas) apresenta antígenos intracelulares a T CD8+; MHC Classe II (predominante em APCs: dendríticas, macrófagos, B) apresenta antígenos extracelulares a T CD4+; MHC Classe III codifica moléculas solúveis (C4, C2, Fator B do complemento e TNF-α).',
         criterios: [
           'Diferenciou reconhecimento direto pelo B (BCR) vs dependente de APC+MHC pelo T (TCR/CD3+)',
-          'Diferenciou corretamente MHC-I (nucleadas/CD8+), MHC-II (APCs/CD4+) e MHC-III (C4, C2, Fator B, TNF-α)'
+          'Diferenciou corretamente MHC-I (nucleadas → T CD8+), MHC-II (APCs → T CD4+) e MHC-III (C4, C2, Fator B, TNF-α)'
         ]
       },
       {
         letra: 'B',
         pergunta: 'Explique como atuam as Células NK (Natural Killer) quando um vírus faz a célula infectada esconder o MHC-I, e compare essa ação com a do Linfócito T CD8+ citotóxico.',
-        espelho: 'As células NK (5–10% dos linfócitos) usam o MHC-I normal como sinal inibitório ("crachá de célula saudável"). Se um vírus reduz/esconde o MHC-I da célula, o freio inibitório se solta e a NK destrói a célula infectada por perforinas e granzimas. Já o Linfócito T CD8+ citotóxico faz o oposto complementar: precisa que o MHC-I ESTEJA presente exibindo o peptídeo viral para reconhecer e lisar a célula infectada ou tumoral.',
+        espelho: 'As células NK (fração minoritária dos linfócitos sanguíneos, ~5–10% em modelos clássicos, pertencentes à imunidade inata) usam o MHC-I normal como sinal inibitório. Se um vírus reduz o MHC-I da célula, a perda desse freio associada a ligantes ativadores favorece a citotoxicidade pela NK (perforinas e granzimas). Já o Linfócito T CD8+ citotóxico faz o oposto complementar: precisa que o MHC-I ESTEJA presente exibindo o peptídeo viral para reconhecer e lisar a célula infectada ou tumoral.',
         criterios: [
-          'Explicou que a NK (5–10%) reconhece MHC-I normal como freio e mata células que perderam MHC-I',
+          'Explicou que a NK usa MHC-I normal como sinal inibitório e que a perda de MHC-I (+ ligantes ativadores) favorece sua citotoxicidade',
           'Explicou que o T CD8+ reconhece peptídeo intracelular ligado ao MHC-I para lisar células infectadas/cancerosas'
         ]
       },
@@ -1052,14 +1550,15 @@ const DISSERTATIVAS = [
     id: 'd5', sim: 1, mat: 'Vacinação',
     titulo: 'Questão Dissertativa 5 — Diretrizes WSAVA 2024: Essenciais, MDA e Protocolo de Filhotes/Adultos',
     enunciado: 'Uma tutora adota um filhote de cão de 7 semanas e uma gata adulta que tem acesso livre ao quintal e à rua. Ambos nunca foram vacinados.',
+    src: { pdf: 'wsava', page: 12, ext: 'WSAVA 2024 p. 8, 12, 16–21 e 30' },
     itens: [
       {
         letra: 'A',
         pergunta: 'Liste as vacinas essenciais para o cão e para a gata segundo a WSAVA 2024 (incluindo o critério para Raiva, Leptospirose e FeLV, além do motivo de usarmos CAV-2 em vez de CAV-1).',
-        espelho: 'Cão: CDV (cinomose), CAV (adenovírus, utilizando CAV-2 na vacina), CPV (parvovirose) + Raiva e Leptospirose (onde são endêmicas, com sorogrupos locais adequados). Usamos CAV-2 porque dá proteção cruzada segura contra a hepatite infecciosa canina (CAV-1), evitando o "olho azul" (uveíte/edema de córnea por imunocomplexos) e a nefrite que a vacina antiga de CAV-1 causava. Gata: FPV (panleucopenia), FCV (calicivírus), FHV-1 (rinotraqueíte) + Raiva (onde endêmica) + FeLV (essencial para todos os gatos <1 ano e para adultos com acesso à rua/risco em regiões endêmicas).',
+        espelho: 'Cão: CDV (cinomose), CAV (adenovírus, utilizando CAV-2 na vacina), CPV (parvovirose) + Raiva (onde endêmica/exigida) + Leptospirose (onde for endêmica, com sorogrupos conhecidos e vacina adequada disponível). Usamos CAV-2 porque dá proteção cruzada segura contra a hepatite infecciosa canina (CAV-1), evitando o "olho azul" (edema corneano transitório por imunocomplexos) que a vacina antiga de CAV-1 causava. Gata: FPV (panleucopenia), FCV (calicivírus), FHV-1 (rinotraqueíte) + Raiva (onde endêmica) + FeLV (essencial em áreas endêmicas/prevalentes para todos os gatos <1 ano e para adultos com acesso à rua/risco contínuo, sempre após teste negativo).',
         criterios: [
-          'Listou essenciais do cão (CDV, CAV-2, CPV + raiva/leptospirose endêmicas) e explicou CAV-2 vs CAV-1 (olho azul/rim)',
-          'Listou essenciais do gato (FPV, FCV, FHV-1 + raiva + FeLV para <1 ano ou acesso à rua)'
+          'Listou essenciais do cão (CDV, CAV-2, CPV + raiva/leptospirose endêmicas) e explicou CAV-2 vs CAV-1 (olho azul)',
+          'Listou essenciais do gato (FPV, FCV, FHV-1 + raiva + FeLV em áreas endêmicas para <1 ano ou risco, testando antes)'
         ]
       },
       {
@@ -1074,16 +1573,16 @@ const DISSERTATIVAS = [
       {
         letra: 'C',
         pergunta: 'Monte o cronograma completo do filhote de cão até os 6 meses segundo a WSAVA 2024 (idade de início, intervalo, idade da última dose primária, reforço das 26 semanas e opção de sorologia).',
-        espelho: 'Iniciar entre 6 e 8 semanas de idade, aplicando doses essenciais a cada 2 a 4 semanas até pelo menos 16 semanas (ou 18–20 semanas em ambientes de alto risco). Para garantir proteção mesmo nos filhotes que ainda tinham MDA às 16 semanas, recomenda-se uma revacinação às 26 semanas (6 meses) — em vez de esperar 1 ano — OU realizar sorologia pós-vacinal a partir das 20 semanas (pelo menos 4 semanas após a última dose) para confirmar proteção.',
+        espelho: 'Iniciar entre 6 e 8 semanas de idade, aplicando doses essenciais a cada 3 a 4 semanas (ou 2–3 sem em alto risco) até pelo menos 16 semanas (ou 20 semanas em alto risco). Para garantir proteção mesmo nos filhotes que ainda tinham MDA às 16 semanas, recomenda-se uma revacinação às 26 semanas (~6 meses) — em vez de esperar 12–16 meses — OU realizar sorologia pós-vacinal >=4 semanas após a última dose administrada às >=16 semanas (ou seja, a partir de ~20 semanas).',
         criterios: [
-          'Descreveu série inicial: 6–8 sem, intervalo 2–4 sem, última dose >=16 sem (18–20 sem se alto risco)',
-          'Incluiu revacinação às 26 semanas ou sorologia >=20 semanas (>=4 sem após última dose)'
+          'Descreveu série inicial: >=6 sem, intervalo 3–4 sem (2–3 sem se alto risco), última dose >=16 sem (ou 20 sem)',
+          'Incluiu revacinação às 26 semanas (~6 meses) ou sorologia >=4 sem após a última dose (>=20 sem)'
         ]
       },
       {
         letra: 'D',
         pergunta: 'Explique como devem ser os reforços futuros em adultos (diferenciando VVM essenciais de leptospirose) e cite 3 vacinas consideradas NÃO recomendadas pela WSAVA 2024.',
-        espelho: 'Após a imunização primária e o reforço de 26 semanas/1 ano, as vacinas virais essenciais VVM (CDV, CAV, CPV e FPV) têm longa duração da imunidade (DOI) e devem ser reforçadas a cada 3 anos (trienal). Já vacinas bacterianas como Leptospirose (e não essenciais como Bordetella ou FHV/FCV em alto risco) têm proteção mais curta, exigindo reforço anual. Vacinas não recomendadas (evidência insuficiente): Coronavírus entérico canino (CCoV), Giardia spp., Microsporum canis e PIF.',
+        espelho: 'Após a imunização primária e o reforço de 26 semanas/1 ano, as vacinas virais essenciais VVM (CDV, CAV, CPV e FPV) têm longa duração da imunidade (DOI) e devem ser reforçadas a cada 3 anos (trienal); já as essenciais respiratórias felinas (FHV-1/FCV) têm frequência ajustada ao risco (trienal em baixo risco, até anual em alto risco). Bacterinas como Leptospirose (e Bordetella) têm proteção mais curta (~1 ano), exigindo reforço anual. Vacinas não recomendadas (evidência insuficiente): Coronavírus entérico canino (CCoV), Giardia spp., Microsporum canis e PIF.',
         criterios: [
           'Diferenciou revacinação trienal (VVM essenciais) de anual (leptospirose/não essenciais)',
           'Citou ao menos 3 vacinas não recomendadas (CCoV, Giardia, M. canis, PIF)'
@@ -1097,14 +1596,15 @@ const DISSERTATIVAS = [
     id: 'd2', sim: 2, mat: 'Inata',
     titulo: 'Questão Dissertativa 2 — Fagocitose, Macrófagos Teciduais e Sistema Complemento',
     enunciado: 'Mesmo antes de a imunidade adaptativa fabricar anticorpos específicos, o sistema complemento e os fagócitos teciduais já atuam de forma integrada para conter infecções.',
+    src: { pdf: 'inata', page: 21, ext: 'Imunidade Inata p. 12–15 e 20–26' },
     itens: [
       {
         letra: 'A',
         pergunta: 'Descreva as etapas da fagocitose e explique como as opsoninas (anticorpos e C3b) aumentam a eficiência desse processo (citando CD32 e CD35).',
-        espelho: 'Na fagocitose, o fagócito (neutrófilo ou macrófago) encontra o patógeno (quimiotaxia), adere a ele, o engloba formando um fagossomo, funde-o com lisossomos (fagolisossomo) e o destrói com enzimas hidrolíticas e explosão oxidativa (radicais livres). Opsoninas funcionam como "etiquetas de aderência" que recobrem o patógeno: anticorpos IgG ligam-se ao receptor Fc (CD32) e o fragmento C3b do complemento liga-se ao receptor CR1 (CD35) na superfície do fagócito, multiplicando a captura.',
+        espelho: 'Na fagocitose, o fagócito (neutrófilo ou macrófago) encontra o patógeno (quimiotaxia), adere a ele, o engloba formando um fagossomo, funde-o com lisossomos (fagolisossomo) e o destrói com enzimas hidrolíticas e explosão oxidativa (radicais livres). Opsoninas funcionam como "etiquetas de aderência" que recobrem o patógeno: anticorpos IgG ligam-se a receptores Fcγ (como FcγRI e FcγRII/CD32) e o fragmento C3b do complemento liga-se ao receptor CR1 (CD35) na superfície do fagócito, multiplicando a captura.',
         criterios: [
           'Descreveu as etapas da fagocitose (adesão, englobamento/fagossomo, fagolisossomo, digestão)',
-          'Explicou opsonização por anticorpos (CD32/Fc) e por complemento C3b (CD35/CR1)'
+          'Explicou opsonização por anticorpos (FcγRI/CD32) e por complemento C3b (CD35/CR1)'
         ]
       },
       {
@@ -1119,10 +1619,10 @@ const DISSERTATIVAS = [
       {
         letra: 'C',
         pergunta: 'Compare os gatilhos das 3 vias de ativação do sistema complemento: Alternativa, Clássica e das Lectinas.',
-        espelho: 'Via Alternativa: ativa-se diretamente na superfície de patógenos pela hidrólise espontânea de C3 (não depende de anticorpos). Via Clássica: ativa-se quando a proteína C1 reconhece complexos antígeno-anticorpo formados por IgG ou IgM. Via das Lectinas: ativa-se quando a lectina ligadora de manose (MBL) se liga a resíduos de manose/açúcares na superfície de microrganismos.',
+        espelho: 'Via Alternativa: inicia-se por hidrólise espontânea de C3 em fase fluida formando C3(H2O), que se liga ao Fator B clivado pelo Fator D para gerar C3(H2O)Bb; este cliva C3 e deposita C3b na superfície microbiana formando C3bBb (sem depender de anticorpos). Via Clássica: ativa-se tipicamente quando a proteína C1 reconhece complexos antígeno-anticorpo formados por IgG ou IgM. Via das Lectinas: inicia-se quando lectinas ligadoras de carboidratos — como a lectina ligadora de manose (MBL) ou ficolinas — ligam-se a açúcares (ex.: manose) na superfície de microrganismos.',
         criterios: [
-          'Explicou via Alternativa (hidrólise espontânea de C3 na superfície microbiana)',
-          'Explicou via Clássica (IgG/IgM + C1) e via das Lectinas (manose/MBL)'
+          'Explicou via Alternativa (hidrólise espontânea de C3 em fase fluida → C3b na superfície microbiana)',
+          'Explicou via Clássica (IgG/IgM + C1) e via das Lectinas (manose/MBL ou ficolinas)'
         ]
       },
       {
@@ -1140,6 +1640,7 @@ const DISSERTATIVAS = [
     id: 'd4', sim: 2, mat: 'Anticorpos',
     titulo: 'Questão Dissertativa 4 — Isótipos de Anticorpos, Funções Efetoras e Leitura Sorológica',
     enunciado: 'Na rotina diagnóstica veterinária, compreender a estrutura dos anticorpos e a cinética de PCR, IgM e IgG evita erros graves de interpretação clínica.',
+    src: { pdf: 'antic', page: 5, ext: 'Anticorpos p. 3–12, 17 e 19' },
     itens: [
       {
         letra: 'A',
@@ -1153,25 +1654,25 @@ const DISSERTATIVAS = [
       {
         letra: 'B',
         pergunta: 'Explique as funções de IgE e IgD, e defina as 4 principais funções efetoras dos anticorpos (neutralização, opsonização via FcγRI, ADCC e ativação do complemento).',
-        espelho: 'IgE (ligada à resposta Th2) fixa-se em mastócitos, basófilos e eosinófilos, atuando contra helmintos e causando alergias imediatas. IgD atua como BCR na superfície de linfócitos B maduros virgens. Funções efetoras: 1) Neutralização (bloqueia entrada de vírus e ação de toxinas); 2) Opsonização (IgG reveste o alvo e liga-se ao FcγRI de fagócitos); 3) ADCC (células NK reconhecem alvo com IgG via receptor Fc e o matam); 4) Ativação do complemento (IgM/IgG iniciam a via clássica até o MAC).',
+        espelho: 'IgE (ligada à resposta Th2) fixa-se em mastócitos, basófilos e eosinófilos, atuando contra helmintos e causando alergias imediatas. IgD atua como BCR na superfície de linfócitos B maduros virgens. Funções efetoras: 1) Neutralização (bloqueia entrada de vírus e ação de toxinas); 2) Opsonização (IgG reveste o alvo e liga-se a receptores Fcγ como FcγRI e FcγRII/CD32 de fagócitos); 3) ADCC (células NK reconhecem alvo com IgG via receptor Fc e o matam); 4) Ativação do complemento (IgM/IgG iniciam a via clássica até o MAC).',
         criterios: [
           'Definiu IgE (Th2, mastócitos/eosinófilos/basófilos, alergia/helmintos) e IgD (BCR em B maduros)',
-          'Explicou neutralização, opsonização (FcγRI), ADCC (NK) e ativação do complemento'
+          'Explicou neutralização, opsonização (FcγRI/CD32), ADCC (NK) e ativação do complemento'
         ]
       },
       {
         letra: 'C',
         pergunta: 'Explique como variam PCR, IgM e IgG desde os primeiros dias após uma infecção viral até a fase de recuperação/memória.',
-        espelho: 'Nos primeiros dias (fase aguda precoce), a carga viral é alta e o PCR já detecta o material genético do vírus antes da soroconversão. Em seguida surge a IgM (pico agudo e depois queda). A IgG sobe mais devagar, atinge títulos elevados na fase crônica ou pós-aguda e persiste como memória por longo tempo (por isso uma IgG positiva isolada não diferencia infecção ativa de exposição antiga ou vacina sem correlação clínica).',
+        espelho: 'Nos primeiros dias (dependendo do agente, do tipo de amostra e do momento da coleta), a carga viral costuma estar elevada e a PCR pode detectar o material genético antes da soroconversão. Em seguida tende a surgir a IgM (pico agudo ~7–14 d e queda posterior). A IgG sobe mais devagar, atinge títulos elevados na fase crônica ou pós-aguda e persiste como memória (uma IgG positiva isolada não diferencia infecção ativa de exposição antiga ou vacina sem correlação clínica).',
         criterios: [
-          'Relacionou PCR positivo precoce à carga viral inicial e IgM à fase aguda',
+          'Relacionou PCR positivo precoce à carga viral inicial (conforme agente/amostra) e IgM à fase aguda',
           'Relacionou IgG à subida mais tardia, fase crônica e persistência como memória'
         ]
       },
       {
         letra: 'D',
-        pergunta: 'Descreva o comportamento das plaquetas e da IgG nos 3 estágios clínicos da Erliquiose Canina (agudo, subclínico e crônico).',
-        espelho: '1) Estágio agudo: multiplicação bacteriana (PCR+), queda acentuada das plaquetas (trombocitopenia) e início da produção de IgG (ainda baixa/subindo). 2) Estágio subclínico: cão aparentemente saudável com plaquetas subindo/normalizando, porém com bactéria persistente e IgG bem alta. 3) Estágio crônico: comprometimento da medula óssea, nova queda grave de plaquetas (e pancitopenia/hemorragias) mantendo IgG elevada.',
+        pergunta: 'Descreva a tendência das plaquetas e da IgG nos 3 estágios clínicos da Erliquiose Canina (agudo, subclínico e crônico).',
+        espelho: '1) Estágio agudo: multiplicação bacteriana (PCR+ conforme fase/amostra), tendência à queda acentuada das plaquetas (trombocitopenia) e início da produção de IgG (ainda baixa/subindo). 2) Estágio subclínico: cão aparentemente saudável com plaquetas tendendo a subir/normalizar, porém podendo manter persistência bacteriana e IgG elevada. 3) Estágio crônico: comprometimento da medula óssea, tendência à nova queda grave de plaquetas (e pancitopenia/hemorragias) mantendo IgG elevada.',
         criterios: [
           'Descreveu agudo (queda de plaquetas + início de IgG) e subclínico (plaquetas sobem/normais + IgG alta)',
           'Descreveu crônico (nova queda grave de plaquetas + IgG alta)'
@@ -1183,11 +1684,12 @@ const DISSERTATIVAS = [
     id: 'd6', sim: 2, mat: 'Vacinação',
     titulo: 'Questão Dissertativa 6 — Tecnologias Vacinais, Abrigos, Conservação e SSIF (Regra 3-2-1)',
     enunciado: 'Um médico-veterinário assume a responsabilidade técnica por um abrigo de cães e gatos e precisa padronizar tecnologia vacinal, cadeia fria, via de aplicação e vigilância de eventos adversos.',
+    src: { pdf: 'wsava', page: 22, ext: 'WSAVA 2024 p. 7 e 22–29' },
     itens: [
       {
         letra: 'A',
         pergunta: 'Compare as principais tecnologias vacinais citadas na WSAVA 2024: VVM, inativada, subunidade, vetor Canarypox e ácidos nucleicos (DNA/RNA).',
-        espelho: 'VVM (viva modificada): agente atenuado que replica levemente, dá resposta rápida e longa sem adjuvante, mas contraindicada em gestantes/imunossuprimidos. Inativada: agente morto, mais segura, mas exige adjuvante e mais doses. Subunidade: usa apenas antígenos purificados específicos. Vetor recombinante (Canarypox): vírus aviário entrega genes de CDV/FeLV sem replicar plenamente em mamíferos, dispensando adjuvante em gatos. DNA/RNA: entrega material genético, com disponibilidade ainda limitada em cães e gatos.',
+        espelho: 'VVM (viva modificada): agente atenuado que replica levemente, dá resposta rápida e longa sem adjuvante, mas geralmente contraindicada em gestantes/imunossuprimidos. Inativada: agente morto, mais segura, porém geralmente exige adjuvante e mais doses (há opções sem adjuvante em gatos). Subunidade: usa apenas antígenos purificados específicos. Vetor recombinante (Canarypox): vírus aviário entrega genes de CDV/FeLV sem replicar plenamente em mamíferos, dispensando adjuvante em gatos. DNA/RNA: entrega material genético, com disponibilidade ainda limitada em cães e gatos.',
         criterios: [
           'Diferenciou VVM (imunogênica, sem adjuvante, risco em gestantes) de inativada (segura, adjuvante, múltiplas doses) e subunidade',
           'Explicou vetor Canarypox (seguro, sem adjuvante em gatos) e DNA/RNA (disponibilidade limitada)'
@@ -1196,28 +1698,162 @@ const DISSERTATIVAS = [
       {
         letra: 'B',
         pergunta: 'Descreva o protocolo WSAVA 2024 para abrigos (momento da admissão, esquema em filhotes e proteção respiratória) e o risco fatal envolvendo a vacina de Bordetella.',
-        espelho: 'Em abrigos, animais devem receber vacinas essenciais VVM imediatamente na admissão. Filhotes podem começar já com 1 mês (4 semanas), repetindo a cada 2–3 semanas até os 5 meses (20 semanas). Vacinas contra doenças respiratórias (como Bordetella e parainfluenza) são consideradas essenciais em cães de abrigo. Cuidado crítico: a vacina intranasal de Bordetella NUNCA pode ser injetada por via subcutânea, pois causa necrose hepática aguda grave e potencialmente fatal.',
+        espelho: 'Em abrigos, animais devem receber vacinas essenciais VVM imediatamente na admissão. Filhotes podem começar já com 1 mês (4 semanas), repetindo a cada 2–3 semanas até os 5 meses (20 semanas). Vacinas contra doenças respiratórias (como Bordetella intranasal a partir de 3 semanas + parainfluenza) são consideradas essenciais em cães de abrigo. Cuidado crítico: a vacina intranasal de Bordetella NUNCA pode ser injetada por via subcutânea, pois causa reação local grave, hepatopatia aguda (necrose hepática) e morte.',
         criterios: [
           'Citou admissão imediata com VVM, início a partir de 1 mês (4 sem) a cada 2–3 sem até 5 meses e respiratórias essenciais',
-          'Destacou que Bordetella intranasal NUNCA deve ser injetada por via SC (necrose hepática aguda/morte)'
+          'Destacou que Bordetella intranasal NUNCA deve ser injetada por via SC (hepatopatia grave/necrose e morte)'
         ]
       },
       {
         letra: 'C',
         pergunta: 'Quais cuidados são obrigatórios quanto à temperatura de conservação, congelamento e fracionamento de dose em cães de raças pequenas?',
-        espelho: 'Vacinas devem ser conservadas em geladeira entre 2 °C e 8 °C, protegidas da luz, e NUNCA devem ser congeladas (o congelamento rompe adjuvantes e inativa vacinas vivas). Além disso, NUNCA se deve aplicar meia dose (ou 1/4 de dose) em cães de porte pequeno: o volume completo da bula é necessário para garantir massa antigênica mínima eficaz, e reduzir a dose não evita reações adversas (que também se ligam à raça e ao adjuvante).',
+        espelho: 'Vacinas devem ser conservadas em geladeira entre 2 °C e 8 °C, protegidas da luz, e NUNCA devem ser congeladas (o congelamento rompe adjuvantes e inativa vacinas vivas). Além disso, NUNCA se deve aplicar meia dose (ou 1/4 de dose) em cães de porte pequeno: o volume completo da bula é necessário para garantir resposta eficaz, e reduzir a dose não é recomendado pela WSAVA (risco de EAPV liga-se mais à raça e excipientes/múltiplas vacinas).',
         criterios: [
           'Citou conservação entre 2–8 °C e proibição absoluta de congelar',
-          'Explicou proibição de meia dose em cães pequenos (eficácia comprometida e não previne EAPVs)'
+          'Explicou proibição de meia dose em cães pequenos (usar dose padrão completa da bula)'
         ]
       },
       {
         letra: 'D',
         pergunta: 'Explique onde aplicar (e onde NÃO aplicar) vacinas em gatos para prevenir/manejar o Sarcoma de Sítio de Injeção Felino (SSIF) e descreva a Regra 3-2-1 com a conduta diagnóstica indicada.',
-        espelho: 'Deve-se evitar a região interescapular (onde a cirurgia ampla com margem é muito difícil caso surja sarcoma) e aplicar em regiões distais dos membros (patas traseiras abaixo do joelho) ou cauda, registrando o local exato no prontuário. Pela Regra 3-2-1, deve-se investigar qualquer nódulo pós-vacinal que: persista por mais de 3 meses, tenha diâmetro maior que 2 cm, ou aumente de tamanho após 1 mês da aplicação. Ocorrendo qualquer um desses critérios, indica-se biópsia incisional.',
+        espelho: 'Deve-se evitar a região interescapular (onde a cirurgia radical raramente tem sucesso caso surja sarcoma) e aplicar via SC nos membros distais (joelho ou abaixo, padrão-ouro estabelecido; a aplicação no terço distal da cauda dorsal é uma alternativa promissora ainda em estudo), alternando e registrando o local exato no prontuário. Pela Regra 3-2-1, deve-se investigar qualquer massa pós-vacinal que: permaneça presente aos 3 meses após a vacinação, tenha mais de 2 cm de diâmetro em qualquer momento, ou ainda esteja aumentando de tamanho após 1 mês. Ocorrendo qualquer um desses critérios, indica-se biópsia incisional (não excisional).',
         criterios: [
-          'Indicou evitar região interescapular e preferir membros distais/cauda (com registro do local)',
-          'Descreveu a Regra 3-2-1 (>3 meses, >2 cm, crescimento >1 mês) e conduta de biópsia incisional'
+          'Indicou evitar região interescapular e preferir membros distais (cauda distal em estudo), com alternância e registro',
+          'Descreveu a Regra 3-2-1 (presente aos 3 meses, >2 cm ou crescendo após 1 mês) e conduta de biópsia incisional'
+        ]
+      }
+    ]
+  },
+
+  // SIMULADO 3 (d7, d8, d9)
+  {
+    id: 'd7', sim: 3, mat: 'Componentes',
+    titulo: 'Questão Dissertativa 7 — Anatomia Comparada dos Órgãos Linfoides, Seleção Tímica e Recirculação',
+    enunciado: 'Um médico-veterinário compara peças anatômicas e lâminas de órgãos linfoides de aves, cães, cordeiros e suínos para correlacionar morfologia, tolerância imunológica e patrulha linfocitária.',
+    src: { pdf: 'comp', page: 13, ext: 'Componentes p. 12–22 + Tizard, 9ª ed.' },
+    itens: [
+      {
+        letra: 'A',
+        pergunta: 'Explique os processos de seleção positiva e seleção negativa dos timócitos no timo (indicando as regiões anatômicas envolvidas) e o que ocorre com esse órgão no animal adulto.',
+        espelho: 'No córtex tímico ocorre a seleção positiva: sobrevivem os timócitos cujo TCR reconhece o MHC próprio com afinidade moderada (os incapazes morrem por apoptose). Na junção corticomedular e na medula (ou também no córtex para antígenos próprios ubíquos), ocorre a seleção negativa: timócitos com afinidade excessiva por complexos peptídeo próprio–MHC (apresentados por células dendríticas e epiteliais medulares) sofrem deleção clonal (apoptose) ou diferenciam-se em uma fração de células Treg. Com a idade, o timo involui e é substituído por tecido adiposo, mantendo pequenas ilhas funcionais.',
+        criterios: [
+          'Explicou seleção positiva no córtex (reconhecimento moderado de MHC próprio)',
+          'Explicou seleção negativa contra peptídeo próprio–MHC (deleção clonal ou diferenciação em Treg) e involução etária'
+        ]
+      },
+      {
+        letra: 'B',
+        pergunta: 'Compare a maturação de linfócitos B em aves, roedores/primatas e ruminantes jovens (destacando a diferença entre íleo e jejuno).',
+        espelho: 'Nas aves, os linfócitos B maturam na Bursa de Fabricius (dorsal à cloaca, que também involui com a idade). Em primatas e roedores, maturam na medula óssea vermelha. Em ruminantes jovens (modelo clássico bem estabelecido em cordeiros), as Placas de Peyer do íleo funcionam como órgão linfoide primário para linfócitos B até cerca de 1 ano de idade (regredindo depois), enquanto as Placas de Peyer do jejuno permanecem por toda a vida como órgão secundário (descritas também em suínos, equinos e cães nos slides, com ressalvas experimentais em suínos).',
+        criterios: [
+          'Diferenciou Bursa (aves), medula óssea (primatas/roedores) e Placas de Peyer ileais (modelo clássico em cordeiros)',
+          'Diferenciou íleo (primário até ~1 ano) de jejuno (secundário por toda a vida)'
+        ]
+      },
+      {
+        letra: 'C',
+        pergunta: 'Diferencie a arquitetura do linfonodo clássico da do linfonodo suíno e compare a função do linfonodo com as duas polpas do baço.',
+        espelho: 'O linfonodo intercepta antígenos trazidos pela linfa: no modelo clássico, o córtex externo tem folículos B, o paracórtex tem linfócitos T e a medula central tem plasmócitos/macrófagos; já nos suínos essa organização é invertida (tecido folicular/córtex interno e medula periférica). O baço não tem linfa aferente e filtra o sangue: a polpa vermelha faz hemocaterese de hemácias velhas e recicla ferro, enquanto a polpa branca (bainhas T/PALS e folículos B) monta respostas imunes contra patógenos circulantes.',
+        criterios: [
+          'Diferenciou linfonodo clássico (córtex B/paracórtex T/medula) do linfonodo invertido suíno',
+          'Diferenciou baço (filtra sangue: polpa vermelha = hemocaterese vs polpa branca = T/B)'
+        ]
+      },
+      {
+        letra: 'D',
+        pergunta: 'Descreva o trajeto completo de recirculação dos linfócitos entre sangue, HEVs, linfa e ducto torácico e explique sua vantagem imunológica.',
+        espelho: 'Linfócitos virgens saem dos órgãos primários pelo sangue e entram nos linfonodos atravessando vênulas endoteliais altas (HEVs). Ali inspecionam antígenos apresentados pelas APCs; se não encontram seu alvo específico, saem pelos vasos linfáticos eferentes, seguem pelo ducto torácico e retornam ao sangue venoso. Essa ronda contínua aumenta drasticamente a probabilidade de um raro linfócito específico encontrar seu antígeno invasor.',
+        criterios: [
+          'Traçou sangue → HEVs → linfonodo → linfa eferente → ducto torácico → sangue',
+          'Explicou que aumenta a chance de encontro entre linfócitos específicos e antígenos'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'd8', sim: 3, mat: 'Anticorpos',
+    titulo: 'Questão Dissertativa 8 — Troca de Isótipo, Hipersensibilidades I–IV na Veterinária e Sorologia',
+    enunciado: 'Os anticorpos e linfócitos T também podem gerar lesões imunopatológicas quando respostas são desproporcionais ou direcionadas contra alvos inadequados (hipersensibilidades I a IV).',
+    src: { pdf: 'antic', page: 11, ext: 'Anticorpos p. 11–17 + Tizard, 9ª ed. (Gell & Coombs)' },
+    itens: [
+      {
+        letra: 'A',
+        pergunta: 'Explique como ocorre a troca de isótipo no linfócito B (citando CD40L-CD40) e indique qual citocina direciona a produção de IgG, IgE e IgA.',
+        espelho: 'Após reconhecer o antígeno e receber ajuda do linfócito T auxiliar CD4+ (ligação CD40L no T ao CD40 no B, além de coestimulação B7-CD28), citocinas específicas orientam a troca de classe da cadeia pesada: IFN-γ induz troca para subclasses de IgG opsonizantes/fixadoras de complemento (ex.: IgG2a em camundongos, variando por espécie); IL-4 induz troca para IgE (helmintos e alergias); TGF-β, BAFF e APRIL em mucosas induzem troca para IgA.',
+        criterios: [
+          'Citou interação CD40L–CD40 entre T CD4+ e linfócito B',
+          'Associou IFN-γ → subclasses de IgG, IL-4 → IgE e TGF-β/BAFF/APRIL → IgA'
+        ]
+      },
+      {
+        letra: 'B',
+        pergunta: 'Descreva a Hipersensibilidade Tipo I (mediador e células) e cite os principais órgãos de choque anafilático no cão, no gato/bovino e no equino.',
+        espelho: 'A Tipo I (imediata/anafilática) ocorre em minutos pela ligação cruzada de alérgenos a moléculas de IgE ancoradas em receptores Fcε de mastócitos e basófilos, liberando histamina e mediadores lipídicos. Órgãos de choque anafilático por espécie: no cão são o fígado/veias hepáticas e o trato gastrointestinal (congestão hepática, vômito/diarreia, colapso); no gato e no bovino predominam o pulmão/vias aéreas e o trato gastrointestinal no gato (broncoconstrição, edema, vômito/diarreia); no equino os órgãos de choque incluem trato respiratório/pulmão e trato gastrointestinal (além de sinais cutâneos como urticária).',
+        criterios: [
+          'Explicou mecanismo Tipo I (IgE em mastócitos/basófilos → histamina)',
+          'Diferenciou órgãos de choque: fígado/TGI (cão), pulmão/TGI (gato) ou pulmão (bovino), e pulmão/TGI além de urticária cutânea (equino)'
+        ]
+      },
+      {
+        letra: 'C',
+        pergunta: 'Diferencie as Hipersensibilidades Tipo II, Tipo III e Tipo IV quanto aos mediadores e dê 1 exemplo veterinário clássico de cada tipo.',
+        espelho: 'Tipo II (citotóxica): mediada por IgG e IgM contra antígenos na superfície celular (lise por complemento, opsonização ou ADCC); ex.: Isoeritrólise Neonatal em potros/gatinhos ou AHIM/TIM. Tipo III (imunocomplexos): depósitos de complexos Ag-Ac (IgG) em vasos, glomérulos ou córnea ativando complemento e neutrófilos; ex.: "olho azul" por CAV-1, glomerulonefrite ou reação de Arthus. Tipo IV (tardia/celular, 24–72 h): sem anticorpos, mediada por linfócitos T e macrófagos; ex.: teste da tuberculina (PPD) em bovinos ou dermatite alérgica de contato.',
+        criterios: [
+          'Diferenciou mediadores: Tipo II (IgG/IgM celular), Tipo III (imunocomplexos) e Tipo IV (linfócitos T/macrófagos, sem Ac)',
+          'Citou exemplos veterinários válidos para cada um dos três tipos'
+        ]
+      },
+      {
+        letra: 'D',
+        pergunta: 'Compare os resultados de IgM, IgG e PCR em um animal na infecção primária aguda versus um animal protegido em nova exposição ao mesmo vírus.',
+        espelho: 'Na infecção primária aguda precoce (conforme agente, amostra e momento da coleta), a PCR pode positivar antes da soroconversão devido à carga viral elevada; em seguida surge o pico transitório de IgM (~7–14 dias), e a IgG sobe mais tarde permanecendo após a resolução. Já na reexposição de um animal com memória, as células B de memória respondem muito mais rápido: a IgG sobe abruptamente a títulos bem mais altos (contendo a replicação viral), enquanto a IgM apresenta pico menor ou discreto.',
+        criterios: [
+          'Descreveu primária aguda (PCR precoce conforme amostra/momento → pico IgM → subida posterior de IgG)',
+          'Descreveu reexposição (subida rápida e muito mais elevada de IgG com menor pico de IgM)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'd9', sim: 3, mat: 'Vacinação',
+    titulo: 'Questão Dissertativa 9 — Condutas Clínicas Especiais na WSAVA 2024',
+    enunciado: 'Durante um plantão de clínica médica de pequenos animais, chegam quatro situações vacinais distintas que exigem decisão imediata conforme as diretrizes WSAVA 2024.',
+    src: { pdf: 'wsava', page: 29, ext: 'WSAVA 2024 p. 25, 29–30 e 32' },
+    itens: [
+      {
+        letra: 'A',
+        pergunta: 'Compare o protocolo inicial recomendado pela WSAVA 2024 para um cão adulto (>16 sem) nunca vacinado versus um gato adulto (>16 sem) nunca vacinado (inclusive quanto a Leptospirose e FeLV).',
+        espelho: 'Cão adulto nunca vacinado: 1 dose única da vacina essencial VVM (CDV, CAV-2, CPV) e 1 dose de Raiva (onde endêmica) geralmente bastam; porém, em áreas endêmicas, a vacina inativada contra Leptospirose exige 2 doses com intervalo de 2–4 semanas (depois reforço anual). Gato adulto nunca vacinado: recomenda-se 2 doses da vacina essencial VVM (FPV, FCV, FHV-1) com intervalo de 2–4 semanas + Raiva (se endêmica); se tiver risco (acesso à rua/contato em área endêmica), testar para FeLV e, sendo negativo, aplicar 2 doses de FeLV (intervalo 3–4 sem).',
+        criterios: [
+          'Indicou 1 dose VVM + 2 doses Leptospira no cão adulto não vacinado',
+          'Indicou 2 doses VVM no gato adulto não vacinado + teste prévio e 2 doses se risco de FeLV'
+        ]
+      },
+      {
+        letra: 'B',
+        pergunta: 'Qual é a conduta quando um cão atrasa >6 semanas a 2ª dose de Leptospirose (ou gato com FeLV) versus quando um cão adulto atrasa >3 anos o reforço da vacina essencial VVM?',
+        espelho: 'Para vacinas que exigem duas doses para imunização inicial (como Leptospirose ou FeLV), se o paciente não receber a 2ª dose em até 6 semanas após a 1ª, assume-se falta de imunidade e o esquema deve ser reiniciado (2 doses com intervalo de 2–4 sem). Já para vacinas essenciais VVM previamente bem aplicadas em adultos que atrasaram mais de 3 anos, NÃO é necessário reiniciar duas doses: uma única dose de VVM basta para estimular a memória.',
+        criterios: [
+          'Explicou reinício completo de 2 doses para Leptospira/FeLV se intervalo >6 semanas',
+          'Explicou que VVM essencial atrasada >3 anos em adulto exige apenas 1 dose'
+        ]
+      },
+      {
+        letra: 'C',
+        pergunta: 'Explique como manejar a vacinação de cães idosos, de gatos positivos para FIV/FeLV e quais cuidados evitam doença respiratória ao aplicar VVM injetável de FHV/FCV.',
+        espelho: 'Cães idosos não devem ter a vacinação interrompida pela idade: mantêm VVM essenciais trienais vitalícias (e Leptospirose anual se em risco). Gatos infectados por retrovírus podem ter doenças graves se coinfectados: sugeriu-se revacinação anual para FPV/FHV/FCV mesmo em gatos FeLV+ 100% internos (sujeita à avaliação clínica individual) e em FIV+ com acesso à rua (FIV+ 100% internos podem ser trienais; inativadas podem ser preferíveis em alguns casos). Ao aplicar VVM parenteral de FHV/FCV, não se deve aerossolizar (evitar bater na seringa) nem deixar vazar no pelo sem limpar com papel seco + antisséptico, pois contato com mucosas pode causar doença respiratória.',
+        criterios: [
+          'Explicou manutenção da vacinação trienal em cães idosos e conduta em gatos FIV+/FeLV+',
+          'Explicou prevenção da aerossolização/contaminação de pelo nas vacinas VVM de FHV/FCV'
+        ]
+      },
+      {
+        letra: 'D',
+        pergunta: 'Um tutor relata que seu filhote vacinado contra CPV às 9 semanas adoeceu com parvovirose às 10 semanas e pergunta também se há risco de repetir VVM em cães de raças pequenas com dose cheia. Como responder tecnicamente?',
+        espelho: 'A causa mais comum de doença dias após vacinar é que o filhote já estava incubando o vírus antes da consulta ou foi infectado durante a janela de suscetibilidade (quando os MDA já não protegiam contra o vírus da rua, mas ainda neutralizavam a vacina). Quanto ao porte: cães pequenos têm maior risco de EAPVs (especialmente <5 kg recebendo múltiplas vacinas por visita e certas raças), mas a WSAVA NÃO recomenda meia dose ou 1/4 de dose (deve-se manter a dose completa da bula, preferindo formulações modernas de volume menor/baixo excipiente e reduzindo aplicações simultâneas se necessário).',
+        criterios: [
+          'Explicou incubação prévia ou infecção na janela de suscetibilidade no filhote de 9–10 semanas',
+          'Explicou que cães pequenos não devem receber meia dose, mas requerem atenção a raça/múltiplas vacinas simultâneas'
         ]
       }
     ]
